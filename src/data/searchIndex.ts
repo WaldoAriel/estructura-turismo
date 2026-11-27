@@ -93,7 +93,7 @@ export const searchIndex: SearchItem[] = [
   ),
 
   // --- Eventos ---
-  ...summerEvents.map((e) => ({
+  ...summerEvents.filter((e) => e.active !== false).map((e) => ({
     id: `evento-${e.title.toLowerCase().replace(/\s+/g, '-')}`,
     title: e.title,
     description: e.description,
@@ -101,7 +101,7 @@ export const searchIndex: SearchItem[] = [
     url: '/eventos',
     category: e.season,
   })),
-  ...autumnEvents.map((e) => ({
+  ...autumnEvents.filter((e) => e.active !== false).map((e) => ({
     id: `evento-${e.title.toLowerCase().replace(/\s+/g, '-')}`,
     title: e.title,
     description: e.description,
@@ -109,7 +109,7 @@ export const searchIndex: SearchItem[] = [
     url: '/eventos',
     category: e.season,
   })),
-  ...winterEvents.map((e) => ({
+  ...winterEvents.filter((e) => e.active !== false).map((e) => ({
     id: `evento-${e.title.toLowerCase().replace(/\s+/g, '-')}`,
     title: e.title,
     description: e.description,
@@ -117,7 +117,7 @@ export const searchIndex: SearchItem[] = [
     url: '/eventos',
     category: e.season,
   })),
-  ...springEvents.map((e) => ({
+  ...springEvents.filter((e) => e.active !== false).map((e) => ({
     id: `evento-${e.title.toLowerCase().replace(/\s+/g, '-')}`,
     title: e.title,
     description: e.description,

@@ -2,10 +2,12 @@ import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Chip,
 import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
 import { introText, autumnIntroText, winterIntroText, springIntroText, summerEvents, autumnEvents, winterEvents, springEvents, getEventPlaceholder } from '../data/eventosData'
-import { SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
+import { SPRING_STANDARD } from '../config/animations'
 import { municipalGradients } from '../config/theme'
 import Gallery from '../components/Gallery'
 import Footer from '../components/Footer'
+
+const MotionBox = motion(Box)
 
 const seasonConfig: Record<string, { gradient: string; intro: string; heroGradient: string }> = {
   Verano: { gradient: 'linear-gradient(135deg, #F89C32, #F37335)', intro: '', heroGradient: municipalGradients.turquesa },
@@ -31,186 +33,131 @@ function SeasonSection({
   index: number
 }) {
   const config = seasonConfig[season]
-  const events = seasonEvents[season] || []
-  const isEven = index % 2 === 0
+  const events = (seasonEvents[season] || []).filter((e) => e.active !== false)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    <MotionBox
+      initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ ...SPRING_STANDARD, delay: index * 0.05 }}
+      transition={{ ...SPRING_STANDARD, delay: index * 0.1 }}
+      sx={{
+        position: 'relative',
+        background: config.heroGradient,
+        color: '#FFFFFF',
+        pt: { xs: 4, md: 6 },
+        pb: { xs: 4, md: 6 },
+        mb: { xs: 3, md: 6 },
+        overflow: 'hidden',
+      }}
     >
+      {/* Decorative overlay */}
       <Box
         sx={{
-          mb: { xs: 4, md: 6 },
-          position: 'relative',
-          borderRadius: 'var(--border-radius-lg)',
-          boxShadow: 'var(--shadow-md)',
-          border: '1px solid var(--color-border)',
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%)',
+          pointerEvents: 'none',
         }}
-      >
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: isEven ? '3fr 2fr' : '2fr 3fr' },
-            borderRadius: 'var(--border-radius-lg)',
-            minHeight: { xs: 260, md: 320 },
-            backgroundColor: 'var(--color-surface)',
-          }}
-          >
-          <Box
-            sx={{
-              position: 'relative',
-              minWidth: 0,
-              background: config.heroGradient,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              p: { xs: 3, md: 4 },
-              ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
-            }}
-          >
-            <Box
-              sx={{
-                position: 'absolute',
-                inset: 0,
-                background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, transparent 70%)',
-              }}
-            />
-            <Box
-              sx={{
-                position: 'relative',
-                width: 100,
-                height: 100,
-                borderRadius: '50%',
-                background: 'rgba(255,255,255,0.85)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-              }}
-            >
-              <Typography
-                variant="h2"
-                sx={{
-                  color: 'var(--color-text-primary)',
-                  fontWeight: 800,
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                {season[0]}
-              </Typography>
-            </Box>
-          </Box>
+      />
 
-          <Box
+      {/* Full-width season header */}
+      <Box sx={{ position: 'relative', zIndex: 2, px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
+        <Typography
+          variant="h2"
+          component="h3"
+          sx={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 800,
+            mb: 1,
+            fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
+            letterSpacing: '-0.02em',
+            lineHeight: 1.1,
+          }}
+        >
+          {season}
+        </Typography>
+        <Typography variant="body1" sx={{ opacity: 0.9, mb: 3, maxWidth: 700, mx: 'auto', lineHeight: 1.7 }}>
+          {config.intro || introText}
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <Chip
+            label={`${events.length} eventos`}
+            size="small"
             sx={{
-              p: { xs: 3, md: 4 },
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              backgroundColor: 'var(--color-surface)',
-              ...(isEven ? { order: { xs: 1, md: 2 } } : {}),
+              backgroundColor: 'rgba(255,255,255,0.2)',
+              color: '#FFFFFF',
+              fontWeight: 600,
+              fontSize: '0.75rem',
+              border: '1px solid rgba(255,255,255,0.3)',
             }}
-          >
-            <Typography
-              variant="h5"
-              component="h3"
-              sx={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 700,
-                mb: 2,
-                color: 'var(--color-text-primary)',
-                fontSize: { xs: '1.4rem', md: '1.75rem' },
-              }}
-            >
-              {season}
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{
-                color: 'var(--color-text-secondary)',
-                lineHeight: 1.7,
-                mb: 3,
-              }}
-            >
-              {config.intro || introText}
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
-              <Chip
-                label={`${events.length} eventos`}
-                size="small"
-                sx={{
-                  backgroundColor: 'var(--color-primary)1A',
-                  color: 'var(--color-primary-dark)',
-                  fontWeight: 600,
-                  fontSize: '0.75rem',
-                  border: '1px solid var(--color-primary)33',
-                }}
-              />
-            </Box>
-          </Box>
+          />
         </Box>
       </Box>
 
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={STAGGER_FAST}
-        style={{ marginTop: '1rem' }}
-      >
-        <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
-          {events.map((event) => (
-            <Card
-              key={event.title}
-              sx={{
-                boxShadow: 'var(--shadow-md)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--border-radius-lg)',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-              }}
-            >
-              <Box sx={{ position: 'relative' }}>
-                <Gallery images={[getEventPlaceholder(event.title)]} title={event.title} />
-              </Box>
-              <CardContent sx={{ p: 3, flex: 1, display: 'flex', flexDirection: 'column' }}>
-                {event.month && (
-                  <Chip
-                    label={event.month}
-                    size="small"
-                    sx={{
-                      mb: 1,
-                      alignSelf: 'flex-start',
-                      backgroundColor: 'var(--color-primary)1A',
-                      color: 'var(--color-primary-dark)',
-                      fontWeight: 600,
-                      fontSize: '0.75rem',
-                    }}
-                  />
-                )}
-                {event.location && (
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1, fontStyle: 'italic' }}>
-                    📍 {event.location}
-                  </Typography>
-                )}
-                <Typography
-                  variant="h6"
-                  component="h3"
-                  sx={{ fontWeight: 600, mb: 1.5, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)', flex: 1 }}
+      {/* Events content (contained width) */}
+      {events.length > 0 && (
+        <Box sx={{ backgroundColor: 'var(--color-background)', py: { xs: 4, md: 6 } }}>
+          <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+            <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
+              {events.map((event) => (
+                <Card
+                  key={event.title}
+                  sx={{
+                    boxShadow: 'var(--shadow-md)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 'var(--border-radius-lg)',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    height: '100%',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                      boxShadow: 'var(--shadow-lg)',
+                    },
+                  }}
                 >
-                  {event.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
-                  {event.description}
-                </Typography>
-              </CardContent>
-            </Card>
-          ))}
+                  <Box sx={{ position: 'relative' }}>
+                    <Gallery images={[getEventPlaceholder(event.title)]} title={event.title} />
+                  </Box>
+                  <CardContent sx={{ p: 3, flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    {event.month && (
+                      <Chip
+                        label={event.month}
+                        size="small"
+                        sx={{
+                          mb: 1,
+                          alignSelf: 'flex-start',
+                          backgroundColor: 'var(--color-primary)1A',
+                          color: 'var(--color-primary-dark)',
+                          fontWeight: 600,
+                          fontSize: '0.75rem',
+                        }}
+                      />
+                    )}
+                    {event.location && (
+                      <Typography variant="body2" color="text.secondary" sx={{ mb: 1, fontStyle: 'italic' }}>
+                        📍 {event.location}
+                      </Typography>
+                    )}
+                    <Typography
+                      variant="h6"
+                      component="h3"
+                      sx={{ fontWeight: 600, mb: 1.5, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)', flex: 1 }}
+                    >
+                      {event.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                      {event.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              ))}
+            </Box>
+          </Container>
         </Box>
-      </motion.div>
-    </motion.div>
+      )}
+    </MotionBox>
   )
 }
 
@@ -294,12 +241,10 @@ export default function Eventos() {
         </Container>
       </Box>
 
-      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          {seasonOrder.map((season, index) => (
-            <SeasonSection key={season} season={season} index={index} />
-          ))}
-        </Container>
+      <section style={{ background: 'var(--color-background)' }}>
+        {seasonOrder.map((season, index) => (
+          <SeasonSection key={season} season={season} index={index} />
+        ))}
       </section>
 
       <Footer />

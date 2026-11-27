@@ -21,6 +21,12 @@ interface MappedPlace extends HacerItem {
   sourceUrl: string
 }
 
+interface PlacePool {
+  key: string
+  label: string
+  items: MappedPlace[]
+}
+
 interface GastroPlace {
   id: number
   nombre: string
@@ -50,97 +56,194 @@ function getAllHacerItems(): HacerItem[] {
   return items
 }
 
-function mapRecommendationToPlaces(recLabel: string): MappedPlace[] {
+function mapRecommendationToPlaces(recLabel: string): PlacePool[] {
   const allVisitar = getAllVisitarItems()
   const allHacer = getAllHacerItems()
   const allItems = [...allVisitar, ...allHacer]
-  const matched: MappedPlace[] = []
+  const pools: PlacePool[] = []
   const lowerLabel = recLabel.toLowerCase()
 
+  const addPool = (
+    key: string,
+    label: string,
+    predicate: (item: HacerItem) => boolean,
+    sourceUrl: (item: HacerItem) => string
+  ) => {
+    const items = allItems
+      .filter(predicate)
+      .map((item) => ({ ...item, matchedRecommendation: recLabel, sourceUrl: sourceUrl(item) }))
+    if (items.length > 0) {
+      pools.push({ key, label, items })
+    }
+  }
+
   if (lowerLabel.includes('playa') || lowerLabel.includes('piscina') || lowerLabel.includes('acuátic')) {
-    allItems.forEach((item) => {
-      if (
+    addPool(
+      'costanera-balnearios',
+      'Costanera y Balnearios',
+      (item) =>
         item.subcategory === 'Costanera y Balnearios' ||
         item.title.toLowerCase().includes('balneario') ||
         item.title.toLowerCase().includes('playa') ||
-        item.title.toLowerCase().includes('costa')
-      ) {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: '/visitar/naturaleza/costanera-y-balnearios' })
-      }
-    })
+        item.title.toLowerCase().includes('costa'),
+      () => '/visitar/naturaleza/costanera-y-balnearios'
+    )
+    addPool(
+      'paseos-costanera',
+      'Paseos costanera',
+      (item) =>
+        item.category === 'paseos' &&
+        (item.title.toLowerCase().includes('costanera') || item.title.toLowerCase().includes('remanso')),
+      () => '/visitar/paseos'
+    )
   } else if (lowerLabel.includes('costanero nocturno') || lowerLabel.includes('paseo nocturno')) {
-    allItems.forEach((item) => {
-      if (
+    addPool(
+      'costanera-balnearios',
+      'Costanera y Balnearios',
+      (item) =>
         item.subcategory === 'Costanera y Balnearios' ||
-        item.category === 'paseos' ||
         item.title.toLowerCase().includes('costanera') ||
         item.title.toLowerCase().includes('remanso') ||
-        item.title.toLowerCase().includes('paseo')
-      ) {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: '/visitar/paseos' })
-      }
-    })
+        item.title.toLowerCase().includes('paseo'),
+      () => '/visitar/paseos'
+    )
+    addPool(
+      'paseos',
+      'Paseos / Lugares de Interés',
+      (item) => item.category === 'paseos',
+      () => '/visitar/paseos'
+    )
   } else if (lowerLabel.includes('senderismo') || lowerLabel.includes('paseo') || lowerLabel.includes('aire libre')) {
+    addPool(
+      'senderismo',
+      'Senderismo',
+      (item) => item.category === 'senderismo',
+      () => '/hacer/senderismo'
+    )
+    addPool(
+      'naturaleza',
+      'Naturaleza',
+      (item) => item.category === 'naturaleza' && item.subcategory !== 'Costanera y Balnearios',
+      () => '/visitar/naturaleza'
+    )
+    addPool(
+      'paseos',
+      'Paseos / Lugares de Interés',
+      (item) => item.category === 'paseos',
+      () => '/visitar/paseos'
+    )
+  } else if (lowerLabel.includes('museo') || lowerLabel.includes('cultura') || lowerLabel.includes('cultural')) {
+    addPool(
+      'atractivos-culturales',
+      'Atractivos Culturales',
+      (item) => item.subcategory === 'Atractivos Culturales',
+      () => '/visitar/cultura'
+    )
+    addPool(
+      'historia',
+      'Nuestra Historia',
+      (item) => item.category === 'historia',
+      () => '/visitar/cultura'
+    )
+    addPool(
+      'cultura',
+      'Cultura y Entretenimiento',
+      (item) => item.category === 'cultura',
+      () => '/visitar/cultura'
+    )
+    addPool(
+      'artesanos',
+      'Artesanos',
+      (item) => item.category === 'artesanos',
+      () => '/visitar/cultura'
+    )
+  } else if (lowerLabel.includes('viento') || lowerLabel.includes('deporte') || lowerLabel.includes('náutic')) {
+    addPool(
+      'cicloturismo',
+      'Cicloturismo',
+      (item) => item.category === 'cicloturismo',
+      () => '/hacer/cicloturismo'
+    )
+    addPool(
+      'cabalgatas',
+      'Cabalgatas',
+      (item) => item.category === 'cabalgatas',
+      () => '/hacer/cabalgatas'
+    )
+    addPool(
+      'esparcimiento',
+      'Esparcimiento',
+      (item) => item.category === 'esparcimiento',
+      () => '/hacer/esparcimiento'
+    )
+  } else if (lowerLabel.includes('hidratación') || lowerLabel.includes('sombra') || lowerLabel.includes('calor')) {
+    addPool(
+      'bienestar',
+      'Bienestar',
+      (item) => item.category === 'bienestar',
+      () => '/hacer/bienestar'
+    )
+    addPool(
+      'costanera-balnearios',
+      'Costanera y Balnearios',
+      (item) => item.subcategory === 'Costanera y Balnearios',
+      () => '/visitar/naturaleza/costanera-y-balnearios'
+    )
+  } else if (lowerLabel.includes('frío') || lowerLabel.includes('abrigad') || lowerLabel.includes('cálid')) {
+    addPool(
+      'bienestar',
+      'Bienestar',
+      (item) => item.category === 'bienestar',
+      () => '/hacer/bienestar'
+    )
+    addPool(
+      'esparcimiento',
+      'Esparcimiento',
+      (item) => item.category === 'esparcimiento',
+      () => '/hacer/esparcimiento'
+    )
+  } else {
+    const byCategory = new Map<string, HacerItem[]>()
     allItems.forEach((item) => {
-      if (
-        item.category === 'senderismo' ||
-        (item.category === 'naturaleza' && item.subcategory !== 'Costanera y Balnearios') ||
-        item.difficulty ||
-        item.distance
-      ) {
-        const isSenderismo = item.category === 'senderismo'
-        matched.push({
+      const key = item.subcategory || item.category
+      if (!byCategory.has(key)) byCategory.set(key, [])
+      byCategory.get(key)!.push(item)
+    })
+    byCategory.forEach((items, key) => {
+      pools.push({
+        key,
+        label: key,
+        items: items.map((item) => ({
           ...item,
           matchedRecommendation: recLabel,
-          sourceUrl: isSenderismo ? '/hacer/senderismo' : '/visitar/naturaleza',
-        })
-      }
-    })
-  } else if (lowerLabel.includes('museo') || lowerLabel.includes('cultura') || lowerLabel.includes('cultural')) {
-    allItems.forEach((item) => {
-      if (
-        item.subcategory === 'Atractivos Culturales' ||
-        item.category === 'cultura' ||
-        item.category === 'historia' ||
-        item.category === 'artesanos'
-      ) {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: '/visitar/cultura' })
-      }
-    })
-  } else if (lowerLabel.includes('viento') || lowerLabel.includes('deporte') || lowerLabel.includes('náutic')) {
-    allItems.forEach((item) => {
-      if (
-        item.category === 'cicloturismo' ||
-        item.category === 'cabalgatas' ||
-        item.category === 'esparcimiento'
-      ) {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: `/hacer/${item.category}` })
-      }
-    })
-  } else if (lowerLabel.includes('hidratación') || lowerLabel.includes('sombra') || lowerLabel.includes('calor')) {
-    allItems.forEach((item) => {
-      if (item.category === 'bienestar' || item.subcategory === 'Costanera y Balnearios') {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: '/visitar/naturaleza/costanera-y-balnearios' })
-      }
-    })
-  } else if (lowerLabel.includes('frío') || lowerLabel.includes('abrigad') || lowerLabel.includes('cálid')) {
-    allItems.forEach((item) => {
-      if (item.category === 'bienestar' || item.category === 'esparcimiento') {
-        matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: `/hacer/${item.category === 'bienestar' ? 'bienestar' : 'esparcimiento'}` })
-      }
-    })
-  } else {
-    allItems.slice(0, 8).forEach((item) => {
-      matched.push({ ...item, matchedRecommendation: recLabel, sourceUrl: item.category === 'naturaleza' ? '/visitar/naturaleza' : '/visitar/cultura' })
+          sourceUrl: item.category === 'naturaleza' ? '/visitar/naturaleza' : '/visitar/cultura',
+        })),
+      })
     })
   }
 
+  return pools
+}
+
+function selectDiversePlaces(pools: PlacePool[], limit: number): MappedPlace[] {
+  const result: MappedPlace[] = []
   const seen = new Set<string>()
-  return matched.filter((item) => {
-    if (seen.has(item.title)) return false
-    seen.add(item.title)
-    return true
-  }).slice(0, 8)
+  const poolCopies = pools.map((p) => ({ ...p, items: [...p.items] }))
+
+  while (result.length < limit && poolCopies.some((p) => p.items.length > 0)) {
+    for (const pool of poolCopies) {
+      if (result.length >= limit) break
+      if (pool.items.length > 0) {
+        const item = pool.items.shift()!
+        if (!seen.has(item.title)) {
+          seen.add(item.title)
+          result.push(item)
+        }
+      }
+    }
+  }
+
+  return result
 }
 
 function mapGastronomyRecommendation(gastronomyType: string, label: string): GastroPlace[] {
@@ -215,16 +318,34 @@ export default function Recomendaciones() {
       const activityRecs = recs.filter((r) => r.type === 'activity')
       const gastronomyRecs = recs.filter((r) => r.type === 'gastronomy')
 
-      const allPlaces: MappedPlace[] = []
+      // Collect pools from all activity recommendations
+      const allPools: PlacePool[] = []
       activityRecs.forEach((rec) => {
-        allPlaces.push(...mapRecommendationToPlaces(rec.label))
+        allPools.push(...mapRecommendationToPlaces(rec.label))
       })
-      const seenPlaces = new Set<string>()
-      setMappedPlaces(allPlaces.filter((p) => {
-        if (seenPlaces.has(p.title)) return false
-        seenPlaces.add(p.title)
-        return true
-      }).slice(0, 8))
+
+      // Merge pools by key, combining items
+      const mergedPools = new Map<string, PlacePool>()
+      allPools.forEach((pool) => {
+        if (mergedPools.has(pool.key)) {
+          mergedPools.get(pool.key)!.items.push(...pool.items)
+        } else {
+          mergedPools.set(pool.key, { ...pool, items: [...pool.items] })
+        }
+      })
+
+      // Deduplicate within each pool by title
+      mergedPools.forEach((pool) => {
+        const seen = new Set<string>()
+        pool.items = pool.items.filter((item) => {
+          if (seen.has(item.title)) return false
+          seen.add(item.title)
+          return true
+        })
+      })
+
+      const diversePools = Array.from(mergedPools.values())
+      setMappedPlaces(selectDiversePlaces(diversePools, 4))
 
       const allGastro: GastroPlace[] = []
       gastronomyRecs.forEach((rec) => {
@@ -331,6 +452,14 @@ export default function Recomendaciones() {
                 </Grid>
               </motion.div>
             </>
+          )}
+
+          {mappedPlaces.length > 0 && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+              <MuiLink component={RouterLink} to="/visitar" underline="none" sx={{ color: 'var(--color-secondary)', fontWeight: 600, fontSize: '1rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                Ver más opciones de actividades →
+              </MuiLink>
+            </Box>
           )}
 
           {gastroPlaces.length > 0 && (

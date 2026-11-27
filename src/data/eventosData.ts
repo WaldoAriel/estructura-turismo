@@ -5,6 +5,7 @@ export interface Event {
   month?: string
   location?: string
   image?: string
+  active?: boolean
 }
 
 const EVENT_PLACEHOLDERS: Record<string, string> = {
@@ -30,7 +31,7 @@ export const getEventPlaceholder = (title: string): string => {
   return EVENT_PLACEHOLDERS[title] || '/images/placeholder/default-gallery.svg'
 }
 
-export const introText = 'Santa Rosa de Calamuchita es el corazón vibrante del valle, donde la imponente belleza natural se fusiona con una oferta cultural y de entretenimiento única. Nuestra ciudad trasciende sus postales tradicionales de sierras, ríos cristalinos y playas para consolidarse como un destino activo, dinámico y lleno de vida durante todo el año.'
+export const introText = 'El sol resplandece sobre los paisajes dorados de Santa Rosa de Calamuchita, el destino ideal donde la relajación y la aventura se encuentran. Nuestras extensas playas  y el curso de un río inigualable de aguas cristalinas te invitan a desconectarte de la rutina, descansar bajo la sombra de los árboles o disfrutar de una tarde en familia.'
 
 export const autumnIntroText = 'Santa Rosa de Calamuchita se prepara para vivir un otoño inolvidable con una propuesta turística que combina la adrenalina que da el rugir de los motores, el color de las tradiciones internacionales y lo mejor de la gastronomía típica de Semana Santa. El Valle de Calamuchita se convertirá en el escenario perfecto para disfrutar de tres grandes eventos durante esta temporada.'
 
@@ -104,7 +105,7 @@ export const winterEvents: Event[] = [
     description:
       'La gastronomía típica de la cocina serrana es la principal protagonista de esta propuesta. Los aromas a costillares al asador, empanadas criollas jugosas y pastelitos caseros invitan a un viaje a través de los sabores más auténticos de nuestra tierra. Este es un espacio pensado especialmente para honrar las virtudes de nuestro folklore, donde el sonido de guitarras, violines y bombos legüeros se fusiona con la destreza de las danzas tradicionales en vivo. Una cita imperdible para avivar el fuego de la tradición, compartir un buen mate y celebrar nuestra identidad cultural en familia y con amigos.',
     season: 'Invierno',
-    month: 'Julio - Agosto',
+    month: 'Julio',
     location: 'Santa Rosa de Calamuchita',
   },
   {
@@ -143,6 +144,7 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Octubre',
     location: 'Santa Rosa de Calamuchita',
+    active: false,
   },
   {
     title: 'BRUTAL RACE',
@@ -151,6 +153,7 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Octubre - Noviembre',
     location: 'Valle de Calamuchita',
+    active: false,
   },
   {
     title: 'FIESTA NACIONAL DE LA TRADICIÓN',

@@ -77,7 +77,29 @@ export const introText = 'Santa Rosa de Calamuchita es una ciudad que combina la
 export const senderismoItems: HacerItem[] = [
   {
     title: 'Cerro Vía Crucis',
-    description: 'El sendero al Cerro Vía Crucis es uno de los más elegidos para abrazar el sueño de llegar a la cima. El trekking dura una hora y media hasta la cruz más alta, con vistas panorámicas del Valle de Calamuchita. Recorre 14 estaciones con dificultad media.',
+    description: `¡Prepárate para desafiar tus límites y llegar a la cima de la ciudad!
+
+El cordón de las Sierras Chicas, eterno centinela del Valle, es el lugar que todos desean alcanzar. El sendero al Cerro Vía Crucis es uno de los más elegidos para abrazar el sueño de llegar a la cima.
+
+De dificultad media, el sendero recorre 14 estaciones y al llegar a la cima conseguiremos una imponente vista panorámica de todo el Valle de Calamuchita.
+
+El trekking es de una hora y media ida y vuelta. Desde la primera cruz ya podrás obtener una hermosa vista de toda la ciudad y el trayecto del Río Santa Rosa.
+
+Ingreso
+Todo el año, aunque según las condiciones meteorológicas puede existir alguna restricción en el ingreso a este sector. Antes de iniciar el trayecto, consultar en las oficinas de información turística o en informes de la base del Cerro.
+
+<strong>Horarios:</strong>
+
+<em>- Temporada alta:</em>
+Todos los días de 09:00 hs a 17:00 hs con permanencia hasta las 19:00hs
+
+<em>- Temporada baja:</em>
+Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia hasta las 18:00 hs.
+
+<strong>Recomendaciones:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojar residuos.
+- No encender fuego.`,
     category: 'senderismo',
     hours: 'Temporada alta: 09:00 a 17:00 hs (permanencia hasta 19:00)\nTemporada baja: Vie, sáb, dom y feriados 10:00 a 16:00 hs (permanencia hasta 18:00)',
     recommendations: 'Llevar agua, protector solar, ropa y calzado adecuados. No arrojar residuos. No encender fuego.',
@@ -99,7 +121,18 @@ export const senderismoItems: HacerItem[] = [
   },
   {
     title: 'Desafío Aguarayba',
-    description: 'Recorrido guiado de seis kilómetros en las Sierras Chicas con dificultad intermedia. El itinerario atraviesa el cauce de la Cañada del Durazno y culmina en una plataforma elevada con vistas panorámicas del Valle.',
+    description: `Esta propuesta combina el ejercicio físico con la contemplación de entornos autóctonos mediante un recorrido guiado de seis kilómetros en las Sierras Chicas. El itinerario demanda cerca de tres horas de marcha y presenta una exigencia intermedia. La caminata inicia su trayecto atravesando el cauce de la Cañada del Durazno y, a medida que se avanza, el relieve revela paradores fotográficos ideales con vistas panorámicas excepcionales.
+
+El ingreso al sendero se localiza sobre la Ruta Provincial 5, exactamente a doscientos metros hacia el norte de la intersección con la Avenida Fuerza Aérea. La aventura culmina en una plataforma elevada que domina toda la extensión del Valle. Dado que el circuito transcurre dentro de un establecimiento de propiedad privada, el acceso está restringido: la excursión se coordina de manera exclusiva a través de la Secretaría de Turismo y requiere el acompañamiento obligatorio de un guía habilitado.
+
+<strong>Ingreso:</strong>
+
+Las excursiones se organizan durante el año los fines de semana largos y durante toda la temporada de verano.
+
+<strong>A tener en cuenta:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojes residuos.
+- No encender fuego.`,
     category: 'senderismo',
     hours: 'Fines de semana largos y temporada de verano',
     recommendations:
@@ -112,7 +145,20 @@ export const senderismoItems: HacerItem[] = [
   },
   {
     title: 'Circuito del Arroyo Seco',
-    description: 'Recorrido de ida y vuelta de aproximadamente 6,2 km con poca dificultad. Conecta el sector del Calicanto Jesuita con la Escuela Rural José Ingenieros, cruzando el arroyo 18 veces.',
+    description: `Este sendero de 6,2 km (ida y vuelta) une el sector del Calicanto Jesuita con la Escuela Rural José Ingenieros, bordeando el entorno natural del Arroyo Seco. Gracias a su escaso desnivel, presenta una dificultad general baja, ideal para disfrutar del paisaje sin grandes exigencias físicas.
+
+El principal atractivo y particularidad del recorrido son sus 18 cruces de arroyo (contando ida y vuelta). Al no existir puentes, estos pasos requieren precaución y la asistencia permanente del guía, ya que el terreno varía según el caudal del agua y las condiciones climáticas.
+
+Importante: Al desarrollarse dentro de una propiedad privada, el acceso libre no está permitido. La excursión se coordina exclusivamente a través de la Secretaría de Turismo y requiere el acompañamiento obligatorio de un guía habilitado.
+
+<strong>Ingreso:</strong>
+
+Las excursiones se organizan durante el año los fines de semana largos y durante toda la temporada de verano.
+
+<strong>A tener en cuenta:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojes residuos.
+- No encender fuego.`,
     category: 'senderismo',
     hours: 'Fines de semana largos y temporada de verano',
     recommendations:
@@ -147,7 +193,7 @@ export const cabalgatasItems: HacerItem[] = [
    {
     title: 'Club Hípico El Chulengo',
     description:
-      'Escuela de equitación y centro ecuestre. Ofrece actividades recreativas, deportivas y terapéuticas para todas las edades en un entorno natural frente a las sierras. Organizan cabalgatas guiadas en temporada alta.',
+      'Centro ecuestre integral en Santa Rosa de Calamuchita, Córdoba, que combina formación deportiva, escuela de monta y actividades recreativas al aire libre en un entorno natural con vista a las sierras.',
     category: 'cabalgatas',
     address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
     phone: '1161933067',
@@ -161,15 +207,6 @@ export const cabalgatasItems: HacerItem[] = [
     address: 'Santa Mónica',
     phone: '351 5742283',
     gallery: ['/images/placeholder/tribu-serrana.svg'],
-  },
-  {
-    title: 'Dafne Tribu Serrana',
-    description:
-      'Cabalgata guiada por el valle del río, con un trayecto que combina paisajes serranos y naturaleza. Ideal para descubrir la fauna y flora del lugar desde la espalda de un caballo.',
-    category: 'cabalgatas',
-    address: 'Santa Mónica',
-    phone: '351 5742283',
-    gallery: ['/images/placeholder/dafne.svg'],
   },
   {
     title: 'Alquiler de Caballos',
@@ -184,48 +221,92 @@ export const cabalgatasItems: HacerItem[] = [
 
 export const historiaItems: HacerItem[] = [
   {
-    description:
-      'Puente acueducto del siglo XVIII, resto de la estancia jesuítica San Ignacio. Caminata de 300 metros de baja dificultad que bordea el Arroyo Seco, rodeada de vegetación autóctona. Puede visitarse libremente todos los días del año.',
+    description: `El Antiguo Calicanto Jesuita es un importante componente del patrimonio histórico-cultural de Santa Rosa de Calamuchita, ubicado a cuatro kilómetros del centro de la ciudad. Esta estructura consiste en un puente acueducto que atraviesa el Arroyo Seco y que originalmente formó parte de un complejo sistema de canalización hidráulica del siglo XVIII. Su función principal era el riego de las huertas pertenecientes a la Estancia Jesuítica de San Ignacio de los Santos Ejercicios y a otras estancias vecinas, abastecido por una red de seis acequias principales y subsistemas que se extendían a lo largo de 36 kilómetros. En su construcción inicial se utilizaron materiales propios de la zona como piedra, cal y ladrillos artesanales, aunque durante el siglo XIX y épocas posteriores sumó refacciones con tecnologías modernas como cemento y ladrillos industriales.
+
+En la actualidad, este sitio arqueológico representa la sexta estancia jesuítica, denominada San Ignacio de Calamuchita; sin embargo, debido a que las ruinas del núcleo principal del asentamiento se encuentran en tierras privadas, esa sección no está accesible para el turismo por el momento.
+
+Podrán conocer parte de nuestra historia, haciendo esta caminata de 300 metros, con una dificultad baja, que bordea el Arroyo Seco, demandando un tiempo estimado de 20 minutos de recorrido total rodeado de vegetación autóctona.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     title: 'Calicanto Jesuita',
     category: 'historia',
     gallery: ['/images/placeholder/calicanto.svg', '/images/placeholder/calicanto.svg'],
     mapUrl: 'https://maps.app.goo.gl/it3BXZJVo2aB2QHT9?g_st=iw',
   },
   {
-    description:
-      'Inaugurado en 1959. Principal ícono cultural y paisajístico de la ciudad. Pasarela peatonal con estructura flexible de tablas de madera con vistas panorámicas del río y las sierras.',
+    description: `Inaugurado en 1959, el Puente Colgante es el principal ícono cultural y paisajístico de Santa Rosa de Calamuchita. Esta pasarela peatonal fue construida por los propios vecinos y el Centro Comercial, bajo el diseño del Ingeniero Luis Arturo Hughes, para permitir el acceso al centro de la ciudad durante las crecidas del río. Su estructura flexible de tablas de madera y alambre tejido fue planificada para resistir la fuerza del agua. Ofrece una de las mejores vistas panorámicas de nuestro río y de las sierras, una postal imposible de olvidar.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     title: 'Puente Colgante',
     category: 'historia',
     gallery: ['/images/placeholder/puente-colgante.svg'],
+    mapUrl: 'https://maps.app.goo.gl/X6UGZrxx5MvgbpVm7',
   },
   {
-    description:
-      'Auténtica explosión de color con mosaicos multicolores por la artista Carmen Abonizzio. Conecta el centro con las zonas altas del pueblo. Transformada de atajo a paseo emblemático.',
+    description: `¡Una auténtica explosión de color!
+
+Los espacios, los lugares, sólo adquieren su real existencia cuando pasan a estar habitados por los vecinos que en ellos desarrollan sus experiencias y generan sus recuerdos.
+
+La escalera, que nació como un atajo que permitía comunicar el centro con las zonas altas del pueblo; con la llegada de otros pobladores fue adquiriendo una nueva identidad que se asoció a la familia Trucchi, quienes sobre su senda construyeron una hostería. Con el paso del tiempo la familia fue realizando mejoras para permitir una comunicación más accesible para los visitantes. Primero fueron piedras, luego el cemento.
+
+Pero como el progreso no se detiene, el tiempo, las experiencias y nuestras memorias se procesan a un ritmo vertiginoso. Aquel atajo entre sierras, hoy es un magnífico paseo con una impronta innovadora. Impregnada de puro arte y colorido, la artista Carmen Abonizzio, revistió la cara frontal de las escaleras con miles de mosaicos multicolores, inspirada en la naturaleza. Cada parte plasmada representa los recursos naturales de la ciudad.
+
+Desde el primer día en que fue renovada, se convirtió en un foco de turistas y un enclave ineludible si se viaja a Santa Rosa. Cada rincón posee características únicas y distintivas que invitan a ser recorridas. Los interesados no sólo son viajeros, sino también vecinos que buscan conocer nuestras bellezas con otros ojos.
+
+Su nombre evoca a quienes sumaron voluntades y de a poco la construyeron, Los Inmigrantes.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     title: 'Escalera de los Inmigrantes',
     category: 'historia',
     gallery: ['/images/placeholder/escalera.svg'],
+    mapUrl: 'https://maps.app.goo.gl/fJxUcPUrJRTsPpsC7',
   },
   {
-    description:
-      'Transmite la historia desde la Megafauna, Primeros Habitantes, Periodo Colonial, Los Inmigrantes, hasta la Fundación de Santa Rosa. Incluye un gliptodonte de gran valor histórico.',
-    title: 'Museo Estanislao Baños (MEB)',
+    description: `El Museo Estanislao Baños de la Ciudad de Santa Rosa de Calamuchita, se erige en el corazón mismo de aquella manzana que se donó para poblar, de aquel sitio que fue testigo del arribo de los primeros pobladores, de aquel lugar que dio nacimiento e inicio a nuestra ciudad.
+
+Originalmente el Museo se abrió en el año 2006 para mostrar parte de nuestra historia, pero años más tarde se reconstruyó, inaugurando finalmente en el año 2021.
+
+A través del recorrido de sus salas se transmite parte de la historia de nuestro pueblo: Comienza con la Megafauna, Primeros Habitantes, Periodo Colonial, Los Inmigrantes, culminando con la sala de Fundación de Santa Rosa. Así, diferentes elementos cuentan su historia, nuestra historia: morteros, conanas, herramientas rurales, utensilios de cocina, valijas, medallas, monedas, fotografías, cartas, adornos… a simple vista objetos de uso cotidiano, pero que, puestos en una dinámica temporal y resignificados, nos hablan de identidades y de espacios vividos.
+
+El MEB exhibe en su interior un gliptodonte de gran valor histórico, hallado en junio de 1991, sobre la margen izquierda del Río Santa Rosa. Este género se desarrolló hasta la última glaciación (era de hielo) y marcó el final de la mega fauna.
+
+Visitar el Museo, te transporta a la historia desde nuestros orígenes hasta la actualidad, en un viaje a través del tiempo.
+
+El horario varía según la temporada. Los días lunes todos los museos se encuentran cerrados.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
+    title: 'Museo de la Ciudad Estanislao Baños (MEB)',
     category: 'historia',
     gallery: ['/images/placeholder/meb.svg'],
+    mapUrl: 'https://maps.app.goo.gl/VckLvCsYyDaSdxnVA',
   },
   {
-    description:
-      'Capilla de 1784, núcleo del centro urbano. Fue donada por Estanislao Baños y Mercedes Prado Núñez en 1877. Imágenes de culto, cruz tallada del siglo XVII y vestimentas religiosas.',
+    description: `La Capilla, una de las más importantes del Valle,  formó parte de lo que se conoció como el Curato de Calamuchita en el siglo XVIII. Los primeros datos de la misma son  del año 1784, donde se ha podido recaudar información a través de libros históricos que se encuentran en el Arzobispado de la ciudad de Córdoba, que allí se realizó el bautizo de un niño esclavo negro de nombre José Hilario.
+
+Su valor no sólo es arquitectónico, sino que fue núcleo a partir del cual se genera el centro urbano de nuestra localidad, ya que cuando Estanislao Baños y su esposa Mercedes Prado Núñez la donan el 10 de diciembre de 1877, lo hicieron con ese propósito.
+
+En el año 1997, después de ser refaccionada pasa a ser Museo de Arte Religioso Santa Rosa de Lima.
+
+En su interior, se pueden observar, imágenes de culto, una cruz tallada del siglo XVII por un aborígen en la época en que estuvieron en el Valle los jesuitas, vestimentas religiosas de la época y la distribución en forma de cruz latina, que caracterizaba la arquitectura, de los templos antiguos.
+
+La histórica capilla representa el legado cultural más importante de Santa Rosa. Al resguardar la memoria local, el edificio permanece como el principal testigo arquitectónico de las transformaciones y del crecimiento de la ciudad.`,
     title: 'Museo de Arte Religioso Santa Rosa de Lima',
     category: 'historia',
     gallery: ['/images/placeholder/museo-religioso.svg'],
+    mapUrl: 'https://maps.app.goo.gl/QDVwfPqnSt7ZvZER8',
   },
 ]
 
 export const cultureItems: HacerItem[] = [
   {
     title: 'Calicanto Jesuita',
-    description:
-      'Puente acueducto del siglo XVIII, resto de la estancia jesuítica San Ignacio de los Santos Ejercicios. Originalmente parte de un sistema de canalización hidráulica de 36 km con seis acequias. Caminata de 300 metros de baja dificultad bordea el Arroyo Seco.',
+    description: `El Antiguo Calicanto Jesuita es un importante componente del patrimonio histórico-cultural de Santa Rosa de Calamuchita, ubicado a cuatro kilómetros del centro de la ciudad. Esta estructura consiste en un puente acueducto que atraviesa el Arroyo Seco y que originalmente formó parte de un complejo sistema de canalización hidráulica del siglo XVIII. Su función principal era el riego de las huertas pertenecientes a la Estancia Jesuítica de San Ignacio de los Santos Ejercicios y a otras estancias vecinas, abastecido por una red de seis acequias principales y subsistemas que se extendían a lo largo de 36 kilómetros. En su construcción inicial se utilizaron materiales propios de la zona como piedra, cal y ladrillos artesanales, aunque durante el siglo XIX y épocas posteriores sumó refacciones con tecnologías modernas como cemento y ladrillos industriales.
+
+En la actualidad, este sitio arqueológico representa la sexta estancia jesuítica, denominada San Ignacio de Calamuchita; sin embargo, debido a que las ruinas del núcleo principal del asentamiento se encuentran en tierras privadas, esa sección no está accesible para el turismo por el momento.
+
+Podrán conocer parte de nuestra historia, haciendo esta caminata de 300 metros, con una dificultad baja, que bordea el Arroyo Seco, demandando un tiempo estimado de 20 minutos de recorrido total rodeado de vegetación autóctona.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/calicanto.svg', '/images/placeholder/calicanto.svg'],
@@ -233,24 +314,46 @@ export const cultureItems: HacerItem[] = [
   },
   {
     title: 'Puente Colgante',
-    description:
-      'Inaugurado en 1959. Principal ícono cultural y paisajístico de la ciudad. Pasarela peatonal construida por los propios vecinos bajo el diseño del Ing. Luis Arturo Hughes para permitir acceso durante crecidas del río. Ofrece vistas panorámicas del río y las sierras.',
+    description: `Inaugurado en 1959, el Puente Colgante es el principal ícono cultural y paisajístico de Santa Rosa de Calamuchita. Esta pasarela peatonal fue construida por los propios vecinos y el Centro Comercial, bajo el diseño del Ingeniero Luis Arturo Hughes, para permitir el acceso al centro de la ciudad durante las crecidas del río. Su estructura flexible de tablas de madera y alambre tejido fue planificada para resistir la fuerza del agua. Ofrece una de las mejores vistas panorámicas de nuestro río y de las sierras, una postal imposible de olvidar.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/puente-colgante.svg'],
+    mapUrl: 'https://maps.app.goo.gl/X6UGZrxx5MvgbpVm7',
   },
   {
     title: 'Escalera de los Inmigrantes',
-    description:
-      'Auténtica explosión de color. Transformada de atajo a paseo con miles de mosaicos multicolores por la artista Carmen Abonizzio, inspirados en la naturaleza. Cada parte representa los recursos naturales de la ciudad.',
+    description: `¡Una auténtica explosión de color!
+
+Los espacios, los lugares, sólo adquieren su real existencia cuando pasan a estar habitados por los vecinos que en ellos desarrollan sus experiencias y generan sus recuerdos.
+
+La escalera, que nació como un atajo que permitía comunicar el centro con las zonas altas del pueblo; con la llegada de otros pobladores fue adquiriendo una nueva identidad que se asoció a la familia Trucchi, quienes sobre su senda construyeron una hostería. Con el paso del tiempo la familia fue realizando mejoras para permitir una comunicación más accesible para los visitantes. Primero fueron piedras, luego el cemento.
+
+Pero como el progreso no se detiene, el tiempo, las experiencias y nuestras memorias se procesan a un ritmo vertiginoso. Aquel atajo entre sierras, hoy es un magnífico paseo con una impronta innovadora. Impregnada de puro arte y colorido, la artista Carmen Abonizzio, revistió la cara frontal de las escaleras con miles de mosaicos multicolores, inspirada en la naturaleza. Cada parte plasmada representa los recursos naturales de la ciudad.
+
+Desde el primer día en que fue renovada, se convirtió en un foco de turistas y un enclave ineludible si se viaja a Santa Rosa. Cada rincón posee características únicas y distintivas que invitan a ser recorridas. Los interesados no sólo son viajeros, sino también vecinos que buscan conocer nuestras bellezas con otros ojos.
+
+Su nombre evoca a quienes sumaron voluntades y de a poco la construyeron, Los Inmigrantes.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/escalera.svg'],
+    mapUrl: 'https://maps.app.goo.gl/fJxUcPUrJRTsPpsC7',
   },
   {
     title: 'Falla Geológica',
-    description:
-      'La falla de la Sierra Chica (sección Santa Rosa) expone el origen de las sierras. Placas tectónicas y capas de sedimento visibles. Faulta de cabalgamiento con rocas antiguas sobre rocas modernas, reactivada hace 23 millones de años.',
+    description: `La falla de la Sierra Chica (sección Santa Rosa) es un sector donde el corte de la ruta expone de forma directa el origen de las sierras.
+
+En este espacio se pueden observar las diferentes capas de sedimento y el fenómeno de las placas tectónicas.
+
+Se trata de una falla de cabalgamiento, caracterizada por rocas antiguas que se montan sobre rocas más modernas, quedando las últimas por debajo de las antiguas rocas. Este desplazamiento comenzó hace unos 23 millones de años a causa del levantamiento de los Andes, evento que reactivó esta falla y dio forma definitiva a las Sierras Pampeanas de Córdoba.
+
+Al encontrarse sobre la ruta, este espacio puede visitarse de manera libre todos los días del año.
+
+<strong>A tener en cuenta:</strong>
+No acercarse demasiado a la barranca.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     recommendations: 'No acercarse demasiado a la barranca.',
@@ -258,20 +361,40 @@ export const cultureItems: HacerItem[] = [
     mapUrl: 'https://goo.gl/maps/pqne1oxoJLDAoVGr9',
   },
   {
-    title: 'Museo Estanislao Baños (MEB)',
-    description:
-      'Transmite la historia desde la Megafauna, Primeros Habitantes, Periodo Colonial, Los Inmigrantes, hasta la Fundación de Santa Rosa. Incluye un gliptodonte de gran valor hallado en 1991. Horario conlleva según temporada, lunes cerrado.',
+    title: 'Museo de la Ciudad Estanislao Baños (MEB)',
+    description: `El Museo Estanislao Baños de la Ciudad de Santa Rosa de Calamuchita, se erige en el corazón mismo de aquella manzana que se donó para poblar, de aquel sitio que fue testigo del arribo de los primeros pobladores, de aquel lugar que dio nacimiento e inicio a nuestra ciudad.
+
+Originalmente el Museo se abrió en el año 2006 para mostrar parte de nuestra historia, pero años más tarde se reconstruyó, inaugurando finalmente en el año 2021.
+
+A través del recorrido de sus salas se transmite parte de la historia de nuestro pueblo: Comienza con la Megafauna, Primeros Habitantes, Periodo Colonial, Los Inmigrantes, culminando con la sala de Fundación de Santa Rosa. Así, diferentes elementos cuentan su historia, nuestra historia: morteros, conanas, herramientas rurales, utensilios de cocina, valijas, medallas, monedas, fotografías, cartas, adornos… a simple vista objetos de uso cotidiano, pero que, puestos en una dinámica temporal y resignificados, nos hablan de identidades y de espacios vividos.
+
+El MEB exhibe en su interior un gliptodonte de gran valor histórico, hallado en junio de 1991, sobre la margen izquierda del Río Santa Rosa. Este género se desarrolló hasta la última glaciación (era de hielo) y marcó el final de la mega fauna.
+
+Visitar el Museo, te transporta a la historia desde nuestros orígenes hasta la actualidad, en un viaje a través del tiempo.
+
+El horario varía según la temporada. Los días lunes todos los museos se encuentran cerrados.
+
+Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/meb.svg'],
+    mapUrl: 'https://maps.app.goo.gl/VckLvCsYyDaSdxnVA',
   },
   {
     title: 'Museo de Arte Religioso Santa Rosa de Lima',
-    description:
-      'Capilla de 1784, corazón del centro urbano. Donada por Estanislao Baños y Mercedes Prado Núñez en 1877. Museo desde 1997 con imágenes de culto, cruz tallada del siglo XVII y vestimentas religiosas.',
+    description: `La Capilla, una de las más importantes del Valle,  formó parte de lo que se conoció como el Curato de Calamuchita en el siglo XVIII. Los primeros datos de la misma son  del año 1784, donde se ha podido recaudar información a través de libros históricos que se encuentran en el Arzobispado de la ciudad de Córdoba, que allí se realizó el bautizo de un niño esclavo negro de nombre José Hilario.
+
+Su valor no sólo es arquitectónico, sino que fue núcleo a partir del cual se genera el centro urbano de nuestra localidad, ya que cuando Estanislao Baños y su esposa Mercedes Prado Núñez la donan el 10 de diciembre de 1877, lo hicieron con ese propósito.
+
+En el año 1997, después de ser refaccionada pasa a ser Museo de Arte Religioso Santa Rosa de Lima.
+
+En su interior, se pueden observar, imágenes de culto, una cruz tallada del siglo XVII por un aborígen en la época en que estuvieron en el Valle los jesuitas, vestimentas religiosas de la época y la distribución en forma de cruz latina, que caracterizaba la arquitectura, de los templos antiguos.
+
+La histórica capilla representa el legado cultural más importante de Santa Rosa. Al resguardar la memoria local, el edificio permanece como el principal testigo arquitectónico de las transformaciones y del crecimiento de la ciudad.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/museo-religioso.svg'],
+    mapUrl: 'https://maps.app.goo.gl/QDVwfPqnSt7ZvZER8',
   },
 ]
 
@@ -279,32 +402,22 @@ export const cabalgataItems: HacerItem[] = [
   {
     title: 'Club Hípico El Chulengo',
     description:
-      'Escuela de equitación y centro ecuestre. Ofrece actividades recreativas, deportivas y terapéuticas para todas las edades en un entorno natural frente a las sierras. Organizan cabalgatas guiadas en temporada alta.',
+      'Centro ecuestre integral en Santa Rosa de Calamuchita, Córdoba, que combina formación deportiva, escuela de monta y actividades recreativas al aire libre en un entorno natural con vista a las sierras.',
     category: 'esparcimiento',
     subcategory: 'Cabalgatas',
-    address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
-    phone: '1161933067',
+    address: 'Camino Provincial e intersección vado Arroyo El Sauce',
+    phone: '03546-465856 / +549 11 49924383',
     gallery: ['/images/placeholder/cabalgata.svg'],
   },
   {
     title: 'Tribu Serrana',
     description:
-      'Establecimiento especializado en cabalgatas guiadas dentro de un predio de campo privado. Combina turismo activo con aprendizaje sobre historia local y flora/fauna nativas. Requiere reserva anticipada.',
+      'Cabalgatas guiadas por las sierras, el campo y el monte. <br>Un paseo pensado para todo público y sin necesidad de experiencia previa',
     category: 'esparcimiento',
     subcategory: 'Cabalgatas',
-    address: 'Santa Mónica',
+    address: 'Camino a Santa Mónica',
     phone: '351 5742283',
     gallery: ['/images/placeholder/tribu-serrana.svg'],
-  },
-  {
-    title: 'Dafne Tribu Serrana',
-    description:
-      'Cabalgata guiada por el valle del río, con un trayecto que combina paisajes serranos y naturaleza. Ideal para descubrir la fauna y flora del lugar desde la espalda de un caballo.',
-    category: 'esparcimiento',
-    subcategory: 'Cabalgatas',
-    address: 'Santa Mónica',
-    phone: '351 5742283',
-    gallery: ['/images/placeholder/dafne.svg'],
   },
   {
     title: 'Alquiler de Caballos',
@@ -312,17 +425,17 @@ export const cabalgataItems: HacerItem[] = [
       'Servicio de alquiler de caballos para recorridos independientes o guiados. Ideal para explorar los caminos de la sierra a tu propio ritmo. Incluye guía opcional y equipamiento básico.',
     category: 'esparcimiento',
     subcategory: 'Cabalgatas',
-    address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
-    phone: '03546 – 436395',
+    address: '',
+    phone: ' (03546) 15651262 / (03546) 15451809 / (03546) 15415183 / (03546) 15528388',
     gallery: ['/images/placeholder/caballos.svg'],
   },
 ]
 
 export const esparcimientoItems: HacerItem[] = [
   {
-    title: 'Sass',
+    title: 'Sala de Entretenimientos Sass',
     description:
-      'Sala de Entretenimientos SASS con juegos electrónicos distribuidos en dos plantas. Amplia gama de opciones para toda la familia. Alquiler de instalaciones para cumpleaños y eventos privados.',
+      'La Sala de Entretenimientos SASS es un lugar con  juegos electrónicos distribuido en dos plantas que ofrece una amplia gama de opciones para toda la familia. Además de su uso recreativo diario, el establecimiento brinda el servicio de alquiler de sus instalaciones como salón de eventos para la celebración de cumpleaños.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
     address: 'Libertad 106',
@@ -331,7 +444,7 @@ export const esparcimientoItems: HacerItem[] = [
   {
     title: 'Bowling Kamama',
     description:
-      'Pistas de bowling y mesas de pool. Servicio gastronómico con picadas, pizzas, tragos y cervezas. Ambiente moderno y recreativo para compartir con amigos y familiares.',
+      'Bowling Kamama es un espacio recreativo ideal para el entretenimiento familiar y social, equipado con pistas de bowling y mesas de pool. <br>El establecimiento complementa su propuesta con un servicio gastronómico que incluye picadas, variedad de pizzas, tragos y cervezas.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
     address: 'Güemes 74',
@@ -341,7 +454,7 @@ export const esparcimientoItems: HacerItem[] = [
   {
     title: 'Arca de Noé',
     description:
-      '7 parques temáticos: sector acuático, área de aventura con karting, 50+ juegos, dinosaurios, minigranja y spa. Destino familiar con opciones para todos los gustos y edades.',
+      'El Multiparque Arca de Noé reúne siete parques temáticos en un solo predio, enfocado en el entretenimiento para toda la familia. <br>Su infraestructura combina un sector acuático con piletas de olas y toboganes de 15 metros, mientras que el área de aventura ofrece kartings de última generación y más de 50 juegos para todas las edades que incluyen palestra, arquería, minigolf, laberinto y una supertirolesa de 1.200 metros. <br>El complejo completa su propuesta con un sector de dinosaurios con movimientos, realizados en  tamaño real, una minigranja interactiva diseñada para el público infantil y una zona de spa con piscinas climatizadas y servicios de relax.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
     address: 'Ruta 5 km 83.9',
@@ -352,7 +465,7 @@ export const esparcimientoItems: HacerItem[] = [
   {
     title: 'Cutulecita',
     description:
-      'En el Parador La Choza, los niños pueden disfrutar de esta calesita, algodón de azúcar, garrapiñadas, pochoclos. Parada de refrescos clásica en un entorno rústico.',
+      'En el Parador La Choza, los niños pueden disfrutar de esta calesita, o deleitarse con un algodón de azúcar, garrapiñadas, pochoclos etc.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
     address: 'Av. Pedro Roasenda',
@@ -362,27 +475,33 @@ export const esparcimientoItems: HacerItem[] = [
   {
     title: 'Cine Teatro Deportivo Italiano',
     description:
-      'Durante la temporada alta, se puede disfrutar cada noche de una obra de teatro con artistas reconocidos a nivel nacional e internacional. También proyecta cine en cartelera.',
+      'Durante la temporada alta, se puede disfrutar cada noche de una obra de teatro diferente, con artistas reconocidos a nivel nacional e internacional.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
-    address: 'Mendoza esquina',
+    address: 'Mendoza esquina Independencia',
     phone: '(03546) 42-0262',
     gallery: ['/images/placeholder/cine-teatro-italiano.svg'],
   },
   {
     title: 'Alquiler de Bicicletas',
-    description:
-      'Servicio de alquiler de bicicletas para explorar los caminos del valle y la costanera. Ideal para recorrer los paisajes de la sierra a tu propio ritmo. Incluye bicicletas de montaña y urbana para todas las edades.',
+    description: `Para los aficionados al turismo aventura, recorrer los senderos de Santa Rosa en bicicleta es una excelente alternativa y está disponible todo el año. La localidad cuenta con dos locales comerciales que ofrecen el alquiler de rodados tanto por hora como por día, permitiendo explorar los circuitos serranos y la costanera con total flexibilidad.
+
+<strong>Centro Bike</strong>
+- Dirección: calle España 130
+- Teléfonos: 03546 – 422496 / 15455943
+<strong>Bicicleteria Medina</strong>
+- Dirección: Av Roberto Giagetto y Calle Piedras
+- Teléfonos: 03546 – 436395`,
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
-    address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
-    phone: '3546 414161',
+    address: '',
+    phone: '',
     gallery: ['/images/placeholder/bicicletas.svg'],
   },
   {
     title: 'Cabalgatas',
     description:
-      'Explorá las sierras a caballo con experiencias guiadas por los mejores operadores locales. Desde recorridos familiares hasta cabalgatas de aventura, descubrí la naturaleza desde una perspectiva única.',
+      'Para los amantes de la aventura al aire libre, las cabalgatas son una opción para disfrutar paseos recorriendo cascos históricos de estancias, paisajes serranos, cruces de río y espacios de naturaleza autóctona. Para aquellos que deseen optar por una cabalgata en un espacio más agreste se pueden contactar con “Tribu Serrana o el club hípico El Chulengo”, que ofrece cabalgatas por el campo y las sierras complementado con otro tipo de actividades al aire libre.',
     category: 'esparcimiento',
     subcategory: 'Esparcimiento',
     gallery: ['/images/placeholder/cabalgata.svg'],
@@ -394,7 +513,7 @@ export const artesanosItems: HacerItem[] = [
   {
     title: 'Manos Calamuchitanas',
     description:
-      'Agrupación y feria de artesanos del Valle que comercializa productos regionales: artesanías (madera, metal, tejidos), gastronomía local (chacinados, miel, dulces) y objetos de diseño pintados a mano. Se inauguró el 7 de diciembre de 2021.',
+      'Manos Calamuchitanas es una agrupación y feria de artesanos del Valle de Calamuchita que comercializa de forma directa productos regionales. <br>Su oferta incluye artesanías tradicionales (madera, metal, tejidos), gastronomía local (chacinados, miel, dulces) y objetos de diseño pintados a mano. El paseo se inauguró el 7 de diciembre de 2021, y se encuentra en la intersección de Paseo Viena y Soberanía Nacional. <br>Está abierto los fines de semana y en temporada alta todos los días.',
     category: 'artesanos',
     address: 'Intersección Paseo Viena y Soberanía Nacional',
     hours: 'Fines de semana y temporada alta todos los días',
@@ -403,19 +522,19 @@ export const artesanosItems: HacerItem[] = [
   {
     title: 'Paseo de los Artesanos',
     description:
-      'Más de 40 puestos de madera con alfarería, cuero, textiles, joyería, cosmética natural y juguetes didácticos. Patio central con shows musicales y eventos artísticos familiares.',
+      'El Paseo de los Artesanos es un emblemático rincón cultural en el centro de Santa Rosa de Calamuchita, situado en la intersección de España y el Puente Viena, junto al río. <br>El complejo reúne más de 40 puestos de madera donde los artesanos venden directamente obras exclusivas de alfarería, cuero, textiles, joyería, cosmética natural y juguetes didácticos, sumando un patio central con shows musicales y eventos artísticos familiares.',
     category: 'artesanos',
     address: 'Intersección España y Puente Viena, junto al río',
-    hours: 'Por la tarde y noche (temporada alta y fines de semana grandes)',
+    hours: 'Por la tarde y noche (temporada alta y fines de semana largos)',
     gallery: ['/images/placeholder/paseo-artesanos.svg'],
   },
   {
     title: 'Haceres Ancestrales',
     description:
-      'Feria dedicada a las artesanías ancestrales que rescatan técnicas tradicionales de madera, barro, tela y metal. Productores locales que mantienen vivas las técnicas de las generaciones anteriores.',
+      'Esta feria se destaca por reunir a creadores, productores y artesanos tradicionales (como expertos en cuchillería artesanal, tejidos y cerámica) con el objetivo de rescatar y celebrar las raíces culturales de la región.',
     category: 'artesanos',
-    address: 'Parque Central de Santa Rosa',
-    hours: 'Fines de semana y feriados',
+    address: '',
+    hours: '',
     gallery: ['/images/placeholder/haceres-ancestrales.svg'],
   },
 ]
@@ -424,7 +543,7 @@ export const caminoProductorItems: HacerItem[] = [
   {
     title: 'El Almacén del Mate',
     description:
-      'Espacio artesanal de Ignacio Valerio dedicado a la elaboración artesanal de mates tallados en calabaza. Observá el proceso de talla y grabado, y adquirí piezas únicas con diseños inspirados en la fauna y flora local.',
+      'Ubicado en el Parador de la Montaña, a 10 kilómetros del centro de Santa Rosa de Calamuchita, internándose en las Sierras Chicas por un camino de ripio, se llega a éste maravilloso lugar que su dueño y creador denominó "El Almacén del Mate". Es un espacio artesanal creado por el galardonado artista Ignacio Valerio que constituye un atractivo turístico,  donde los viajeros pueden observar el proceso de elaboración de mates tallados en calabaza y adquirir piezas únicas . Gracias a la dedicación en su oficio, Valerio ha recibido numerosas distinciones tanto a nivel nacional como internacional.',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
     address: 'Parador de la Montaña (10 km del centro)',
@@ -433,7 +552,7 @@ export const caminoProductorItems: HacerItem[] = [
   {
     title: 'Esencias Naturales De La Meca',
     description:
-      'Firma familiar desde 1993. Destila resinas de pinos nativos y produce aceites esenciales, fragancias y cremas libres de aditivos químicos. Visitas guiadas al aroma de los bosques.',
+      'Esencias De La Meca es una firma familiar del Valle de Calamuchita que inició en 1993 destilando resinas de pinos regionales, para luego expandirse a la producción de plantas aromáticas mediante alambiques. <br>El emprendimiento elabora aceites esenciales, fragancias y cremas de exportación que se destacan por su pureza, ya que están totalmente libres de aditivos químicos. Las instalaciones están abiertas al público para constatar de forma directa todo el proceso productivo. <br>Actualmente, la empresa amplía sus cultivos de romero, salvia y lavanda para abastecer la creciente demanda de sus productos naturales',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
     address: 'Calle 3 esquina 10',
@@ -451,7 +570,7 @@ export const caminoProductorItems: HacerItem[] = [
     gallery: ['/images/placeholder/yullin.svg'],
   },
   {
-    title: 'Galería de Artes Quiroga',
+    title: 'Galería de Artes Quiroga (pendiente de confirmación)',
     description:
       'Exposición y comercialización de esculturas en hierro de Juan Carlos Quiroga, inspiradas en la cultura gaucha y el ganado. También ofrece tallados, pinturas y pirograbados en madera.',
     category: 'artesanos',
@@ -463,7 +582,7 @@ export const caminoProductorItems: HacerItem[] = [
   {
     title: 'Orfebre Caminitti y Aguaribú Cerámica',
     description:
-      'Atelier y taller abierto. Marcelo Caminiti crea obras en hierro, alpaca y madera con técnica de forja. Denise Vignolio produce vajilla y decoración en arcilla.',
+      'Caminitti Orfebre es un atelier y taller abierto en Santa Rosa de Calamuchita que fusiona las disciplinas del escultor y orfebre Marcelo Caminiti y la ceramista Denise Vignolio. Marcelo, galardonado con múltiples distinciones nacionales e internacionales, crea obras exclusivas y esculturas de gran porte,  moldeadas mediante técnicas de fundido, calado, soldadura y pulido en hierro, alpaca y madera. Por su parte, Denise complementa el espacio con una producción artesanal de vajilla y objetos utilitarios en arcilla. <br> El establecimiento invita a los visitantes a realizar un recorrido vivencial para conocer de cerca los procesos creativos, las anécdotas y la filosofía de vida de la pareja de artistas.',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
     address: 'Los Eucaliptus 175',
@@ -472,7 +591,7 @@ export const caminoProductorItems: HacerItem[] = [
   {
     title: 'Cervecería Artesanal Emily Brau',
     description:
-      'Cervecería pionera en variedades premium del Valle de Calamuchita. Recorridos guiados explican el proceso de elaboración, la malta, lúpulo y fermentación, con degustación final.',
+      'Emily Brau es la cervecería artesanal pionera en la producción y venta de variedades premium en Santa Rosa de Calamuchita. <br>El establecimiento basa su filosofía en técnicas tradicionales que priorizan los estándares de calidad por encima de los volúmenes de rentabilidad comercial. <br>El lugar ofrece a los visitantes recorridos guiados personalizados con explicaciones técnicas sobre el proceso de cocción, concluyendo la experiencia con la degustación de un estilo seleccionado por el maestro cervecero. Asimismo, la fábrica dispone de atención al público para la compra directa de todas sus bebidas y productos de merchandising.',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
     address: 'La Ribera 984',
@@ -482,7 +601,7 @@ export const caminoProductorItems: HacerItem[] = [
   {
     title: 'La Isabelina',
     description:
-      'Destilería artesanal que produce el Gin Botánico Rouge, elaborado con botánicos locales. Incluye showroom de bienestar y tienda de artículos exclusivos de diseño y productos naturales.',
+      'La Isabelina es un establecimiento que combina una destilería artesanal con un showroom de bienestar y una tienda de artículos exclusivos. <br>En el sector de destilería, el público puede observar el proceso de elaboración en vivo de su producto estrella, el gin. <br>Dentro de las distintas variedades que se producen en el lugar, destaca el Gin Botánico Rouge, una bebida que recibió medallas de plata en certámenes a nivel nacional. Las instalaciones permiten a los visitantes conocer la fabricación y probar las alternativas disponibles. <br>El lugar integra también un espacio enfocado en el cuidado personal, donde se exhiben y comercializan fragancias, aceites esenciales y cremas de origen natural. <br>También podrán encontrar  objetos decorativos exclusivos y recuerdos de la región.',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
     gallery: ['/images/placeholder/la-isabelina.svg'],
@@ -492,8 +611,29 @@ export const caminoProductorItems: HacerItem[] = [
 export const natureItems: HacerItem[] = [
   {
     title: 'Cerro Vía Crucis',
-    description:
-      'El sendero al Cerro Vía Crucis es uno de los más elegidos para abrazar el sueño de llegar a la cima. El trekking dura una hora y media hasta la cruz más alta, con vistas panorámicas del Valle de Calamuchita. Recorre 14 estaciones con dificultad media.',
+    description: `¡Prepárate para desafiar tus límites y llegar a la cima de la ciudad!
+
+El cordón de las Sierras Chicas, eterno centinela del Valle, es el lugar que todos desean alcanzar. El sendero al Cerro Vía Crucis es uno de los más elegidos para abrazar el sueño de llegar a la cima.
+
+De dificultad media, el sendero recorre 14 estaciones y al llegar a la cima conseguiremos una imponente vista panorámica de todo el Valle de Calamuchita.
+
+El trekking es de una hora y media ida y vuelta. Desde la primera cruz ya podrás obtener una hermosa vista de toda la ciudad y el trayecto del Río Santa Rosa.
+
+Ingreso
+Todo el año, aunque según las condiciones meteorológicas puede existir alguna restricción en el ingreso a este sector. Antes de iniciar el trayecto, consultar en las oficinas de información turística o en informes de la base del Cerro.
+
+<strong>Horarios:</strong>
+
+<em>- Temporada alta:</em>
+Todos los días de 09:00 hs a 17:00 hs con permanencia hasta las 19:00hs
+
+<em>- Temporada baja:</em>
+Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia hasta las 18:00 hs.
+
+<strong>Recomendaciones:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojar residuos.
+- No encender fuego.`,
     category: 'naturaleza',
     difficulty: 'Media',
     duration: '1h 30min',
@@ -510,8 +650,18 @@ export const natureItems: HacerItem[] = [
   },
   {
     title: 'Desafío Aguarayba',
-    description:
-      'Recorrido guiado de seis kilómetros en las Sierras Chicas con dificultad intermedia. El itinerario atraviesa el cauce de la Cañada del Durazno y culmina en una plataforma elevada con vistas panorámicas del Valle.',
+    description: `Esta propuesta combina el ejercicio físico con la contemplación de entornos autóctonos mediante un recorrido guiado de seis kilómetros en las Sierras Chicas. El itinerario demanda cerca de tres horas de marcha y presenta una exigencia intermedia. La caminata inicia su trayecto atravesando el cauce de la Cañada del Durazno y, a medida que se avanza, el relieve revela paradores fotográficos ideales con vistas panorámicas excepcionales.
+
+El ingreso al sendero se localiza sobre la Ruta Provincial 5, exactamente a doscientos metros hacia el norte de la intersección con la Avenida Fuerza Aérea. La aventura culmina en una plataforma elevada que domina toda la extensión del Valle. Dado que el circuito transcurre dentro de un establecimiento de propiedad privada, el acceso está restringido: la excursión se coordina de manera exclusiva a través de la Secretaría de Turismo y requiere el acompañamiento obligatorio de un guía habilitado.
+
+<strong>Ingreso:</strong>
+
+Las excursiones se organizan durante el año los fines de semana largos y durante toda la temporada de verano.
+
+<strong>A tener en cuenta:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojes residuos.
+- No encender fuego.`,
     category: 'naturaleza',
     difficulty: 'Intermedia',
     duration: '~3h',
@@ -520,8 +670,20 @@ export const natureItems: HacerItem[] = [
   },
   {
     title: 'Circuito del Arroyo Seco',
-    description:
-      'Recorrido de ida y vuelta de aproximadamente 6,2 km con poca dificultad. Conecta el sector del Calicanto Jesuita con la Escuela Rural José Ingenieros, cruzando el arroyo 18 veces.',
+    description: `Este sendero de 6,2 km (ida y vuelta) une el sector del Calicanto Jesuita con la Escuela Rural José Ingenieros, bordeando el entorno natural del Arroyo Seco. Gracias a su escaso desnivel, presenta una dificultad general baja, ideal para disfrutar del paisaje sin grandes exigencias físicas.
+
+El principal atractivo y particularidad del recorrido son sus 18 cruces de arroyo (contando ida y vuelta). Al no existir puentes, estos pasos requieren precaución y la asistencia permanente del guía, ya que el terreno varía según el caudal del agua y las condiciones climáticas.
+
+Importante: Al desarrollarse dentro de una propiedad privada, el acceso libre no está permitido. La excursión se coordina exclusivamente a través de la Secretaría de Turismo y requiere el acompañamiento obligatorio de un guía habilitado.
+
+<strong>Ingreso:</strong>
+
+Las excursiones se organizan durante el año los fines de semana largos y durante toda la temporada de verano.
+
+<strong>A tener en cuenta:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojes residuos.
+- No encender fuego.`,
     category: 'naturaleza',
     difficulty: 'Baja',
     distance: '6.2 km',
@@ -642,71 +804,77 @@ export const balneariosItems: HacerItem[] = [
 export const paseosItems: HacerItem[] = [
   {
     title: 'Complejo La Estancia',
-    description:
-      'Antesala del casco histórico. Fue posta de recambio, oficina de correos, escuela, primer hotel y terminal. Hoy alberga un moderno Salón de Eventos y Convenciones, espacio multicentro para todo tipo de actividades.',
+    description: `Santa Rosa ofrece sitios que conservan su identidad e idiosincrasia en su patrimonio natural y cultural. Paraísos llenos de historia y naturaleza agreste. Lugares para deleitarse con delicias gastronómicas, hierbas y tradiciones. Cada uno con sonidos y silencios peculiares, pero compartiendo los mismos horizontes infinitos y cielos estrellados. Todo esto y más es lo que “Complejo la Estancia” promete si te tomas un tiempo para visitarlo.
+
+A pocos km del centro, un amplio y sereno predio cargado de historia, es la antesala del soberbio casco, catalogado como emblema de nuestra localidad.
+
+En principio fue una posta de recambio de caballos, en épocas del entonces Camino Real al Alto Perú. Luego se convirtió en oficina de correos, después en policía, más adelante la primera escuela zonal y, finalmente, el primer hotel de nuestro Valle y la primera estación terminal.
+
+El pasar de los años siguió dando cambios a La Estancia, hacia el año 1990, donde se inició un ambicioso proyecto; con áreas deportivas, cabañas y albergue.
+
+El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy se utiliza solamente como Salón de Eventos y Convenciones.`,
     category: 'paseos',
     gallery: ['/images/placeholder/complejo-estancia.svg'],
   },
   {
     title: 'Plazoleta del Tercer Milenio',
-    description:
-      'Alberga una escultura de tres cuerpos abstractos sobre piedra de granito negro de 8 toneladas, creada por el artista Hugo Coya. Representa la evolución del hombre y el cosmos.',
+    description: `La Plazoleta del Tercer Milenio se encuentra ubicada a metros del Puente de Hierro, específicamente en la intersección de la costanera Pedro Roasenda y el camino a Yacanto. Este espacio público alberga un monumento realizado en hierro, cobre y bronce por el reconocido artista local Juan Carlos Quiroga. La obra se compone de tres cuerpos abstractos sin rostros que representan a un hombre, una mujer y un niño, los cuales se elevan sobre una piedra de granito negro de ocho toneladas que se conserva en su estado original. A través de este diseño, la escultura busca plasmar el concepto de "La familia como punto de partida y apoyo".`,
     category: 'paseos',
     gallery: ['/images/placeholder/plazoleta-milenio.svg'],
   },
   {
     title: 'Monumento a la Madre',
     description:
-      'Inaugurado el 17 de octubre de 1972. Escultura de cemento armado que rinde homenaje a las madres, con una figura maternal que abraza a un niño.',
+      'El Monumento a la Madre, inaugurado el 17 de octubre de 1972, es un representativo hito urbano ubicado en una de las calles principales de Santa Rosa de Calamuchita. El espacio, que anteriormente funcionaba solo como una rotonda con una fuente, fue transformado para albergar esta escultura de cemento que rinde homenaje a todas las madres de la comunidad y muestra a una figura materna sosteniendo a su hijo en brazos.',
     category: 'paseos',
     gallery: ['/images/placeholder/monumento-madre.svg'],
   },
   {
     title: 'Monumento a Güemes',
     description:
-      'Monumento emblemático en una de las calles principales de la ciudad, dedicado al héroe de la Independencia y a la Revolución de los Patirijos, Juan José Paso y Francisco Narciso de Güemes.',
+      'El busto y monumento al General Martín Miguel de Güemes en Santa Rosa de Calamuchita se encuentra ubicado en la Avenida Pedro Roasenda, justo al frente del icónico Puente Colgante. <br>Este espacio de homenaje e identidad patria fue inaugurado por la municipalidad el 16 de noviembre de 2025. La pieza que corona el monumento, el busto del héroe nacional gaucho, fue una donación realizada por el director del Museo de Güemes de Salta. El lugar, conocido también como la Plazoleta Güemes, se ha convertido en el punto de encuentro local para conmemorar cada junio su paso a la inmortalidad con desfiles gauchos.',
     category: 'paseos',
     gallery: ['/images/placeholder/monumento-guemes.svg'],
   },
   {
     title: 'Mirador del Valle',
     description:
-      'Punto de observación con vistas panorámicas del Valle de Calamuchita. Ideal para fotos y contemplar los atardeceres sobre las sierras.',
+      'Se inauguró a fines del año 2021, se encuentra ubicado sobre calle Corrientes y cuenta con una estructura donde señalizan los puntos cardinales. <br>Se puede apreciar una vista panorámica de las sierras grandes y la ciudad.',
     category: 'paseos',
     gallery: ['/images/placeholder/mirador-valle.svg'],
   },
   {
     title: 'Paseo del Remanso',
     description:
-      'Espacio público con anfiteatro descubierto frente al río. Escenario de mega eventos multitudinarios. Inicia el Kilómetro 0 de los circuitos turísticos del Valle de Calamuchita.',
+      'El Paseo del Remanso es uno de los espacios recreativos más destacados de Santa Rosa de Calamuchita. Ubicado junto al río, cuenta con un anfiteatro al aire libre donde se realizan eventos y espectáculos culturales. Además, es el punto de partida del “Kilómetro 0”, desde donde comienzan diversos circuitos turísticos de la ciudad.',
     category: 'paseos',
     gallery: ['/images/placeholder/paseo-remanso.svg'],
   },
   {
     title: 'Paseo Las Higueras',
     description:
-      'Paseo peatonal inaugurado el 10 de diciembre de 2018. Obras del orfebre Marcelo Caminitti. Conecta las arterias principales del casco céntrico, diseñado para la convivencia familiar.',
+      'Continuando con la misma línea de remodelación del centro de la ciudad, se inauguró el 10 de diciembre de 2018 este paseo peatonal que comunica las arterias principales del casco céntrico. En él se pueden apreciar obras del orfebre y escultor Marcelo Caminitti.',
     category: 'paseos',
     gallery: ['/images/placeholder/paseo-las-higueras.svg'],
   },
   {
     title: 'Paseo Libertad',
     description:
-      'Corredor peatonal inaugurado el 10 de diciembre de 2017. Veredas adoquinadas, fuentes decorativas, áreas de descanso y esculturas de avifauna del río.',
+      'Paseo Libertad es un corredor de prioridad peatonal que fusiona modernidad, cultura y esparcimiento. Este espacio fue inaugurado el 10 de diciembre de 2017 en el marco de las celebraciones por el 140.° aniversario de la fundación de la localidad. <br> Su diseño transformó integralmente el casco céntrico, sumando veredas adoquinadas, pasarelas, una fuente ornamental y áreas de descanso pensadas para disfrutar del sector comercial. A lo largo del recorrido destacan las esculturas de hierro del orfebre Marcelo Caminitti, dedicadas a la avifauna autóctona. Durante la temporada alta y fines de semana largos, el paseo se convierte en un escenario para los artistas locales.',
     category: 'paseos',
     gallery: ['/images/placeholder/paseo-libertad.svg'],
   },
   {
     title: 'Paseo de la Historia',
     description:
-      'Exhibe 4 esculturas sobre la calle Humberto Salgado: "Origenario", "Peón Rural Mestizo", "Mercedes Prado Núñez" e "Inmigrantes". Narran la historia local en forma artística.',
+      'Ubicado en el casco histórico sobre la calle Humberto Salgado, el Paseo de la Historia exhibe cuatro esculturas que relatan la identidad local. La primera obra, de Marcelo Caminiti, rinde homenaje al Originario de las sierras cordobesas y a los primeros pueblos cazadores y agricultores. La segunda, realizada por Luciano Carbajo, representa al Peón Rural Mestizo como el gaucho serrano que forjó las tradiciones actuales fusionando raíces indígenas, africanas y europeas. La tercera escultura, de Ariel Conti, distingue a Mercedes Prado Núñez, dueña de la estancia Santa Rosa que donó en 1877 las tierras para fundar la localidad junto a su esposo Estanislao Baños. Por último, la obra de Javier Rivara dedicada a los Inmigrantes de todos los tiempos reconoce tanto a las corrientes europeas históricas como a las familias de diversas provincias argentinas que llegan cada año.',
     category: 'paseos',
     gallery: ['/images/placeholder/paseo-historia.svg'],
   },
   {
     title: 'Chau Sostenido',
     description:
-      'Paseo emblemático en el centro de la ciudad que alberga el mural "Chau Sostenido", una obra que representa la identidad del lugar y su gente.',
+      'Espacio de reflexión y recuerdos que nos convoca a pensar la realidad desde la ausencia de nuestros afectos y a considerar que ellos nos siguen acompañando con un aura de nostalgias. Para aquellos que vivieron y amaron este lugar. <br> Emplazado a orillas del río y formando parte de nuestra hermosa costanera. <br> <strong> Autor: Oscar De La Mano </strong>',
     category: 'paseos',
     gallery: ['/images/placeholder/chau-sostenido.svg'],
   },
@@ -834,7 +1002,7 @@ export const visitarCategories: VisitCategory[] = [
         name: 'costanera-y-balnearios',
         label: 'Costanera y Balnearios',
         description:
-          'A lo largo del río Santa Rosa se despliega una amplia red de balnearios y paradores con playas, asadores, mesas, bancos y áreas de juegos. Hay opciones cerca del centro y en zonas más tranquilas para disfrutar el río y la costanera.',
+          'El río Santa Rosa constituye uno de los principales atractivos naturales de la ciudad y se consolida como el eje central de su oferta recreativa. A partir de su curso fluvial se desprenden múltiples actividades al aire libre que invitan a acompañar su recorrido, permitiendo a residentes y visitantes explorar el entorno y aprovechar al máximo el potencial',
         items: balneariosItems,
       },
     ],
@@ -853,7 +1021,7 @@ export const visitarCategories: VisitCategory[] = [
       {
         name: 'esparcimiento',
         label: 'Esparcimiento',
-        description: 'La localidad despliega un abanico de actividades recreativas para compartir con amigos y familiares. Desde salas de entretenimiento hasta espacios al aire libre, pasando por cabalgatas por las sierras. Todo pensado para disfrutar en cualquier temporada.',
+        description: 'Santa Rosa ofrece una amplia variedad de actividades recreativas para complementar la experiencia de los visitantes. Tras recorrer el río, ascender los senderos de montaña, visitar los museos locales y registrar la clásica fotografía en la Escalera de los Inmigrantes, la localidad dispone de múltiples opciones de entretenimiento y esparcimiento adaptadas a las diferentes preferencias.',
         items: esparcimientoItems,
       },
       {
@@ -874,7 +1042,7 @@ export const visitarCategories: VisitCategory[] = [
     name: 'paseos',
     label: 'Paseos / Lugares de Interés',
     description:
-      'Santa Rosa de Calamuchita combina su entorno natural, su legado histórico y su moderna arquitectura en destinos atractivos. Sitios que conservan su identidad e idiosincrasia en su patrimonio natural y cultural.',
+      'Santa Rosa de Calamuchita es uno de los destinos más atractivos de la provincia gracias a la combinación de su entorno natural, su legado histórico y su moderna arquitectura.',
     items: paseosItems,
   },
 ]

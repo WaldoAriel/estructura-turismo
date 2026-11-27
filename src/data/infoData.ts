@@ -225,7 +225,7 @@ export const travelAgencies = [
   {
     name: 'ATI-TOUR',
     phone: '3546-477120 / 03546-422398',
-    web: 'www.asesoriaturistica.com.ar',
+    web: 'asesoriaturistica.com.ar',
   },
   {
     name: 'FANTASIAS EVYT',
@@ -234,17 +234,17 @@ export const travelAgencies = [
   {
     name: 'QUINTEROS VIAJES',
     phone: '351 4659000',
-    web: 'https://quinterosviajes.com/',
+    web: 'quinterosviajes.com/',
   },
   {
     name: 'ALTO RUMBO TURISMO ALTERNATIVO',
     phone: '351 2064061',
-    web: 'https://altorumbo.tur.ar/',
+    web: 'altorumbo.tur.ar/',
   },
   {
     name: 'PLANISFERIO VIAJES',
     phone: '3546 453376',
-    web: 'https://planisferioviajes.com/#!/hotel',
+    web: 'planisferioviajes.com.ar',
   },
 ]
 
@@ -257,7 +257,7 @@ export const contactInfo = {
 
 export const usefulPhones = [
   { category: 'Municipalidad', label: 'Municipalidad', number: '03546-429650 / 420667' },
-  { category: 'Turismo', label: 'Secretaría de Turismo, Cultura y Deportes', number: '03546-429652 / 654' },
+  { category: 'Turismo', label: 'Secretaría de Turismo, Cultura y Deportes', number: '03546-429652 / 429654' },
   { category: 'Turismo', label: 'WhatsApp Secretaría de Turismo', number: '3546 528914' },
   { category: 'Deportes', label: 'Centro de Formación Deportiva', number: '3546 561920' },
   { category: 'Turismo', label: 'Calidad y Fiscalización Turística', number: '3546 436907' },
@@ -265,7 +265,7 @@ export const usefulPhones = [
   { category: 'Turismo', label: 'Oficina Regional de Turismo', number: '3546 571272' },
   { category: 'Cultura', label: 'Casa del Bicentenario', number: '03546-429653' },
   { category: 'Emergencias', label: 'D.I.S.P.O.', number: '3546 400190' },
-  { category: 'Emergencias', label: 'Policía', number: '101 / 911' },
+  { category: 'Emergencias', label: 'Policía', number: '101 / 911 / 426680' },
   { category: 'Emergencias', label: 'Patrulla Urbana', number: '3546 400190' },
   { category: 'Emergencias', label: 'Bomberos', number: '100 / 103 – 03546 421750' },
   { category: 'Emergencias', label: 'Hospital Regional Eva Perón', number: '107 / 03546-426681' },
@@ -309,7 +309,7 @@ export const faqs: FAQ[] = [
   {
     question: '¿Dónde se encuentra el banco? ¿Hay casa de cambio?',
     answer:
-      'El cambio de moneda se puede realizar en el banco o en las casas de cambio ubicadas en el centro de la ciudad.\n\nBanco Provincia de Córdoba\nDirección: Libertad 599\nHorario: de 8:00 a 13:00\nCajero Link\n\nVan Martin\nLibertad 610\n03546 421167 Celular 3546 511478\n\nDólar Cash\nLibertad 383',
+      'El cambio de moneda se puede realizar en el banco o en las casas de cambio ubicadas en el centro de la ciudad.\n\nBanco Provincia de Córdoba\nDirección: Libertad 599\nHorario: de 8:00 a 13:00\nCajero Link\n\nVan Martin\nLibertad 610\n03546 421167 Celular 3546 511478\n\nDólar Cash\nLibertad 383\n\nFinanciera 888\nMendoza 150\n3546 15500888',
   },
   {
     question: '¿Se puede ir a cualquier parte del río o solamente a los balnearios?',

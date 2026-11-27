@@ -112,6 +112,12 @@ export default function VisitarDetalle() {
                 'La costanera del río Santa Rosa es el eje recreativo principal de la ciudad. Combina la preservación del ecosistema serrano con infraestructura de mantenimiento, cartelería indicativa y depósitos de residuos. Su recorrido, adaptado para peatones, ciclistas y vehículos, articula balnearios y paseos como la Rambla de las Fuentes, la Plaza de la Familia y el Paseo del Remanso.',
               category: categoryData.name,
             },
+            {
+              title: 'Nuestros Balnearios',
+              description:
+                'A lo largo del río Santa Rosa se complementa con una amplia red de balnearios y paradores distribuidos estratégicamente en su extensión. Estos espacios están equipados con infraestructura recreativa que incluye servicios de asadores, mesas, bancos y áreas de juegos infantiles. La variedad de opciones disponibles permite a los usuarios seleccionar sectores adaptados a sus preferencias específicas, existiendo alternativas tanto en cercanías del núcleo urbano como en zonas más alejadas y tranquilas.',
+              category: categoryData.name,
+            },
           ]
         : []
     itemsToShow = [...introItems, ...(sub.items || [])]
@@ -132,7 +138,16 @@ export default function VisitarDetalle() {
       resolveItem(resolvedItem)
     }
   } else {
-    itemsToShow = [
+    itemsToShow = []
+    if (categoryData.name === 'naturaleza') {
+      itemsToShow.push({
+        title: 'Caminatas',
+        description:
+          'Las caminatas por la extensa costanera representan una de las mejores opciones para apreciar la riqueza paisajística del río Santa Rosa. Cientos de turistas y vecinos eligen diariamente este recorrido para su esparcimiento, disfrutando de la naturaleza local mientras realizan diversas actividades al aire libre. Actualmente, este entorno ofrece un paseo integrado mediante puentes y pasarelas peatonales. El recorrido articula sectores de esparcimiento clave como la Rambla de las Fuentes, la Plaza de la familia y el "Paseo del Remanso", infraestructuras modernas diseñadas para potenciar y poner en valor el paisaje natural.',
+        category: categoryData.name,
+      })
+    }
+    itemsToShow.push(
       ...(categoryData.items || []),
       ...(categoryData.subcategories || []).map((sub) => ({
         title: sub.label,
@@ -140,7 +155,7 @@ export default function VisitarDetalle() {
         category: categoryData.name,
         __subcategorySlug: slugify(sub.label),
       })),
-    ]
+    )
   }
 
   const baseGradient = visitarCategoryGradients[categoryData.label] || municipalGradients.ocean
@@ -446,9 +461,13 @@ export default function VisitarDetalle() {
                         <Typography variant="h5" component="h2" sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, mb: 2, color: 'var(--color-text-primary)', fontSize: { xs: '1.5rem', md: '2rem' } }}>
                           {item.title}
                         </Typography>
-                        <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, mb: 3, maxWidth: 800 }}>
-                          {item.description}
-                        </Typography>
+                        <Typography
+                          component="div"
+                          variant="body1"
+                          color="text.secondary"
+                          sx={{ lineHeight: 1.8, mb: 3, maxWidth: 800, whiteSpace: 'pre-line' }}
+                          dangerouslySetInnerHTML={{ __html: item.description }}
+                        />
 
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 3 }}>
                           {item.address && (
@@ -627,15 +646,16 @@ export default function VisitarDetalle() {
                           {item.title}
                         </Typography>
                         <Typography
+                          component="div"
                           variant="body2"
                           sx={{
                             color: 'var(--color-text-secondary)',
                             lineHeight: 1.7,
                             mb: 3,
+                            whiteSpace: 'pre-line',
                           }}
-                        >
-                          {item.description}
-                        </Typography>
+                          dangerouslySetInnerHTML={{ __html: item.description }}
+                        />
 
                         <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
                           {item.address && (

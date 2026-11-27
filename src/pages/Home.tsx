@@ -256,14 +256,14 @@ export default function Home() {
               variant="body1"
               color="text.secondary"
               sx={{
-                textAlign: 'center',
+                textAlign: 'justify',
                 maxWidth: 700,
                 mx: 'auto',
                 lineHeight: 1.7,
                 mb: 5,
               }}
             >
-              Historia, naturaleza y actividades para todos los gustos.
+              Santa Rosa de Calamuchita es el corazón vibrante del valle, donde la imponente belleza natural se fusiona con una oferta cultural y de entretenimiento única. Nuestra ciudad trasciende sus postales tradicionales de sierras, ríos cristalinos y playas para consolidarse como un destino activo, dinámico y lleno de vida durante todo el año.
             </Typography>
           </motion.div>
 

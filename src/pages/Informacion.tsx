@@ -112,7 +112,7 @@ export default function Informacion() {
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING_STANDARD, delay: 0.05 }}>
                 <Box sx={{ mt: 4, mb: 4 }}>
-                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, fontSize: '1.05rem', maxWidth: 900, mx: 'auto' }}>
+                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, fontSize: '1.05rem', maxWidth: 900, mx: 'auto', textAlign: 'justify'}}>
                     {sobreSantaRosaContent.intro}
                   </Typography>
                 </Box>
@@ -137,7 +137,7 @@ export default function Informacion() {
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, fontStyle: 'italic', mb: 2 }}>
                         {sobreSantaRosaContent.historySection.subtitle}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                         {sobreSantaRosaContent.historySection.content}
                       </Typography>
                     </CardContent>
@@ -263,7 +263,20 @@ export default function Informacion() {
                     <CardContent sx={{ p: 3 }}>
                       <Typography variant="h6" sx={{ fontWeight: 600, mb: 1.5, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>{agency.name}</Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mb: 1 }}><strong>📞 Teléfono:</strong> {agency.phone}</Typography>
-                      {agency.web && <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}><strong>🌐 Web:</strong> {agency.web}</Typography>}
+                      {agency.web && (
+                        <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                          <strong>🌐 Web:</strong>{' '}
+                          <Link
+                            href={`https://${agency.web.replace(/^https?:\/\//, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            underline="hover"
+                            sx={{ color: 'var(--color-secondary)', fontWeight: 600, textDecoration: 'none' }}
+                          >
+                            {agency.web}
+                          </Link>
+                        </Typography>
+                      )}
                     </CardContent>
                   </Card>
                 ))}
