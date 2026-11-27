@@ -21,7 +21,7 @@ const PLACEHOLDER_IMAGES: Record<string, string[]> = {
   'Cerro Vía Crucis': ['/images/placeholder/cerro-via-crucis.svg', '/images/placeholder/cerro-via-crucis.svg'],
   'Reserva Natural La Cascada': ['/images/placeholder/la-cascada.svg', '/images/placeholder/la-cascada.svg'],
   'Desafío Aguarayba': ['/images/placeholder/aguarayba.svg', '/images/placeholder/aguarayba.svg'],
-  'Circuito del Arroyo Seco': ['/images/placeholder/arroyo-seco.svg'],
+  'Circuito del Arroyo Seco': ['/images/arroyo-seco-1.jpg'],
   'Costanera y Balnearios': ['/images/placeholder/costanera.svg'],
   'Calicanto Jesuita': ['/images/placeholder/calicanto.svg', '/images/placeholder/calicanto.svg'],
   'Puente Colgante': ['/images/placeholder/puente-colgante.svg'],
@@ -45,7 +45,6 @@ const PLACEHOLDER_IMAGES: Record<string, string[]> = {
   'El Almacén del Mate': ['/images/placeholder/almacen-mate.svg'],
   'Esencias Naturales De La Meca': ['/images/placeholder/esencias.svg'],
   'Establecimiento Apícola Yullin': ['/images/placeholder/yullin.svg'],
-  'Galería de Artes Quiroga': ['/images/placeholder/galaria-quiroga.svg'],
   'Orfebre Caminitti y Aguaribú Cerámica': ['/images/placeholder/orfebre.svg'],
   'Cervecería Artesanal Emily Brau': ['/images/placeholder/emily-brau.svg'],
   'La Isabelina': ['/images/placeholder/la-isabelina.svg'],
@@ -110,7 +109,25 @@ Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia h
   },
   {
     title: 'Reserva Natural La Cascada',
-    description: 'Sendero de 1.700 metros que bordea el arroyo Loyola, con duración de 1 hora para llegar a un espectacular salto de agua de 6 metros. Dentro del recorrido se pueden apreciar árboles nativos y aves locales. Cada 150 metros hay postas numeradas del 1 al 10.',
+    description: `La Reserva Natural La Cascada es uno de los lugares más visitados de Santa Rosa de Calamuchita para renovar energías en pleno bosque serrano. A través de un sendero de 1.700 metros que bordea el arroyo Loyola, con una duración de 1 hora para llegar, la caminata propone un equilibrio perfecto entre la tranquilidad de la naturaleza y un desafío físico que se ve recompensado con un espectacular salto de agua de 6 metros.
+
+Dentro del recorrido se pueden apreciar árboles y plantas nativas como Talas, Molles, Espinillos, Chañares, Piquillines, Peperina y dentro de la fauna cabe destacar la presencia de aves como Mirlos, Semilleros, Carpinteros, y Rey del Bosque.
+
+Durante el recorrido cada 150 metros se encuentran ubicadas postas numeradas del 1 al 10. El visitante podrá optar desde la posta número 7 por dos circuitos: circuito alto y circuito bajo, para llegar al pie de la cascada.
+
+Tener en cuenta que el sendero tiene horarios de ingreso y egreso, con un registro de visitantes.
+
+<strong>Horarios:</strong>
+
+- Temporada alta:
+Se puede ingresar todos los días de 09:00 hs a 17:00 hs con permanencia hasta las 19:00 hs
+- Temporada baja:
+Viernes, sábados y domingos de 10:00 hs a 16:00 hs con permanencia hasta las 18:00 hs.
+
+<strong>Recomendaciones:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojar residuos.
+- No encender fuego.`,
     category: 'senderismo',
     hours: 'Temporada alta: 09:00 a 17:00 hs (permanencia hasta 19:00)\nTemporada baja: Vie, sáb, dom 10:00 a 16:00 hs (permanencia hasta 18:00)',
     recommendations: 'Llevar agua, protector solar, ropa y calzado adecuados. No arrojar residuos. No encender fuego.',
@@ -118,6 +135,7 @@ Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia h
     duration: '1h ida',
     distance: '1.7 km',
     gallery: ['/images/placeholder/la-cascada.svg', '/images/placeholder/la-cascada.svg'],
+    mapUrl: 'https://maps.app.goo.gl/pUzczGUuGHguxka48',
   },
   {
     title: 'Desafío Aguarayba',
@@ -165,7 +183,13 @@ Las excursiones se organizan durante el año los fines de semana largos y durant
       'Llevar agua, protector solar, ropa y calzado adecuados. No arrojar residuos. No encender fuego. Reserva con anticipación.',
     difficulty: 'Baja',
     distance: '6.2 km',
-    gallery: ['/images/placeholder/arroyo-seco.svg'],
+    gallery: [
+      '/images/arroyo-seco-1.jpg',
+      '/images/arroyo-seco-2.jpg',
+      '/images/arroyo-seco-3.jpg',
+      '/images/arroyo-seco-4.jpg',
+      '/images/arroyo-seco-5.jpg',
+    ],
     mapUrl: 'https://maps.app.goo.gl/it3BXZJVo2aB2QHT9?g_st=iw',
   },
 ]
@@ -570,16 +594,6 @@ export const caminoProductorItems: HacerItem[] = [
     gallery: ['/images/placeholder/yullin.svg'],
   },
   {
-    title: 'Galería de Artes Quiroga (pendiente de confirmación)',
-    description:
-      'Exposición y comercialización de esculturas en hierro de Juan Carlos Quiroga, inspiradas en la cultura gaucha y el ganado. También ofrece tallados, pinturas y pirograbados en madera.',
-    category: 'artesanos',
-    subcategory: 'Camino del Productor',
-    address: 'Güemes 268',
-    phone: '351 62888336 / 421511',
-    gallery: ['/images/placeholder/galaria-quiroga.svg'],
-  },
-  {
     title: 'Orfebre Caminitti y Aguaribú Cerámica',
     description:
       'Caminitti Orfebre es un atelier y taller abierto en Santa Rosa de Calamuchita que fusiona las disciplinas del escultor y orfebre Marcelo Caminiti y la ceramista Denise Vignolio. Marcelo, galardonado con múltiples distinciones nacionales e internacionales, crea obras exclusivas y esculturas de gran porte,  moldeadas mediante técnicas de fundido, calado, soldadura y pulido en hierro, alpaca y madera. Por su parte, Denise complementa el espacio con una producción artesanal de vajilla y objetos utilitarios en arcilla. <br> El establecimiento invita a los visitantes a realizar un recorrido vivencial para conocer de cerca los procesos creativos, las anécdotas y la filosofía de vida de la pareja de artistas.',
@@ -641,12 +655,30 @@ Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia h
   },
   {
     title: 'Reserva Natural La Cascada',
-    description:
-      'Sendero de 1.700 metros que bordea el arroyo Loyola, con duración de 1 hora para llegar a un espectacular salto de agua de 6 metros. Dentro del recorrido se pueden apreciar árboles nativos y aves locales. Cada 150 metros hay postas numeradas del 1 al 10.',
+    description: `La Reserva Natural La Cascada es uno de los lugares más visitados de Santa Rosa de Calamuchita para renovar energías en pleno bosque serrano. A través de un sendero de 1.700 metros que bordea el arroyo Loyola, con una duración de 1 hora para llegar, la caminata propone un equilibrio perfecto entre la tranquilidad de la naturaleza y un desafío físico que se ve recompensado con un espectacular salto de agua de 6 metros.
+
+Dentro del recorrido se pueden apreciar árboles y plantas nativas como Talas, Molles, Espinillos, Chañares, Piquillines, Peperina y dentro de la fauna cabe destacar la presencia de aves como Mirlos, Semilleros, Carpinteros, y Rey del Bosque.
+
+Durante el recorrido cada 150 metros se encuentran ubicadas postas numeradas del 1 al 10. El visitante podrá optar desde la posta número 7 por dos circuitos: circuito alto y circuito bajo, para llegar al pie de la cascada.
+
+Tener en cuenta que el sendero tiene horarios de ingreso y egreso, con un registro de visitantes.
+
+<strong>Horarios:</strong>
+
+- Temporada alta:
+Se puede ingresar todos los días de 09:00 hs a 17:00 hs con permanencia hasta las 19:00 hs
+- Temporada baja:
+Viernes, sábados y domingos de 10:00 hs a 16:00 hs con permanencia hasta las 18:00 hs.
+
+<strong>Recomendaciones:</strong>
+- Llevar agua, protector solar, ropa y calzado adecuados.
+- No arrojar residuos.
+- No encender fuego.`,
     category: 'naturaleza',
     difficulty: 'Baja a media',
     duration: '1h ida',
     distance: '1.7 km',
+    mapUrl: 'https://maps.app.goo.gl/pUzczGUuGHguxka48',
   },
   {
     title: 'Desafío Aguarayba',
@@ -687,6 +719,14 @@ Las excursiones se organizan durante el año los fines de semana largos y durant
     category: 'naturaleza',
     difficulty: 'Baja',
     distance: '6.2 km',
+    gallery: [
+      '/images/arroyo-seco-1.jpg',
+      '/images/arroyo-seco-2.jpg',
+      '/images/arroyo-seco-3.jpg',
+      '/images/arroyo-seco-4.jpg',
+      '/images/arroyo-seco-5.jpg',
+    ],
+    mapUrl: 'https://maps.app.goo.gl/it3BXZJVo2aB2QHT9?g_st=iw',
   },
 ]
 

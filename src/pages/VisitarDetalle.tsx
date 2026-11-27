@@ -113,9 +113,9 @@ export default function VisitarDetalle() {
               category: categoryData.name,
             },
             {
-              title: 'Nuestros Balnearios',
+              title: 'Río Santa Rosa',
               description:
-                'A lo largo del río Santa Rosa se complementa con una amplia red de balnearios y paradores distribuidos estratégicamente en su extensión. Estos espacios están equipados con infraestructura recreativa que incluye servicios de asadores, mesas, bancos y áreas de juegos infantiles. La variedad de opciones disponibles permite a los usuarios seleccionar sectores adaptados a sus preferencias específicas, existiendo alternativas tanto en cercanías del núcleo urbano como en zonas más alejadas y tranquilas.',
+                'El Río Santa Rosa es uno de los principales atractivos naturales de Santa Rosa de Calamuchita y un lugar ideal para disfrutar del aire libre durante todo el año. <br>Su recorrido atraviesa la ciudad y ofrece distintos espacios para descansar, disfrutar de sus balnearios y caminar junto a la costanera o simplemente contemplar el paisaje serrano. <br>Sus aguas, el entorno natural y los espacios recreativos convierten al río en un punto de encuentro para familias, amigos y visitantes. <br>¡Vení a disfrutar del Río Santa Rosa y conectá con la naturaleza!',
               category: categoryData.name,
             },
           ]
@@ -233,35 +233,33 @@ export default function VisitarDetalle() {
             </Typography>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...SPRING_STANDARD, delay: 0.04 }}
-          >
-            <Typography
-              variant="body1"
-              sx={{
-                color: 'rgba(248, 245, 243, 0.9)',
-                maxWidth: 700,
-                mx: 'auto',
-                lineHeight: 1.7,
-                fontSize: { xs: '1rem', sm: '1.1rem' },
-              }}
+          {!singleItem && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...SPRING_STANDARD, delay: 0.04 }}
             >
-              {(() => {
-                const desc: string = categoryData.description
-                const item = singleItem as HacerItem | null
-                if (item && item.description) {
-                  return item.description
-                }
-                const sub = currentSubcategory as VisitSubcategory | undefined
-                if (sub && sub.description) {
-                  return sub.description
-                }
-                return desc
-              })()}
-            </Typography>
-          </motion.div>
+              <Typography
+                variant="body1"
+                sx={{
+                  color: 'rgba(248, 245, 243, 0.9)',
+                  maxWidth: 700,
+                  mx: 'auto',
+                  lineHeight: 1.7,
+                  fontSize: { xs: '1rem', sm: '1.1rem' },
+                }}
+              >
+                {(() => {
+                  const desc: string = categoryData.description
+                  const sub = currentSubcategory as VisitSubcategory | undefined
+                  if (sub && sub.description) {
+                    return sub.description
+                  }
+                  return desc
+                })()}
+              </Typography>
+            </motion.div>
+          )}
         </Container>
       </Box>
 
@@ -703,7 +701,7 @@ export default function VisitarDetalle() {
                                 fontSize: '0.85rem',
                               }}
                             >
-                              Ver balnearios →
+                              {categoryData.name === 'naturaleza' ? 'Ver balnearios →' : categoryData.name === 'cultura' ? 'Ver atractivos →' : 'Ver lugares →'}
                             </Link>
                           </Box>
                         )}
