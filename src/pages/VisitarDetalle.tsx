@@ -104,21 +104,21 @@ export default function VisitarDetalle() {
 
   const resolveSubcategory = (sub: VisitSubcategory) => {
     const introItems: ListEntry[] =
-          sub.label === 'Costanera y Balnearios'
+      sub.label === 'Costanera y Balnearios'
         ? [
-            {
-              title: 'Nuestra Costanera',
-              description:
-                'La costanera del río Santa Rosa es el eje recreativo principal de la ciudad. Combina la preservación del ecosistema serrano con infraestructura de mantenimiento, cartelería indicativa y depósitos de residuos. Su recorrido, adaptado para peatones, ciclistas y vehículos, articula balnearios y paseos como la Rambla de las Fuentes, la Plaza de la Familia y el Paseo del Remanso.',
-              category: categoryData.name,
-            },
-            {
-              title: 'Río Santa Rosa',
-              description:
-                'El Río Santa Rosa es uno de los principales atractivos naturales de Santa Rosa de Calamuchita y un lugar ideal para disfrutar del aire libre durante todo el año. <br>Su recorrido atraviesa la ciudad y ofrece distintos espacios para descansar, disfrutar de sus balnearios y caminar junto a la costanera o simplemente contemplar el paisaje serrano. <br>Sus aguas, el entorno natural y los espacios recreativos convierten al río en un punto de encuentro para familias, amigos y visitantes. <br>¡Vení a disfrutar del Río Santa Rosa y conectá con la naturaleza!',
-              category: categoryData.name,
-            },
-          ]
+          {
+            title: 'Nuestra Costanera',
+            description:
+              'La costanera del río Santa Rosa es el eje recreativo principal de la ciudad. Combina la preservación del ecosistema serrano con infraestructura de mantenimiento, cartelería indicativa y depósitos de residuos. Su recorrido, adaptado para peatones, ciclistas y vehículos, articula balnearios y paseos como la Rambla de las Fuentes, la Plaza de la Familia y el Paseo del Remanso.',
+            category: categoryData.name,
+          },
+          {
+            title: 'Río Santa Rosa',
+            description:
+              'El Río Santa Rosa es uno de los principales atractivos naturales de Santa Rosa de Calamuchita y un lugar ideal para disfrutar del aire libre durante todo el año. <br>Su recorrido atraviesa la ciudad y ofrece distintos espacios para descansar, disfrutar de sus balnearios y caminar junto a la costanera o simplemente contemplar el paisaje serrano. <br>Sus aguas, el entorno natural y los espacios recreativos convierten al río en un punto de encuentro para familias, amigos y visitantes. <br>¡Vení a disfrutar del Río Santa Rosa y conectá con la naturaleza!',
+            category: categoryData.name,
+          },
+        ]
         : []
     itemsToShow = [...introItems, ...(sub.items || [])]
     currentLabel = sub.label
@@ -170,7 +170,16 @@ export default function VisitarDetalle() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.principal,
+          ...(categoryData.name === 'naturaleza' || categoryData.name === 'cultura'
+            ? {
+              backgroundImage: categoryData.name === 'cultura'
+                ? 'url("/images/calicanto-1.jpeg")'
+                : 'url("/images/naturaleza-hero.jpg")',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }
+            : { background: municipalGradients.principal }),
           overflow: 'hidden',
         }}
       >
@@ -183,6 +192,16 @@ export default function VisitarDetalle() {
             pointerEvents: 'none',
           }}
         />
+        {(categoryData.name === 'naturaleza' || categoryData.name === 'cultura') && (
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -190,10 +209,10 @@ export default function VisitarDetalle() {
             transition={SPRING_STANDARD}
           >
             <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 3, justifyContent: 'center' }}
-              >
+              aria-label="breadcrumb"
+              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+              sx={{ mb: 3, justifyContent: 'center' }}
+            >
               {breadcrumbs.map((bc, idx) =>
                 bc.href ? (
                   <Link key={idx} component={RouterLink} to={bc.href} underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
@@ -280,67 +299,74 @@ export default function VisitarDetalle() {
                   <motion.div key={item.title} variants={FADE_UP_CHILD} transition={SPRING_STANDARD}>
                     <Box
                       sx={{
-                         mb: { xs: 4, md: 6 },
-                         position: 'relative',
-                         borderRadius: 'var(--border-radius-lg)',
-                         boxShadow: 'var(--shadow-md)',
-                         border: '1px solid var(--color-border)',
+                        mb: { xs: 4, md: 6 },
+                        position: 'relative',
+                        borderRadius: 'var(--border-radius-lg)',
+                        boxShadow: 'var(--shadow-md)',
+                        border: '1px solid var(--color-border)',
                       }}
                     >
                       <Box
                         sx={{
                           display: 'grid',
                           gridTemplateColumns: { xs: '1fr', md: isEven ? '3fr 2fr' : '2fr 3fr' },
-                           borderRadius: 'var(--border-radius-lg)',
-                           minHeight: { xs: 260, md: 320 },
-                           border: '1px solid var(--color-border)',
-                           backgroundColor: 'var(--color-surface)',
+                          borderRadius: 'var(--border-radius-lg)',
+                          minHeight: { xs: 260, md: 320 },
+                          border: '1px solid var(--color-border)',
+                          backgroundColor: 'var(--color-surface)',
                         }}
                       >
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            minWidth: 0,
-                            background: gradient,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            p: { xs: 3, md: 4 },
-                            ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
-                          }}
-                        >
-                          <Box
-                            sx={{
-                              position: 'absolute',
-                              inset: 0,
-                              background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
-                            }}
-                          />
-                          <Box
+                      <Box
                             sx={{
                               position: 'relative',
-                              width: 80,
-                              height: 80,
-                              borderRadius: '50%',
-                              background: 'rgba(255,255,255,0.85)',
+                              minWidth: 0,
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                              p: { xs: 3, md: 4 },
+                              ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
+                              backgroundImage: item.gallery?.[0] ? `url("${item.gallery[0]}")` : gradient,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                              backgroundRepeat: 'no-repeat',
                             }}
                           >
-                            <Typography
-                              variant="h3"
-                              sx={{
-                                color: 'var(--color-text-primary)',
-                                fontWeight: 800,
-                                fontFamily: 'var(--font-display)',
-                              }}
-                            >
-                              {item.title[0]}
-                            </Typography>
+                            {!item.gallery?.[0] && (
+                              <>
+                                <Box
+                                  sx={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
+                                  }}
+                                />
+                                <Box
+                                  sx={{
+                                    position: 'relative',
+                                    width: 80,
+                                    height: 80,
+                                    borderRadius: '50%',
+                                    background: 'rgba(255,255,255,0.85)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                                  }}
+                                >
+                                  <Typography
+                                    variant="h3"
+                                    sx={{
+                                      color: 'var(--color-text-primary)',
+                                      fontWeight: 800,
+                                      fontFamily: 'var(--font-display)',
+                                    }}
+                                  >
+                                    {item.title[0]}
+                                  </Typography>
+                                </Box>
+                              </>
+                            )}
                           </Box>
-                        </Box>
 
                         <Box
                           sx={{
@@ -555,55 +581,62 @@ export default function VisitarDetalle() {
                       sx={{
                         display: 'grid',
                         gridTemplateColumns: { xs: '1fr', md: isEven ? '3fr 2fr' : '2fr 3fr' },
-                           borderRadius: 'var(--border-radius-lg)',
-                           overflow: 'hidden',
-                           minHeight: { xs: 260, md: 320 },
-                           backgroundColor: 'var(--color-surface)',
+                        borderRadius: 'var(--border-radius-lg)',
+                        overflow: 'hidden',
+                        minHeight: { xs: 260, md: 320 },
+                        backgroundColor: 'var(--color-surface)',
                       }}
                     >
                       <Box
                         sx={{
                           position: 'relative',
                           minWidth: 0,
-                          background: gradient,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           p: { xs: 3, md: 4 },
                           ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
+                          backgroundImage: item.gallery?.[0] ? `url("${item.gallery[0]}")` : gradient,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                          backgroundRepeat: 'no-repeat',
                         }}
                       >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            inset: 0,
-                            background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
-                          }}
-                        />
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            width: 80,
-                            height: 80,
-                            borderRadius: '50%',
-                            background: 'rgba(255,255,255,0.85)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                          }}
-                        >
-                          <Typography
-                            variant="h3"
-                            sx={{
-                              color: 'var(--color-text-primary)',
-                              fontWeight: 800,
-                              fontFamily: 'var(--font-display)',
-                            }}
-                          >
-                            {item.title[0]}
-                          </Typography>
-                        </Box>
+                        {!item.gallery?.[0] && (
+                          <>
+                            <Box
+                              sx={{
+                                position: 'absolute',
+                                inset: 0,
+                                background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
+                              }}
+                            />
+                            <Box
+                              sx={{
+                                position: 'relative',
+                                width: 80,
+                                height: 80,
+                                borderRadius: '50%',
+                                background: 'rgba(255,255,255,0.85)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                              }}
+                            >
+                              <Typography
+                                variant="h3"
+                                sx={{
+                                  color: 'var(--color-text-primary)',
+                                  fontWeight: 800,
+                                  fontFamily: 'var(--font-display)',
+                                }}
+                              >
+                                {item.title[0]}
+                              </Typography>
+                            </Box>
+                          </>
+                        )}
                       </Box>
 
                       <Box
@@ -690,21 +723,21 @@ export default function VisitarDetalle() {
                         )}
                         {(item.__subcategorySlug ||
                           categoryData.subcategories?.some((s) => slugify(s.label) === slugify(item.title))) && (
-                          <Box sx={{ mt: 1.5 }}>
-                            <Link
-                              component={RouterLink}
-                              to={`/visitar/${categoryData.name}/${item.__subcategorySlug || slugify(item.title)}`}
-                              underline="none"
-                              sx={{
-                                color: 'var(--color-secondary)',
-                                fontWeight: 600,
-                                fontSize: '0.85rem',
-                              }}
-                            >
-                              {categoryData.name === 'naturaleza' ? 'Ver balnearios →' : categoryData.name === 'cultura' ? 'Ver atractivos →' : 'Ver lugares →'}
-                            </Link>
-                          </Box>
-                        )}
+                            <Box sx={{ mt: 1.5 }}>
+                              <Link
+                                component={RouterLink}
+                                to={`/visitar/${categoryData.name}/${item.__subcategorySlug || slugify(item.title)}`}
+                                underline="none"
+                                sx={{
+                                  color: 'var(--color-secondary)',
+                                  fontWeight: 600,
+                                  fontSize: '0.85rem',
+                                }}
+                              >
+                                {categoryData.name === 'naturaleza' ? 'Ver balnearios →' : categoryData.name === 'cultura' ? 'Ver atractivos →' : 'Ver lugares →'}
+                              </Link>
+                            </Box>
+                          )}
                       </Box>
                     </Box>
                   </Box>

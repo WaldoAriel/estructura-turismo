@@ -32,7 +32,21 @@ export default function HacerDetalle() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.secundario,
+          ...(category === 'cabalgatas'
+            ? {
+                backgroundImage: 'url("/images/cabalgatas-1.jpg")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+              }
+            : category === 'senderismo'
+              ? {
+                  backgroundImage: 'url("/images/senderismo.jpeg")',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                }
+              : { background: municipalGradients.secundario }),
           overflow: 'hidden',
         }}
       >
@@ -45,6 +59,16 @@ export default function HacerDetalle() {
             pointerEvents: 'none',
           }}
         />
+        {(category === 'cabalgatas' || category === 'senderismo') && (
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -147,45 +171,43 @@ export default function HacerDetalle() {
                         sx={{
                           position: 'relative',
                           minWidth: 0,
-                          background: gradient,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           p: { xs: 3, md: 4 },
                           ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
+                          backgroundImage: item.gallery?.[0] ? `url("${item.gallery[0]}")` : gradient,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                          backgroundRepeat: 'no-repeat',
                         }}
                       >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            inset: 0,
-                            background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
-                          }}
-                        />
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            width: 80,
-                            height: 80,
-                            borderRadius: '50%',
-                            background: 'rgba(255,255,255,0.85)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                          }}
-                        >
-                          <Typography
-                            variant="h3"
+                        {!item.gallery?.[0] && (
+                          <Box
                             sx={{
-                              color: 'var(--color-text-primary)',
-                              fontWeight: 800,
-                              fontFamily: 'var(--font-display)',
+                              position: 'relative',
+                              width: 80,
+                              height: 80,
+                              borderRadius: '50%',
+                              background: 'rgba(255,255,255,0.85)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
                             }}
                           >
-                            {item.title[0]}
-                          </Typography>
-                        </Box>
+                            <Typography
+                              variant="h3"
+                              sx={{
+                                color: 'var(--color-text-primary)',
+                                fontWeight: 800,
+                                fontFamily: 'var(--font-display)',
+                              }}
+                            >
+                              {item.title[0]}
+                            </Typography>
+                          </Box>
+                        )}
                       </Box>
 
                       <Box

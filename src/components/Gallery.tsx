@@ -45,7 +45,9 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
             height: '100%',
             objectFit: 'cover',
             display: 'block',
+            cursor: 'pointer',
           }}
+          onClick={() => setSelected(0)}
         />
         {displayImages.length > 1 && (
           <Box
@@ -66,7 +68,7 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
               zIndex: 1,
             }}
           >
-            {displayImages.slice(0, Math.min(displayImages.length, 4)).map((img, idx) => (
+            {displayImages.slice(0, Math.min(displayImages.length, 6)).map((img, idx) => (
               <Box
                 key={idx}
                 component="img"
@@ -80,9 +82,14 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
                   border: '2px solid rgba(255, 255, 255, 0.8)',
                   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
                   transition: 'transform 160ms cubic-bezier(0.23, 1, 0.32, 1)',
+                  cursor: 'pointer',
                   '&:hover': {
                     transform: 'scale(1.1)',
                   },
+                }}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setSelected(idx)
                 }}
               />
             ))}
@@ -141,9 +148,9 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
           exit={{ opacity: 0, scale: 0.95 }}
           transition={SPRING_STANDARD}
           style={{
-            maxWidth: 900,
-            width: '100%',
-            maxHeight: '90vh',
+            maxWidth: '100vw',
+            width: 'auto',
+            maxHeight: '100vh',
             outline: 'none',
             position: 'relative',
           }}
@@ -151,12 +158,14 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
           {selected !== null && (
             <Box
               component="img"
+              key={`modal-img-${selected}`}
               src={displayImages[selected]}
               alt={title}
               sx={{
-                width: '100%',
+                width: 'auto',
                 height: 'auto',
-                maxHeight: '80vh',
+                maxWidth: '95vw',
+                maxHeight: '95vh',
                 objectFit: 'contain',
                 borderRadius: 1,
                 display: 'block',

@@ -18,9 +18,9 @@ export interface HacerItem {
 }
 
 const PLACEHOLDER_IMAGES: Record<string, string[]> = {
-  'Cerro Vía Crucis': ['/images/placeholder/cerro-via-crucis.svg', '/images/placeholder/cerro-via-crucis.svg'],
-  'Reserva Natural La Cascada': ['/images/placeholder/la-cascada.svg', '/images/placeholder/la-cascada.svg'],
-  'Desafío Aguarayba': ['/images/placeholder/aguarayba.svg', '/images/placeholder/aguarayba.svg'],
+  'Cerro Vía Crucis': ['/images/via-crucis-1.jpeg'],
+  'Reserva Natural La Cascada': ['/images/cascada-1.jpg'],
+  'Desafío Aguarayba': ['/images/aguarayba-1.jpg'],
   'Circuito del Arroyo Seco': ['/images/arroyo-seco-1.jpg'],
   'Costanera y Balnearios': ['/images/placeholder/costanera.svg'],
   'Calicanto Jesuita': ['/images/placeholder/calicanto.svg', '/images/placeholder/calicanto.svg'],
@@ -104,7 +104,12 @@ Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia h
     recommendations: 'Llevar agua, protector solar, ropa y calzado adecuados. No arrojar residuos. No encender fuego.',
     difficulty: 'Media',
     duration: '1h 30min',
-    gallery: ['/images/placeholder/cerro-via-crucis.svg', '/images/placeholder/cerro-via-crucis.svg'],
+    gallery: [
+      '/images/via-crucis-1.jpeg',
+      '/images/via-crucis-2.jpeg',
+      '/images/via-crucis-3.jpeg',
+      '/images/via-crucis-4.jpeg',
+    ],
     mapUrl: 'https://goo.gl/maps/Y7B2NDCtYqaWYU3j8',
   },
   {
@@ -134,8 +139,15 @@ Viernes, sábados y domingos de 10:00 hs a 16:00 hs con permanencia hasta las 18
     difficulty: 'Baja a media',
     duration: '1h ida',
     distance: '1.7 km',
-    gallery: ['/images/placeholder/la-cascada.svg', '/images/placeholder/la-cascada.svg'],
-    mapUrl: 'https://maps.app.goo.gl/pUzczGUuGHguxka48',
+    gallery: [
+      '/images/cascada-1.jpg',
+      '/images/cascada-2.jpg',
+      '/images/cascada-3.JPG',
+      '/images/cascada-4.jpg',
+      '/images/cascada-5.jpeg',
+      '/images/cascada-6.jpeg',
+    ],
+    mapUrl: 'https://goo.gl/maps/Y7B2NDCtYqaWYU3j8',
   },
   {
     title: 'Desafío Aguarayba',
@@ -158,7 +170,14 @@ Las excursiones se organizan durante el año los fines de semana largos y durant
     difficulty: 'Intermedia',
     duration: '~3h',
     distance: '6 km',
-    gallery: ['/images/placeholder/aguarayba.svg', '/images/placeholder/aguarayba.svg'],
+    gallery: [
+      '/images/aguarayba-1.jpg',
+      '/images/aguarayba-2.JPG',
+      '/images/aguarayba-3.jpg',
+      '/images/aguarayba-4.jpg',
+      '/images/aguarayba-5.jpg',
+      '/images/aguarayba-6.jpg',
+    ],
     mapUrl: 'https://goo.gl/maps/kFMpFotsrwGWKTfNA',
   },
   {
@@ -221,7 +240,7 @@ export const cabalgatasItems: HacerItem[] = [
     category: 'cabalgatas',
     address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
     phone: '1161933067',
-    gallery: ['/images/placeholder/cabalgata.svg'],
+    gallery: ['/images/cabalgatas-4.jpg'],
   },
   {
     title: 'Tribu Serrana',
@@ -230,7 +249,7 @@ export const cabalgatasItems: HacerItem[] = [
     category: 'cabalgatas',
     address: 'Santa Mónica',
     phone: '351 5742283',
-    gallery: ['/images/placeholder/tribu-serrana.svg'],
+    gallery: ['/images/cabalgatas-2.jpg'],
   },
   {
     title: 'Alquiler de Caballos',
@@ -239,7 +258,7 @@ export const cabalgatasItems: HacerItem[] = [
     category: 'cabalgatas',
     address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
     phone: '03546 – 436395',
-    gallery: ['/images/placeholder/caballos.svg'],
+    gallery: ['/images/cabalgatas-3.jpg'],
   },
 ]
 
@@ -333,7 +352,7 @@ Podrán conocer parte de nuestra historia, haciendo esta caminata de 300 metros,
 Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
-    gallery: ['/images/placeholder/calicanto.svg', '/images/placeholder/calicanto.svg'],
+    gallery: ['/images/calicanto-2.jpeg'],
     mapUrl: 'https://maps.app.goo.gl/it3BXZJVo2aB2QHT9?g_st=iw',
   },
   {
@@ -343,7 +362,7 @@ Este espacio puede visitarse de manera libre todos los días del año.`,
 Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
-    gallery: ['/images/placeholder/puente-colgante.svg'],
+    gallery: ['/images/puente-colgante-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/X6UGZrxx5MvgbpVm7',
   },
   {
@@ -363,7 +382,7 @@ Su nombre evoca a quienes sumaron voluntades y de a poco la construyeron, Los In
 Este espacio puede visitarse de manera libre todos los días del año.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
-    gallery: ['/images/placeholder/escalera.svg'],
+    gallery: ['/images/escalera-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/fJxUcPUrJRTsPpsC7',
   },
   {
@@ -419,39 +438,6 @@ La histórica capilla representa el legado cultural más importante de Santa Ros
     subcategory: 'Atractivos Culturales',
     gallery: ['/images/placeholder/museo-religioso.svg'],
     mapUrl: 'https://maps.app.goo.gl/QDVwfPqnSt7ZvZER8',
-  },
-]
-
-export const cabalgataItems: HacerItem[] = [
-  {
-    title: 'Club Hípico El Chulengo',
-    description:
-      'Centro ecuestre integral en Santa Rosa de Calamuchita, Córdoba, que combina formación deportiva, escuela de monta y actividades recreativas al aire libre en un entorno natural con vista a las sierras.',
-    category: 'esparcimiento',
-    subcategory: 'Cabalgatas',
-    address: 'Camino Provincial e intersección vado Arroyo El Sauce',
-    phone: '03546-465856 / +549 11 49924383',
-    gallery: ['/images/placeholder/cabalgata.svg'],
-  },
-  {
-    title: 'Tribu Serrana',
-    description:
-      'Cabalgatas guiadas por las sierras, el campo y el monte. <br>Un paseo pensado para todo público y sin necesidad de experiencia previa',
-    category: 'esparcimiento',
-    subcategory: 'Cabalgatas',
-    address: 'Camino a Santa Mónica',
-    phone: '351 5742283',
-    gallery: ['/images/placeholder/tribu-serrana.svg'],
-  },
-  {
-    title: 'Alquiler de Caballos',
-    description:
-      'Servicio de alquiler de caballos para recorridos independientes o guiados. Ideal para explorar los caminos de la sierra a tu propio ritmo. Incluye guía opcional y equipamiento básico.',
-    category: 'esparcimiento',
-    subcategory: 'Cabalgatas',
-    address: '',
-    phone: ' (03546) 15651262 / (03546) 15451809 / (03546) 15415183 / (03546) 15528388',
-    gallery: ['/images/placeholder/caballos.svg'],
   },
 ]
 
@@ -521,15 +507,6 @@ export const esparcimientoItems: HacerItem[] = [
     address: '',
     phone: '',
     gallery: ['/images/placeholder/bicicletas.svg'],
-  },
-  {
-    title: 'Cabalgatas',
-    description:
-      'Para los amantes de la aventura al aire libre, las cabalgatas son una opción para disfrutar paseos recorriendo cascos históricos de estancias, paisajes serranos, cruces de río y espacios de naturaleza autóctona. Para aquellos que deseen optar por una cabalgata en un espacio más agreste se pueden contactar con “Tribu Serrana o el club hípico El Chulengo”, que ofrece cabalgatas por el campo y las sierras complementado con otro tipo de actividades al aire libre.',
-    category: 'esparcimiento',
-    subcategory: 'Esparcimiento',
-    gallery: ['/images/placeholder/cabalgata.svg'],
-    children: cabalgataItems,
   },
 ]
 
@@ -651,6 +628,12 @@ Viernes, sábados, domingos y feriados de 10:00 hs a 16:00 hs, con permanencia h
     category: 'naturaleza',
     difficulty: 'Media',
     duration: '1h 30min',
+    gallery: [
+      '/images/via-crucis-1.jpeg',
+      '/images/via-crucis-2.jpeg',
+      '/images/via-crucis-3.jpeg',
+      '/images/via-crucis-4.jpeg',
+    ],
     mapUrl: 'https://goo.gl/maps/Y7B2NDCtYqaWYU3j8',
   },
   {
@@ -678,6 +661,14 @@ Viernes, sábados y domingos de 10:00 hs a 16:00 hs con permanencia hasta las 18
     difficulty: 'Baja a media',
     duration: '1h ida',
     distance: '1.7 km',
+    gallery: [
+      '/images/cascada-1.jpg',
+      '/images/cascada-2.jpg',
+      '/images/cascada-3.JPG',
+      '/images/cascada-4.jpg',
+      '/images/cascada-5.jpeg',
+      '/images/cascada-6.jpeg',
+    ],
     mapUrl: 'https://maps.app.goo.gl/pUzczGUuGHguxka48',
   },
   {
@@ -698,6 +689,14 @@ Las excursiones se organizan durante el año los fines de semana largos y durant
     difficulty: 'Intermedia',
     duration: '~3h',
     distance: '6 km',
+    gallery: [
+      '/images/aguarayba-1.jpg',
+      '/images/aguarayba-2.JPG',
+      '/images/aguarayba-3.jpg',
+      '/images/aguarayba-4.jpg',
+      '/images/aguarayba-5.jpg',
+      '/images/aguarayba-6.jpg',
+    ],
     mapUrl: 'https://goo.gl/maps/kFMpFotsrwGWKTfNA',
   },
   {
