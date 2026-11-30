@@ -242,13 +242,13 @@ export default function VisitarDetalle() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: 800,
                 fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-            color: 'rgba(255, 255, 255, 0.75)',
-            mb: 3,
-            letterSpacing: '-0.02em',
-            lineHeight: 1.05,
-          }}
-        >
-          {currentLabel}
+                color: 'rgba(255, 255, 255, 0.73)',
+                mb: 3,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.05,
+              }}
+            >
+              {currentLabel}
             </Typography>
           </motion.div>
 
@@ -316,57 +316,57 @@ export default function VisitarDetalle() {
                           backgroundColor: 'var(--color-surface)',
                         }}
                       >
-                      <Box
-                            sx={{
-                              position: 'relative',
-                              minWidth: 0,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              p: { xs: 3, md: 4 },
-                              ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
-                              backgroundImage: item.gallery?.[0] ? `url("${item.gallery[0]}")` : gradient,
-                              backgroundSize: 'cover',
-                              backgroundPosition: 'center',
-                              backgroundRepeat: 'no-repeat',
-                            }}
-                          >
-                            {!item.gallery?.[0] && (
-                              <>
-                                <Box
+                        <Box
+                          sx={{
+                            position: 'relative',
+                            minWidth: 0,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            p: { xs: 3, md: 4 },
+                            ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
+                            backgroundImage: item.gallery?.[0] ? `url("${item.gallery[0]}")` : gradient,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat',
+                          }}
+                        >
+                          {!item.gallery?.[0] && (
+                            <>
+                              <Box
+                                sx={{
+                                  position: 'absolute',
+                                  inset: 0,
+                                  background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
+                                }}
+                              />
+                              <Box
+                                sx={{
+                                  position: 'relative',
+                                  width: 80,
+                                  height: 80,
+                                  borderRadius: '50%',
+                                  background: 'rgba(255,255,255,0.85)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                                }}
+                              >
+                                <Typography
+                                  variant="h3"
                                   sx={{
-                                    position: 'absolute',
-                                    inset: 0,
-                                    background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
-                                  }}
-                                />
-                                <Box
-                                  sx={{
-                                    position: 'relative',
-                                    width: 80,
-                                    height: 80,
-                                    borderRadius: '50%',
-                                    background: 'rgba(255,255,255,0.85)',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                                    color: 'var(--color-text-primary)',
+                                    fontWeight: 800,
+                                    fontFamily: 'var(--font-display)',
                                   }}
                                 >
-                                  <Typography
-                                    variant="h3"
-                                    sx={{
-                                      color: 'var(--color-text-primary)',
-                                      fontWeight: 800,
-                                      fontFamily: 'var(--font-display)',
-                                    }}
-                                  >
-                                    {item.title[0]}
-                                  </Typography>
-                                </Box>
-                              </>
-                            )}
-                          </Box>
+                                  {item.title[0]}
+                                </Typography>
+                              </Box>
+                            </>
+                          )}
+                        </Box>
 
                         <Box
                           sx={{
