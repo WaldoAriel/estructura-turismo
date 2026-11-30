@@ -118,7 +118,7 @@ function SeasonSection({
                   }}
                 >
                   <Box sx={{ position: 'relative' }}>
-                    <Gallery images={[getEventPlaceholder(event.title)]} title={event.title} />
+                    <Gallery images={[event.image ?? getEventPlaceholder(event.title)]} title={event.title} />
                   </Box>
                   <CardContent sx={{ p: 3, flex: 1, display: 'flex', flexDirection: 'column' }}>
                     {event.month && (

@@ -117,6 +117,7 @@ export default function VisitarDetalle() {
             description:
               'El Río Santa Rosa es uno de los principales atractivos naturales de Santa Rosa de Calamuchita y un lugar ideal para disfrutar del aire libre durante todo el año. <br>Su recorrido atraviesa la ciudad y ofrece distintos espacios para descansar, disfrutar de sus balnearios y caminar junto a la costanera o simplemente contemplar el paisaje serrano. <br>Sus aguas, el entorno natural y los espacios recreativos convierten al río en un punto de encuentro para familias, amigos y visitantes. <br>¡Vení a disfrutar del Río Santa Rosa y conectá con la naturaleza!',
             category: categoryData.name,
+            gallery: ['https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg'],
           },
         ]
         : []
@@ -145,6 +146,7 @@ export default function VisitarDetalle() {
         description:
           'Las caminatas por la extensa costanera representan una de las mejores opciones para apreciar la riqueza paisajística del río Santa Rosa. Cientos de turistas y vecinos eligen diariamente este recorrido para su esparcimiento, disfrutando de la naturaleza local mientras realizan diversas actividades al aire libre. Actualmente, este entorno ofrece un paseo integrado mediante puentes y pasarelas peatonales. El recorrido articula sectores de esparcimiento clave como la Rambla de las Fuentes, la Plaza de la familia y el "Paseo del Remanso", infraestructuras modernas diseñadas para potenciar y poner en valor el paisaje natural.',
         category: categoryData.name,
+        gallery: ['https://municipiosantarosa.com.ar/assets/images/caminata-1.jpg'],
       })
     }
     itemsToShow.push(
@@ -154,6 +156,7 @@ export default function VisitarDetalle() {
         description: sub.description || '',
         category: categoryData.name,
         __subcategorySlug: slugify(sub.label),
+        gallery: sub.label === 'Costanera y Balnearios' ? ['https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg'] : undefined,
       })),
     )
   }
@@ -173,8 +176,8 @@ export default function VisitarDetalle() {
           ...(categoryData.name === 'naturaleza' || categoryData.name === 'cultura'
             ? {
               backgroundImage: categoryData.name === 'cultura'
-                ? 'url("/images/calicanto-1.jpeg")'
-                : 'url("/images/naturaleza-hero.jpg")',
+                ? 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-1.jpeg")'
+                : 'url("https://municipiosantarosa.com.ar/assets/images/naturaleza-h.jpg")',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
@@ -239,16 +242,13 @@ export default function VisitarDetalle() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: 800,
                 fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-                color: '#FFFFFF',
-                mb: 3,
-                letterSpacing: '-0.02em',
-                lineHeight: 1.05,
-              }}
-            >
-              {currentLabel}
-              <Box component="span" sx={{ display: 'block', color: '#E29578' }}>
-                {categoryData.label}
-              </Box>
+            color: 'rgba(255, 255, 255, 0.75)',
+            mb: 3,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.05,
+          }}
+        >
+          {currentLabel}
             </Typography>
           </motion.div>
 
@@ -702,6 +702,24 @@ export default function VisitarDetalle() {
                           {item.hours && (
                             <Typography variant="body2" color="text.secondary">
                               <strong>⏰ Horarios:</strong> {item.hours}
+                            </Typography>
+                          )}
+                          {item.web && (
+                            <Typography variant="body2" color="text.secondary">
+                              <strong>🌐 Web:</strong>{' '}
+                              <Link
+                                href={item.web.startsWith('http') ? item.web : `https://${item.web}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                underline="hover"
+                                sx={{
+                                  color: 'var(--color-secondary)',
+                                  fontWeight: 600,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                {item.web}
+                              </Link>
                             </Typography>
                           )}
                         </Box>

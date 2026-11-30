@@ -59,6 +59,7 @@ export const summerEvents: Event[] = [
     season: 'Verano',
     month: 'Enero - Febrero',
     location: 'Balneario Puente Colgante',
+    image: 'https://municipiosantarosa.com.ar/assets/images/rio-luna-1.jpg',
   },
   {
     title: 'CARNAVALES DEL RÍO',
@@ -67,6 +68,7 @@ export const summerEvents: Event[] = [
     season: 'Verano',
     month: 'Febrero',
     location: 'Corsódromo',
+    image: 'https://municipiosantarosa.com.ar/assets/images/carnaval-2.jpg',
   },
 ]
 

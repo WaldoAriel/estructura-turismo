@@ -317,7 +317,7 @@ La empresa familiar Yullin cuenta con una experiencia superior a los veinte año
 
 ***CAMINITTI ORFEBRE***
 
-Caminitti Orfebre es un atelier y taller abierto en Santa Rosa de Calamuchita que fusiona las disciplinas del escultor y orfebre Marcelo Caminiti y la ceramista Denise Vignolio. Marcelo, galardonado con múltiples distinciones nacionales e internacionales, crea obras exclusivas y esculturas de gran porte,  moldeadas mediante técnicas de fundido, calado, soldadura y pulido en hierro, alpaca y madera. Por su parte, Denise complementa el espacio con una producción artesanal de vajilla y objetos utilitarios en arcilla. El establecimiento invita a los visitantes a realizar un recorrido vivencial para conocer de cerca los procesos creativos, las anécdotas y la filosofía de vida de la pareja de artistas.
+Caminiti Orfebre es un atelier y taller abierto en Santa Rosa de Calamuchita que fusiona las disciplinas del escultor y orfebre Marcelo Caminiti y la ceramista Denise Vignolio. Marcelo, galardonado con múltiples distinciones nacionales e internacionales, crea obras exclusivas y esculturas de gran porte,  moldeadas mediante técnicas de fundido, calado, soldadura y pulido en hierro, alpaca y madera. Por su parte, Denise complementa el espacio con una producción artesanal de vajilla y objetos utilitarios en arcilla. El establecimiento invita a los visitantes a realizar un recorrido vivencial para conocer de cerca los procesos creativos, las anécdotas y la filosofía de vida de la pareja de artistas.
 
 \- Dirección: Los Eucaliptus 175
 

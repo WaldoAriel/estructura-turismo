@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Box, Modal, Typography, IconButton } from '@mui/material'
 import { motion } from 'framer-motion'
 import { SPRING_GENTLE, SPRING_STANDARD } from '../config/animations'
@@ -13,6 +13,19 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
   const [selected, setSelected] = useState<number | null>(null)
   const validImages = images?.filter(Boolean) || []
   const displayImages = validImages.length > 0 ? validImages : ['/images/placeholder/default-gallery.svg']
+  const lastIdx = displayImages.length - 1
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (selected === null) return
+      if (e.key === 'ArrowLeft') setSelected((p) => (p === null ? null : p === 0 ? lastIdx : p - 1))
+      if (e.key === 'ArrowRight' || e.key === ' ')
+        setSelected((p) => (p === null ? null : p === lastIdx ? 0 : p + 1))
+      if (e.key === 'Escape') setSelected(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selected, lastIdx])
 
   return (
     <>
@@ -66,6 +79,12 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
               opacity: 0,
               transition: 'opacity 160ms cubic-bezier(0.23, 1, 0.32, 1)',
               zIndex: 1,
+              '@media (max-width: 767px)': {
+                opacity: 1,
+              },
+              '&:hover': {
+                opacity: 1,
+              },
             }}
           >
             {displayImages.slice(0, Math.min(displayImages.length, 6)).map((img, idx) => (
@@ -156,21 +175,42 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
           }}
         >
           {selected !== null && (
-            <Box
-              component="img"
-              key={`modal-img-${selected}`}
-              src={displayImages[selected]}
-              alt={title}
-              sx={{
-                width: 'auto',
-                height: 'auto',
-                maxWidth: '95vw',
-                maxHeight: '95vh',
-                objectFit: 'contain',
-                borderRadius: 1,
-                display: 'block',
-              }}
-            />
+            <>
+              <Box
+                component="img"
+                key={`modal-img-${selected}`}
+                src={displayImages[selected]}
+                alt={title}
+                sx={{
+                  width: 'auto',
+                  height: 'auto',
+                  maxWidth: '95vw',
+                  maxHeight: '95vh',
+                  objectFit: 'contain',
+                  borderRadius: 1,
+                  display: 'block',
+                }}
+              />
+              {displayImages.length > 1 && (
+                <Box sx={{ position: 'absolute', bottom: 12, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 2, zIndex: 10 }}>
+                  <IconButton
+                    onClick={(e) => { e.stopPropagation(); setSelected((p) => (p === null ? 0 : p === 0 ? lastIdx : p - 1)) }}
+                    sx={{ color: 'white', p: 1.5, borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.2)' }}
+                  >
+                    <Box component="span" sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1 }}>‹</Box>
+                  </IconButton>
+                  <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600, minWidth: 40, textAlign: 'center' }}>
+                    {selected + 1} de {displayImages.length}
+                  </Typography>
+                  <IconButton
+                    onClick={(e) => { e.stopPropagation(); setSelected((p) => (p === null ? 0 : p === lastIdx ? 0 : p + 1)) }}
+                    sx={{ color: 'white', p: 1.5, borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.2)' }}
+                  >
+                    <Box component="span" sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1 }}>›</Box>
+                  </IconButton>
+                </Box>
+              )}
+            </>
           )}
           <IconButton
             onClick={() => setSelected(null)}

@@ -34,19 +34,33 @@ export default function HacerDetalle() {
           mb: { xs: 4, md: 6 },
           ...(category === 'cabalgatas'
             ? {
-                backgroundImage: 'url("/images/cabalgatas-1.jpg")',
+              backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cabalgatas-1.jpg")',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }
+            : category === 'senderismo'
+              ? {
+                backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/senderismo.jpeg")',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 backgroundRepeat: 'no-repeat',
               }
-            : category === 'senderismo'
-              ? {
-                  backgroundImage: 'url("/images/senderismo.jpeg")',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat',
-                }
-              : { background: municipalGradients.secundario }),
+              : category === 'cicloturismo'
+                ? {
+                    backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/bicis-1.jpeg")',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat',
+                  }
+                : category === 'historia'
+                  ? {
+                      backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/capilla-sepia.png")',
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      backgroundRepeat: 'no-repeat',
+                    }
+                  : { background: municipalGradients.secundario }),
           overflow: 'hidden',
         }}
       >
@@ -59,7 +73,7 @@ export default function HacerDetalle() {
             pointerEvents: 'none',
           }}
         />
-        {(category === 'cabalgatas' || category === 'senderismo') && (
+        {(category === 'cabalgatas' || category === 'senderismo' || category === 'cicloturismo' || category === 'historia') && (
           <Box
             sx={{
               position: 'absolute',
@@ -76,10 +90,10 @@ export default function HacerDetalle() {
             transition={SPRING_STANDARD}
           >
             <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 3, justifyContent: 'center' }}
-              >
+              aria-label="breadcrumb"
+              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+              sx={{ mb: 3, justifyContent: 'center' }}
+            >
               <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
                 Inicio
               </Link>
@@ -104,13 +118,13 @@ export default function HacerDetalle() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: 800,
                 fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-                color: '#FFFFFF',
-                mb: 3,
-                letterSpacing: '-0.02em',
-                lineHeight: 1.05,
-              }}
-            >
-              {categoryData.label}
+            color: 'rgba(255, 255, 255, 0.75)',
+            mb: 3,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.05,
+          }}
+        >
+          {categoryData.label}
             </Typography>
           </motion.div>
 
