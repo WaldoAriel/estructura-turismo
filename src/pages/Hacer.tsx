@@ -7,6 +7,13 @@ import { municipalGradients, municipalPalette } from '../config/theme'
 import Footer from '../components/Footer'
 
 export default function Hacer() {
+  const categoryImageMap: Record<string, string> = {
+    Cicloturismo: 'https://municipiosantarosa.com.ar/assets/images/bicis-1.jpeg',
+    Cabalgatas: 'https://municipiosantarosa.com.ar/assets/images/cabalgatas-1.jpg',
+    Senderismo: 'https://municipiosantarosa.com.ar/assets/images/senderismo.jpeg',
+    'Nuestra Historia': 'https://municipiosantarosa.com.ar/assets/images/capilla-3.jpg',
+  }
+
   return (
     <>
       <Box
@@ -83,6 +90,7 @@ export default function Hacer() {
           >
             {hacerCategories.map((category, index) => {
               const categoryGradient = hacerCategoryGradients[category.label] || municipalGradients.ocean
+              const categoryImage = categoryImageMap[category.label]
               const itemCount = category.items?.length || 0
               const isEven = index % 2 === 0
 
@@ -110,46 +118,21 @@ export default function Hacer() {
                         sx={{
                           position: 'relative',
                           minWidth: 0,
-                          background: categoryGradient,
+                          ...(categoryImage
+                            ? {
+                              backgroundImage: `url("${categoryImage}")`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                              backgroundRepeat: 'no-repeat',
+                            }
+                            : { background: categoryGradient }),
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           p: { xs: 3, md: 4 },
                           ...(!isEven ? { order: { xs: 1, md: 2 } } : {}),
                         }}
-                      >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            inset: 0,
-                            background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
-                          }}
-                        />
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            width: 80,
-                            height: 80,
-                            borderRadius: '50%',
-                            background: 'rgba(255,255,255,0.85)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                          }}
-                        >
-                          <Typography
-                            variant="h3"
-                            sx={{
-                              color: 'var(--color-text-primary)',
-                              fontWeight: 800,
-                              fontFamily: 'var(--font-display)',
-                            }}
-                          >
-                            {category.label[0]}
-                          </Typography>
-                        </Box>
-                      </Box>
+                      />
 
                       <Box
                         sx={{

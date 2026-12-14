@@ -111,6 +111,7 @@ export default function VisitarDetalle() {
             description:
               'La costanera del río Santa Rosa es el eje recreativo principal de la ciudad. Combina la preservación del ecosistema serrano con infraestructura de mantenimiento, cartelería indicativa y depósitos de residuos. Su recorrido, adaptado para peatones, ciclistas y vehículos, articula balnearios y paseos como la Rambla de las Fuentes, la Plaza de la Familia y el Paseo del Remanso.',
             category: categoryData.name,
+            gallery: ['https://municipiosantarosa.com.ar/assets/images/costanera-1.jpg'],
           },
           {
             title: 'Río Santa Rosa',
@@ -156,7 +157,17 @@ export default function VisitarDetalle() {
         description: sub.description || '',
         category: categoryData.name,
         __subcategorySlug: slugify(sub.label),
-        gallery: sub.label === 'Costanera y Balnearios' ? ['https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg'] : undefined,
+        gallery: sub.label === 'Costanera y Balnearios'
+          ? ['https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg']
+          : sub.label === 'Atractivos Culturales'
+            ? ['https://municipiosantarosa.com.ar/assets/images/calicanto-3.jpg']
+            : sub.label === 'Esparcimiento'
+              ? ['https://municipiosantarosa.com.ar/assets/images/esparcimiento-2.jpg']
+              : sub.label === 'Artesanos'
+                ? ['https://municipiosantarosa.com.ar/assets/images/artesanos-1.png']
+                : sub.label === 'Camino del Productor'
+                  ? ['https://municipiosantarosa.com.ar/assets/images/artesanos-1.jpg']
+                  : undefined,
       })),
     )
   }
@@ -164,6 +175,9 @@ export default function VisitarDetalle() {
   const baseGradient = visitarCategoryGradients[categoryData.label] || municipalGradients.ocean
   const subGradient = visitarSubcategoryGradients[currentLabel as string]
   const gradient = subGradient || baseGradient
+  const isComplejoLaEstancia = (singleItem as HacerItem | null)?.title === 'Complejo La Estancia'
+  const isMiradorDelValle = (singleItem as HacerItem | null)?.title === 'Mirador del Valle'
+  const isPaseoDelRemanso = (singleItem as HacerItem | null)?.title === 'Paseo del Remanso'
 
   return (
     <>
@@ -173,16 +187,39 @@ export default function VisitarDetalle() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          ...(categoryData.name === 'naturaleza' || categoryData.name === 'cultura'
+          ...(isMiradorDelValle
             ? {
-              backgroundImage: categoryData.name === 'cultura'
-                ? 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-1.jpeg")'
-                : 'url("https://municipiosantarosa.com.ar/assets/images/naturaleza-h.jpg")',
+              backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/mirador-1.jpg")',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
             }
-            : { background: municipalGradients.principal }),
+            : isPaseoDelRemanso
+              ? {
+                  backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/remanso-1.JPG")',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                }
+              : isComplejoLaEstancia
+            ? {
+              backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/estancia-1.jpg")',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }
+              : categoryData.name === 'naturaleza' || categoryData.name === 'cultura' || categoryData.name === 'paseos'
+                ? {
+                  backgroundImage: categoryData.name === 'cultura'
+                    ? 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-1.jpeg")'
+                    : categoryData.name === 'paseos'
+                      ? 'url("https://municipiosantarosa.com.ar/assets/images/centro-1.jpg")'
+                      : 'url("https://municipiosantarosa.com.ar/assets/images/naturaleza-h.jpg")',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                }
+                : { background: municipalGradients.principal }),
           overflow: 'hidden',
         }}
       >
@@ -195,7 +232,7 @@ export default function VisitarDetalle() {
             pointerEvents: 'none',
           }}
         />
-        {(categoryData.name === 'naturaleza' || categoryData.name === 'cultura') && (
+        {((categoryData.name === 'naturaleza' || categoryData.name === 'cultura' || categoryData.name === 'paseos') || isComplejoLaEstancia || isMiradorDelValle || isPaseoDelRemanso) && (
           <Box
             sx={{
               position: 'absolute',
@@ -206,30 +243,6 @@ export default function VisitarDetalle() {
           />
         )}
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={SPRING_STANDARD}
-          >
-            <Breadcrumbs
-              aria-label="breadcrumb"
-              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-              sx={{ mb: 3, justifyContent: 'center' }}
-            >
-              {breadcrumbs.map((bc, idx) =>
-                bc.href ? (
-                  <Link key={idx} component={RouterLink} to={bc.href} underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                    {bc.label}
-                  </Link>
-                ) : (
-                  <Typography key={idx} sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>
-                    {bc.label}
-                  </Typography>
-                )
-              )}
-            </Breadcrumbs>
-          </motion.div>
-
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -284,6 +297,37 @@ export default function VisitarDetalle() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 120,
+              zIndex: 50,
+              backgroundColor: 'rgba(0, 0, 0, 0.3)',
+              py: 1,
+              width: '100%',
+              left: 0,
+              right: 0,
+              mb: 2,
+            }}
+          >
+            <Breadcrumbs
+              aria-label="breadcrumb"
+              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+              sx={{ mb: 0, justifyContent: 'center' }}
+            >
+              {breadcrumbs.map((bc, idx) =>
+                bc.href ? (
+                  <Link key={idx} component={RouterLink} to={bc.href} underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
+                    {bc.label}
+                  </Link>
+                ) : (
+                  <Typography key={idx} sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>
+                    {bc.label}
+                  </Typography>
+                )
+              )}
+            </Breadcrumbs>
+          </Box>
           <motion.div
             initial="hidden"
             animate="visible"

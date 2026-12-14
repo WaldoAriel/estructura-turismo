@@ -42,7 +42,14 @@ export default function Informacion() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.principal,
+          ...(currentKey === 'sobre-santa-rosa'
+            ? {
+                backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cartel-1.jpg")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+              }
+            : { background: municipalGradients.principal }),
           overflow: 'hidden',
         }}
       >
@@ -55,27 +62,17 @@ export default function Informacion() {
             pointerEvents: 'none',
           }}
         />
+        {(currentKey === 'sobre-santa-rosa') && (
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={SPRING_STANDARD}
-          >
-            <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 3, justifyContent: 'center' }}
-              >
-              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Inicio
-              </Link>
-              <Link component={RouterLink} to="/informacion" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Información
-              </Link>
-              <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>{currentPage.title}</Typography>
-            </Breadcrumbs>
-          </motion.div>
-
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -88,16 +85,13 @@ export default function Informacion() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: 800,
                 fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-                color: '#FFFFFF',
+                color: 'rgba(255, 255, 255, 0.75)',
                 mb: 3,
                 letterSpacing: '-0.02em',
                 lineHeight: 1.05,
               }}
             >
               {currentPage.title}
-              <Box component="span" sx={{ display: 'block', color: '#E29578', fontSize: { xs: '1.2rem', sm: '1.5rem', md: '2rem' } }}>
-                {currentPage.intro.split(' ').slice(0, 5).join(' ')}
-              </Box>
             </Typography>
           </motion.div>
         </Container>
@@ -105,6 +99,33 @@ export default function Informacion() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 120,
+              zIndex: 50,
+              backgroundColor: 'rgba(0, 0, 0, 0.3)',
+              py: 1,
+              width: '100%',
+              left: 0,
+              right: 0,
+              mb: 2,
+            }}
+          >
+            <Breadcrumbs
+                aria-label="breadcrumb"
+                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+                sx={{ mb: 0, justifyContent: 'center' }}
+              >
+              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
+                Inicio
+              </Link>
+              <Link component={RouterLink} to="/informacion" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
+                Información
+              </Link>
+              <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>{currentPage.title}</Typography>
+            </Breadcrumbs>
+          </Box>
           {currentKey === 'sobre-santa-rosa' && (
             <>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>

@@ -187,21 +187,6 @@ export default function Eventos() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={SPRING_STANDARD}
-          >
-            <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 3, justifyContent: 'center' }}
-              >
-              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>Inicio</Link>
-              <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>Eventos</Typography>
-            </Breadcrumbs>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING_STANDARD, delay: 0.02 }}
           >
             <Typography
@@ -242,6 +227,28 @@ export default function Eventos() {
       </Box>
 
       <section style={{ background: 'var(--color-background)' }}>
+        <Box
+          sx={{
+            position: 'sticky',
+            top: 120,
+            zIndex: 50,
+            backgroundColor: 'rgba(0, 0, 0, 0.3)',
+            py: 1,
+            width: '100%',
+            left: 0,
+            right: 0,
+            mb: 2,
+          }}
+        >
+          <Breadcrumbs
+            aria-label="breadcrumb"
+            separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+            sx={{ mb: 0, justifyContent: 'center' }}
+          >
+            <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>Inicio</Link>
+            <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>Eventos</Typography>
+          </Breadcrumbs>
+        </Box>
         {seasonOrder.map((season, index) => (
           <SeasonSection key={season} season={season} index={index} />
         ))}

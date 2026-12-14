@@ -6,7 +6,6 @@ import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animatio
 import { municipalGradients } from '../config/theme'
 import { getActivityRecommendations, type Recommendation } from '../utils/recommendations'
 import { visitarCategories, hacerCategories, type HacerItem } from '../data/hacerData'
-import gastronomia from '../data/externals/gastronomia.json'
 import Footer from '../components/Footer'
 
 interface WeatherParams {
@@ -25,16 +24,6 @@ interface PlacePool {
   key: string
   label: string
   items: MappedPlace[]
-}
-
-interface GastroPlace {
-  id: number
-  nombre: string
-  categoria: string
-  direccion: string
-  telefono?: string
-  web?: string | null
-  matchedRecommendation: string
 }
 
 function getAllVisitarItems(): HacerItem[] {
@@ -246,27 +235,6 @@ function selectDiversePlaces(pools: PlacePool[], limit: number): MappedPlace[] {
   return result
 }
 
-function mapGastronomyRecommendation(gastronomyType: string, label: string): GastroPlace[] {
-  const typeMap: Record<string, string[]> = {
-    'heladería': ['heladería'],
-    'restobares': ['restobares'],
-    'restaurante': ['restaurante'],
-    'cafetería': ['cafetería', 'alfajores y delicias artesanales'],
-    'pizzería': ['pizzería'],
-  }
-  const categories = typeMap[gastronomyType] || [gastronomyType]
-  const places = (gastronomia as any[]).filter((g) => categories.includes(g.categoria))
-  return places.slice(0, 8).map((g) => ({
-    id: g.id,
-    nombre: g.nombre,
-    categoria: g.categoria,
-    direccion: g.direccion,
-    telefono: g.telefono,
-    web: g.web,
-    matchedRecommendation: label,
-  }))
-}
-
 function getWeatherDisplay(code: number) {
   const displays: Record<number, { label: string }> = {
     0: { label: 'Despejado' },
@@ -296,7 +264,6 @@ export default function Recomendaciones() {
   const [weather, setWeather] = useState<WeatherParams | null>(null)
   const [recommendations, setRecommendations] = useState<Recommendation[]>([])
   const [mappedPlaces, setMappedPlaces] = useState<MappedPlace[]>([])
-  const [gastroPlaces, setGastroPlaces] = useState<GastroPlace[]>([])
 
   useEffect(() => {
     const clima = searchParams.get('clima')
@@ -313,10 +280,8 @@ export default function Recomendaciones() {
       }
       setWeather(weatherData)
       const recs = getActivityRecommendations(weatherData)
-      setRecommendations(recs)
-
       const activityRecs = recs.filter((r) => r.type === 'activity')
-      const gastronomyRecs = recs.filter((r) => r.type === 'gastronomy')
+      setRecommendations(activityRecs)
 
       // Collect pools from all activity recommendations
       const allPools: PlacePool[] = []
@@ -346,19 +311,6 @@ export default function Recomendaciones() {
 
       const diversePools = Array.from(mergedPools.values())
       setMappedPlaces(selectDiversePlaces(diversePools, 4))
-
-      const allGastro: GastroPlace[] = []
-      gastronomyRecs.forEach((rec) => {
-        if (rec.gastronomyType) {
-          allGastro.push(...mapGastronomyRecommendation(rec.gastronomyType, rec.label))
-        }
-      })
-      const seenGastro = new Set<number>()
-      setGastroPlaces(allGastro.filter((g) => {
-        if (seenGastro.has(g.id)) return false
-        seenGastro.add(g.id)
-        return true
-      }).slice(0, 4))
     }
   }, [searchParams])
 
@@ -391,7 +343,7 @@ export default function Recomendaciones() {
             <Typography variant="body1" sx={{ color: 'rgba(248, 245, 243, 0.9)', maxWidth: 700, mx: 'auto', lineHeight: 1.7, fontSize: { xs: '1rem', sm: '1.1rem' } }}>
               El clima en Santa Rosa de Calamuchita está <strong>{display?.label ?? 'despejado'}</strong> con <strong>{weather?.temperature ?? '--'}°C</strong>
               {weather?.windspeed && weather.windspeed > 10 && <> y viento de <strong>{weather.windspeed} km/h</strong></>}
-              . Te sugerimos estas actividades y opciones gastronómicas ideales para hoy.
+              . Te sugerimos estas actividades ideales para hoy.
             </Typography>
           </motion.div>
 
@@ -425,7 +377,7 @@ export default function Recomendaciones() {
                 Actividades recomendadas
               </Typography>
               <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
-                <Grid container spacing={4} sx={{ mb: gastroPlaces.length > 0 ? 8 : 0 }}>
+                <Grid container spacing={4} sx={{ mb: 0 }}>
                   {mappedPlaces.map((place, index) => (
                     <Grid item xs={12} sm={6} lg={3} key={`${place.title}-${index}`}>
                       <motion.div variants={FADE_UP_CHILD} transition={SPRING_STANDARD}>
@@ -462,44 +414,7 @@ export default function Recomendaciones() {
             </Box>
           )}
 
-          {gastroPlaces.length > 0 && (
-            <>
-              <Typography variant="h4" component="h2" sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, mb: 4, color: 'var(--color-text-primary)' }}>
-                Dónde comer
-              </Typography>
-              <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
-                <Grid container spacing={4}>
-                  {gastroPlaces.map((place) => (
-                    <Grid item xs={12} sm={6} lg={3} key={place.id}>
-                      <motion.div variants={FADE_UP_CHILD} transition={SPRING_STANDARD}>
-                        <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden', transition: 'transform 0.2s ease, box-shadow 0.2s ease', '&:hover': { transform: 'translateY(-4px)', boxShadow: 'var(--shadow-lg)' } }}>
-                          <Box sx={{ height: 120, width: '100%', background: municipalGradients.sunset, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <Typography variant="h5" sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 700, fontFamily: 'var(--font-display)', textAlign: 'center', px: 2, fontSize: '1.1rem' }}>{place.nombre}</Typography>
-                          </Box>
-                          <CardContent sx={{ p: 3, flex: 1, display: 'flex', flexDirection: 'column' }}>
-                            <Box sx={{ mb: 1 }}>
-                              <Chip label={place.categoria} size="small" sx={{ backgroundColor: 'rgba(226,149,120,0.15)', color: '#B85C38', fontWeight: 600, fontSize: '0.7rem', textTransform: 'capitalize' }} />
-                            </Box>
-                            <Typography variant="h6" component="h3" sx={{ fontFamily: 'var(--font-display)', fontWeight: 700, mb: 1, color: 'var(--color-text-primary)', fontSize: '1rem' }}>{place.nombre}</Typography>
-                            <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mb: 1, fontSize: '0.85rem' }}>📍 {place.direccion}</Typography>
-                            {place.telefono && <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.85rem', mb: 2 }}>📞 {place.telefono}</Typography>}
-                            <MuiLink component={RouterLink} to={`/gastronomia?tipo=${encodeURIComponent(place.categoria)}`} underline="none" sx={{ color: 'var(--color-secondary)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', mt: 'auto' }}>Ver gastronomía →</MuiLink>
-                          </CardContent>
-                        </Card>
-                      </motion.div>
-                    </Grid>
-                  ))}
-                </Grid>
-                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-                  <MuiLink component={RouterLink} to="/gastronomia" underline="none" sx={{ color: 'var(--color-secondary)', fontWeight: 600, fontSize: '1rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
-                    Ver todas las opciones de gastronomía →
-                  </MuiLink>
-                </Box>
-              </motion.div>
-            </>
-          )}
-
-          {mappedPlaces.length === 0 && gastroPlaces.length === 0 && (
+          {mappedPlaces.length === 0 && (
             <Box sx={{ textAlign: 'center', py: 8 }}>
               <Typography variant="h5" color="text.secondary">No hay recomendaciones disponibles para el clima actual.</Typography>
             </Box>

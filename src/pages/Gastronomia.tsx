@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Box, Typography, Container, TextField, Pagination, Chip, Stack } from '@mui/material'
+import { Box, Typography, Container, TextField, Pagination, Chip, Stack, Breadcrumbs, Link, Icon } from '@mui/material'
 import { Search as SearchIcon } from '@mui/icons-material'
 import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { Link as RouterLink, useSearchParams } from 'react-router-dom'
 import { gastronomia, gastronomiaCATEGORIES, getCountByCategory, searchGastronomia, introText } from '../data/gastronomiaData'
 import EstablecimientoCard from '../components/EstablecimientoCard'
 import { FADE_UP_CHILD, SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
-import { municipalGradients, municipalPalette } from '../config/theme'
+import { municipalPalette } from '../config/theme'
 import Footer from '../components/Footer'
 
 const PER_PAGE = 12
@@ -64,7 +64,10 @@ export default function Gastronomia() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.sunset,
+          backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/gastronomia-1.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
         }}
       >
@@ -74,6 +77,14 @@ export default function Gastronomia() {
             inset: 0,
             backgroundImage: 'url("/bg-texture.svg")',
             opacity: 0.08,
+            pointerEvents: 'none',
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
             pointerEvents: 'none',
           }}
         />
@@ -98,11 +109,7 @@ export default function Gastronomia() {
               </Box>
             </Typography>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...SPRING_STANDARD, delay: 0.02 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
             <Typography
               variant="body1"
               sx={{
@@ -121,6 +128,32 @@ export default function Gastronomia() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 120,
+              zIndex: 50,
+              backgroundColor: 'rgba(0, 0, 0, 0.3)',
+              py: 1,
+              width: '100%',
+              left: 0,
+              right: 0,
+              mb: 2,
+            }}
+          >
+            <Breadcrumbs
+              aria-label="breadcrumb"
+              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+              sx={{ mb: 0, justifyContent: 'center' }}
+            >
+              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
+                Inicio
+              </Link>
+              <Link component={RouterLink} to="/gastronomia" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
+                Dónde Comer
+              </Link>
+            </Breadcrumbs>
+          </Box>
           <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
             <motion.div variants={FADE_UP_CHILD} transition={SPRING_STANDARD}>
               <Box sx={{ mb: 5, maxWidth: 640, mx: 'auto', textAlign: 'center' }}>

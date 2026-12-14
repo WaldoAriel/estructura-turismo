@@ -519,7 +519,7 @@ export const artesanosItems: HacerItem[] = [
     category: 'artesanos',
     address: 'Intersección Paseo Viena y Soberanía Nacional',
     hours: 'Fines de semana y temporada alta todos los días',
-    gallery: ['/images/placeholder/manos-calamuchitanas.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/manos-1.jpg'],
   },
   {
     title: 'Paseo de los Artesanos',
@@ -528,7 +528,7 @@ export const artesanosItems: HacerItem[] = [
     category: 'artesanos',
     address: 'Intersección España y Puente Viena, junto al río',
     hours: 'Por la tarde y noche (temporada alta y fines de semana largos)',
-    gallery: ['/images/placeholder/paseo-artesanos.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/artesanos-1.png'],
   },
   {
     title: 'Haceres Ancestrales',
@@ -537,7 +537,7 @@ export const artesanosItems: HacerItem[] = [
     category: 'artesanos',
     address: '',
     hours: '',
-    gallery: ['/images/placeholder/haceres-ancestrales.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/haceres-1.jpg'],
   },
 ]
 
@@ -559,7 +559,7 @@ export const caminoProductorItems: HacerItem[] = [
     subcategory: 'Camino del Productor',
     address: 'Calle 3 esquina 10',
     phone: '+54 (3546) 421931',
-    gallery: ['/images/placeholder/esencias.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/meca-2.jpg'],
   },
   {
     title: 'Establecimiento Apícola Yullin',
@@ -569,7 +569,7 @@ export const caminoProductorItems: HacerItem[] = [
     subcategory: 'Camino del Productor',
     address: 'Ruta Provincial 3737',
     phone: '(03546) 15528231',
-    gallery: ['/images/placeholder/yullin.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/yullin-1.jpg'],
   },
   {
     title: 'Orfebre Caminitti y Aguaribú Cerámica',
@@ -596,7 +596,7 @@ export const caminoProductorItems: HacerItem[] = [
       'La Isabelina es un establecimiento que combina una destilería artesanal con un showroom de bienestar y una tienda de artículos exclusivos. <br>En el sector de destilería, el público puede observar el proceso de elaboración en vivo de su producto estrella, el gin. <br>Dentro de las distintas variedades que se producen en el lugar, destaca el Gin Botánico Rouge, una bebida que recibió medallas de plata en certámenes a nivel nacional. Las instalaciones permiten a los visitantes conocer la fabricación y probar las alternativas disponibles. <br>El lugar integra también un espacio enfocado en el cuidado personal, donde se exhiben y comercializan fragancias, aceites esenciales y cremas de origen natural. <br>También podrán encontrar  objetos decorativos exclusivos y recuerdos de la región.',
     category: 'artesanos',
     subcategory: 'Camino del Productor',
-    gallery: ['/images/placeholder/la-isabelina.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/isabelina-1.webp'],
   },
 ]
 
@@ -746,7 +746,7 @@ export const balneariosItems: HacerItem[] = [
       'Muy próximo al balneario Miami, se caracteriza por la profundidad de sus aguas, arboleda y grandes piedras que ofrecen sectores de sombra natural y espacios para instalarse a pocos metros de la orilla. De aguas doradas y piletones calados en las piedras. No cuenta con mesas, bancos, asadores ni sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/olla-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/mtefSVhMwLprGptV6',
   },
   {
@@ -755,7 +755,7 @@ export const balneariosItems: HacerItem[] = [
       'Ubicado a 6 km del centro de la ciudad, se caracteriza por sus playas de gran extensión de arena. Aguas claras, playitas y zonas más profundas. Por sus características es elegido por familias y sobre todo por jóvenes locales y turistas. No cuenta con mesas, bancos, asadores ni sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/miami-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/SyMQWTiYXLq3zRu38',
   },
   {
@@ -764,7 +764,7 @@ export const balneariosItems: HacerItem[] = [
       'Ideal para las familias, se encuentra en el barrio Santa Mónica. Se caracteriza por sus aguas transparentes y calmas. No posee mesas, sanitarios, bancos ni asadores.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/mate-de-luna-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/iDdYcCKkvmsUxSXd9',
   },
   {
@@ -791,7 +791,7 @@ export const balneariosItems: HacerItem[] = [
       'A tan solo 15 cuadras del centro, este balneario familiar ofrece una amplia extensión de espacios verdes con juegos para niños. Próximo al Puente de Hierro, es el escenario ideal para llevarte unas hermosas postales de nuestra ciudad. Cuenta con mesas, bancos, asadores, proveeduría y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/santa-rita-1.JPG'],
     mapUrl: 'https://maps.app.goo.gl/xdhDy8r2yVzW6GJs5',
   },
   {
@@ -809,7 +809,7 @@ export const balneariosItems: HacerItem[] = [
       'Es un lugar perfecto para disfrutar de amplios espacios verdes y aguas cristalinas de poca profundidad, ideal para los más pequeños. No cuenta con mesas, bancos, asadores ni sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/puente-colgante-2.JPG'],
     mapUrl: 'https://maps.app.goo.gl/a6pwTxYdZmTkaytr7',
   },
   {
@@ -818,7 +818,7 @@ export const balneariosItems: HacerItem[] = [
       'Elegido por familias y por jóvenes, rodeado por un entorno de frondosos árboles que en verano regalan grandes espacios de sombra. Se encuentra a pocas cuadras del centro de la ciudad. Cuenta con mesas, bancos, asadores, bar y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/puchuqui-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/Vu9Lx84hNwEC3NXK7',
   },
   {
@@ -854,7 +854,7 @@ El pasar de los años siguió dando cambios a La Estancia, hacia el año 1990, d
 
 El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy se utiliza solamente como Salón de Eventos y Convenciones.`,
     category: 'paseos',
-    gallery: ['/images/placeholder/complejo-estancia.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/estancia-2.jpg'],
   },
   {
     title: 'Plazoleta del Tercer Milenio',
@@ -867,7 +867,7 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'El Monumento a la Madre, inaugurado el 17 de octubre de 1972, es un representativo hito urbano ubicado en una de las calles principales de Santa Rosa de Calamuchita. El espacio, que anteriormente funcionaba solo como una rotonda con una fuente, fue transformado para albergar esta escultura de cemento que rinde homenaje a todas las madres de la comunidad y muestra a una figura materna sosteniendo a su hijo en brazos.',
     category: 'paseos',
-    gallery: ['/images/placeholder/monumento-madre.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/madre-2.jpg'],
   },
   {
     title: 'Monumento a Güemes',
@@ -881,14 +881,14 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'Se inauguró a fines del año 2021, se encuentra ubicado sobre calle Corrientes y cuenta con una estructura donde señalizan los puntos cardinales. <br>Se puede apreciar una vista panorámica de las sierras grandes y la ciudad.',
     category: 'paseos',
-    gallery: ['/images/placeholder/mirador-valle.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/mirador-1.jpg'],
   },
   {
     title: 'Paseo del Remanso',
     description:
       'El Paseo del Remanso es uno de los espacios recreativos más destacados de Santa Rosa de Calamuchita. Ubicado junto al río, cuenta con un anfiteatro al aire libre donde se realizan eventos y espectáculos culturales. Además, es el punto de partida del “Kilómetro 0”, desde donde comienzan diversos circuitos turísticos de la ciudad.',
     category: 'paseos',
-    gallery: ['/images/placeholder/paseo-remanso.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/remanso-2.JPG'],
   },
   {
     title: 'Paseo Las Higueras',
@@ -902,14 +902,14 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'Paseo Libertad es un corredor de prioridad peatonal que fusiona modernidad, cultura y esparcimiento. Este espacio fue inaugurado el 10 de diciembre de 2017 en el marco de las celebraciones por el 140.° aniversario de la fundación de la localidad. <br> Su diseño transformó integralmente el casco céntrico, sumando veredas adoquinadas, pasarelas, una fuente ornamental y áreas de descanso pensadas para disfrutar del sector comercial. A lo largo del recorrido destacan las esculturas de hierro del orfebre Marcelo Caminitti, dedicadas a la avifauna autóctona. Durante la temporada alta y fines de semana largos, el paseo se convierte en un escenario para los artistas locales.',
     category: 'paseos',
-    gallery: ['/images/placeholder/paseo-libertad.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/libertad-1.JPG'],
   },
   {
     title: 'Paseo de la Historia',
     description:
       'Ubicado en el casco histórico sobre la calle Humberto Salgado, el Paseo de la Historia exhibe cuatro esculturas que relatan la identidad local. La primera obra, de Marcelo Caminiti, rinde homenaje al Originario de las sierras cordobesas y a los primeros pueblos cazadores y agricultores. La segunda, realizada por Luciano Carbajo, representa al Peón Rural Mestizo como el gaucho serrano que forjó las tradiciones actuales fusionando raíces indígenas, africanas y europeas. La tercera escultura, de Ariel Conti, distingue a Mercedes Prado Núñez, dueña de la estancia Santa Rosa que donó en 1877 las tierras para fundar la localidad junto a su esposo Estanislao Baños. Por último, la obra de Javier Rivara dedicada a los Inmigrantes de todos los tiempos reconoce tanto a las corrientes europeas históricas como a las familias de diversas provincias argentinas que llegan cada año.',
     category: 'paseos',
-    gallery: ['/images/placeholder/paseo-historia.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/paseo-historia-1.jpg'],
   },
   {
     title: 'Chau Sostenido',

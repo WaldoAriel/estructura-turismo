@@ -41,9 +41,8 @@ export default function UnifiedWeatherRecsWidget({ onOpenClimaModal }: Props) {
   const iconColor = display?.color ?? '#FFD54F'
 
   const recommendations = currentWeather ? getActivityRecommendations(currentWeather) : []
-  const activityRec = recommendations.find((r) => r.type === 'activity')
-  const gastronomyRecs = recommendations.filter((r) => r.type === 'gastronomy')
-  const firstRec = activityRec || recommendations[0]
+  const activityRecs = recommendations.filter((r) => r.type === 'activity')
+  const firstRec = activityRecs[0]
 
   const widgetSx = {
     display: 'flex',
@@ -85,9 +84,7 @@ export default function UnifiedWeatherRecsWidget({ onOpenClimaModal }: Props) {
     )
   }
 
-  const activityText = activityRec?.shortLabel || activityRec?.label || ''
-  const gastronomyRec = gastronomyRecs[0]
-  const gastronomyText = gastronomyRec?.shortLabel || gastronomyRec?.label || ''
+  const activityText = firstRec?.shortLabel || firstRec?.label || ''
 
   const recLink = currentWeather
     ? `/recomendaciones?clima=${currentWeather.weathercode}&temp=${currentWeather.temperature}&wind=${currentWeather.windspeed ?? 0}&time=${encodeURIComponent(currentWeather.time ?? '')}`
@@ -147,7 +144,6 @@ export default function UnifiedWeatherRecsWidget({ onOpenClimaModal }: Props) {
           >
             <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: '0.75rem', sm: '0.85rem' }, color: recTextColor, lineHeight: 1.4 }}>
               Es un día ideal para {activityText}
-              {gastronomyText && <> y {gastronomyText}</>}
             </Typography>
           </Box>
         )}

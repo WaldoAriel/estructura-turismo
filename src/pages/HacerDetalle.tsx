@@ -55,7 +55,7 @@ export default function HacerDetalle() {
                   }
                 : category === 'historia'
                   ? {
-                      backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/capilla-sepia.png")',
+                      backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/capilla-1.jpg")',
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
                       backgroundRepeat: 'no-repeat',
@@ -87,13 +87,47 @@ export default function HacerDetalle() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={SPRING_STANDARD}
+            transition={{ ...SPRING_STANDARD, delay: 0.02 }}
+          >
+            <Typography
+              variant="h2"
+              component="h1"
+              sx={{
+                fontFamily: 'var(--font-display)',
+                fontWeight: 800,
+                fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
+                color: 'rgba(255, 255, 255, 0.75)',
+                mb: 3,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.05,
+              }}
+            >
+              {categoryData.label}
+            </Typography>
+          </motion.div>
+        </Container>
+      </Box>
+
+      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 120,
+              zIndex: 50,
+              backgroundColor: 'rgba(0, 0, 0, 0.3)',
+              py: 1,
+              width: '100%',
+              left: 0,
+              right: 0,
+              mb: 2,
+            }}
           >
             <Breadcrumbs
-              aria-label="breadcrumb"
-              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-              sx={{ mb: 3, justifyContent: 'center' }}
-            >
+                aria-label="breadcrumb"
+                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
+                sx={{ mb: 0, justifyContent: 'center' }}
+              >
               <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
                 Inicio
               </Link>
@@ -104,55 +138,7 @@ export default function HacerDetalle() {
                 {categoryData.label}
               </Typography>
             </Breadcrumbs>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...SPRING_STANDARD, delay: 0.02 }}
-          >
-            <Typography
-              variant="h2"
-              component="h1"
-              sx={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 800,
-                fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-            color: 'rgba(255, 255, 255, 0.75)',
-            mb: 3,
-            letterSpacing: '-0.02em',
-            lineHeight: 1.05,
-          }}
-        >
-          {categoryData.label}
-            </Typography>
-          </motion.div>
-
-          {categoryData.description && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...SPRING_STANDARD, delay: 0.04 }}
-            >
-              <Typography
-                variant="body1"
-                sx={{
-                  color: 'rgba(248, 245, 243, 0.9)',
-                  maxWidth: 700,
-                  mx: 'auto',
-                  lineHeight: 1.7,
-                  fontSize: { xs: '1rem', sm: '1.1rem' },
-                }}
-              >
-                {categoryData.description}
-              </Typography>
-            </motion.div>
-          )}
-        </Container>
-      </Box>
-
-      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+          </Box>
           <motion.div
             initial="hidden"
             animate="visible"

@@ -43,6 +43,7 @@ export const summerEvents: Event[] = [
     season: 'Verano',
     month: 'Enero',
     location: 'Paseo del Remanso',
+    image: 'https://municipiosantarosa.com.ar/assets/images/anio-nuevo-1.jpg',
   },
   {
     title: 'APERTURA DE TEMPORADA',
