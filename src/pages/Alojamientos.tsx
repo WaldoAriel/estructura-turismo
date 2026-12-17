@@ -6,7 +6,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { alojamientos, alojamientoCATEGORIES, getCountByCategory, searchAlojamientos, introText } from '../data/alojamientosData'
 import EstablecimientoCard from '../components/EstablecimientoCard'
 import { FADE_UP_CHILD, SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
-import { municipalGradients, municipalPalette } from '../config/theme'
+import { municipalPalette } from '../config/theme'
 import Footer from '../components/Footer'
 
 const PER_PAGE = 12
@@ -61,7 +61,10 @@ export default function Alojamientos() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.ocean,
+          backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/alojamiento-1.webp")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
         }}
       >
@@ -71,6 +74,14 @@ export default function Alojamientos() {
             inset: 0,
             backgroundImage: 'url("/bg-texture.svg")',
             opacity: 0.08,
+            pointerEvents: 'none',
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
             pointerEvents: 'none',
           }}
         />

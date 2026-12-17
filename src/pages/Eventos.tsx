@@ -3,17 +3,16 @@ import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
 import { introText, autumnIntroText, winterIntroText, springIntroText, summerEvents, autumnEvents, winterEvents, springEvents, getEventPlaceholder } from '../data/eventosData'
 import { SPRING_STANDARD } from '../config/animations'
-import { municipalGradients } from '../config/theme'
 import Gallery from '../components/Gallery'
 import Footer from '../components/Footer'
 
 const MotionBox = motion(Box)
 
 const seasonConfig: Record<string, { gradient: string; intro: string; heroGradient: string }> = {
-  Verano: { gradient: 'linear-gradient(135deg, #F89C32, #F37335)', intro: '', heroGradient: municipalGradients.turquesa },
-  Otoño: { gradient: 'linear-gradient(135deg, #F89C32, #F37335)', intro: autumnIntroText, heroGradient: municipalGradients.sunset },
-  Invierno: { gradient: 'linear-gradient(135deg, #3AABB5, #0E98AE)', intro: winterIntroText, heroGradient: municipalGradients.principal },
-  Primavera: { gradient: 'linear-gradient(135deg, #92C14A, #B9CF41)', intro: springIntroText, heroGradient: municipalGradients.forest },
+  Verano: { gradient: 'linear-gradient(135deg, #F89C32, #F37335)', intro: '', heroGradient: 'url("https://municipiosantarosa.com.ar/assets/images/verano-2.jpg")' },
+  Otoño: { gradient: 'linear-gradient(135deg, #F89C32, #F37335)', intro: autumnIntroText, heroGradient: 'url("https://municipiosantarosa.com.ar/assets/images/otoño-1.jpg")' },
+  Invierno: { gradient: 'linear-gradient(135deg, #3AABB5, #0E98AE)', intro: winterIntroText, heroGradient: 'url("https://municipiosantarosa.com.ar/assets/images/invierno-1.jpg")' },
+  Primavera: { gradient: 'linear-gradient(135deg, #92C14A, #B9CF41)', intro: springIntroText, heroGradient: 'url("https://municipiosantarosa.com.ar/assets/images/primavera-1.jpg")' },
 }
 
 const seasonOrder = ['Verano', 'Otoño', 'Invierno', 'Primavera']
@@ -36,67 +35,92 @@ function SeasonSection({
   const events = (seasonEvents[season] || []).filter((e) => e.active !== false)
 
   return (
-    <MotionBox
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ ...SPRING_STANDARD, delay: index * 0.1 }}
-      sx={{
-        position: 'relative',
-        background: config.heroGradient,
-        color: '#FFFFFF',
-        pt: { xs: 4, md: 6 },
-        pb: { xs: 4, md: 6 },
-        mb: { xs: 3, md: 6 },
-        overflow: 'hidden',
-      }}
-    >
-      {/* Decorative overlay */}
-      <Box
+    <>
+      {/* Season header with image background */}
+      <MotionBox
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...SPRING_STANDARD, delay: index * 0.1 }}
         sx={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%)',
-          pointerEvents: 'none',
+          position: 'relative',
+          ...(config.heroGradient.startsWith('url') || config.heroGradient.startsWith('https')
+            ? {
+                backgroundImage: config.heroGradient,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+              }
+            : { background: config.heroGradient }),
+          color: '#FFFFFF',
+          pt: { xs: 6, md: 8 },
+          pb: { xs: 6, md: 8 },
+          mb: { xs: 4, md: 8 },
+          minHeight: { xs: 280, md: 380 },
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          textAlign: 'center',
         }}
-      />
-
-      {/* Full-width season header */}
-      <Box sx={{ position: 'relative', zIndex: 2, px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
-        <Typography
-          variant="h2"
-          component="h3"
+      >
+        {/* Decorative overlay */}
+        <Box
           sx={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 800,
-            mb: 1,
-            fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
-            letterSpacing: '-0.02em',
-            lineHeight: 1.1,
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%)',
+            pointerEvents: 'none',
           }}
-        >
-          {season}
-        </Typography>
-        <Typography variant="body1" sx={{ opacity: 0.9, mb: 3, maxWidth: 700, mx: 'auto', lineHeight: 1.7 }}>
-          {config.intro || introText}
-        </Typography>
-        <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Chip
-            label={`${events.length} eventos`}
-            size="small"
+        />
+        {config.heroGradient.startsWith('url') && (
+          <Box
             sx={{
-              backgroundColor: 'rgba(255,255,255,0.2)',
-              color: '#FFFFFF',
-              fontWeight: 600,
-              fontSize: '0.75rem',
-              border: '1px solid rgba(255,255,255,0.3)',
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+              pointerEvents: 'none',
             }}
           />
-        </Box>
-      </Box>
+        )}
 
-      {/* Events content (contained width) */}
+        {/* Full-width season header */}
+        <Box sx={{ position: 'relative', zIndex: 2, px: { xs: 2, sm: 3, md: 4 } }}>
+          <Typography
+            variant="h2"
+            component="h3"
+            sx={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 800,
+              mb: 1,
+              fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' },
+              letterSpacing: '-0.02em',
+              lineHeight: 1.1,
+            }}
+          >
+            {season}
+          </Typography>
+          <Typography variant="body1" sx={{ opacity: 0.9, mb: 3, maxWidth: 700, mx: 'auto', lineHeight: 1.7 }}>
+            {config.intro || introText}
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Chip
+              label={`${events.length} eventos`}
+              size="small"
+              sx={{
+                backgroundColor: 'rgba(255,255,255,0.2)',
+                color: '#FFFFFF',
+                fontWeight: 600,
+                fontSize: '0.75rem',
+                border: '1px solid rgba(255,255,255,0.3)',
+              }}
+            />
+          </Box>
+        </Box>
+      </MotionBox>
+
+      {/* Events cards (clean background) */}
       {events.length > 0 && (
-        <Box sx={{ backgroundColor: 'var(--color-background)', py: { xs: 4, md: 6 } }}>
+        <Box component="section" sx={{ backgroundColor: 'var(--color-background)', py: { xs: 4, md: 6 } }}>
           <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
             <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
               {events.map((event) => (
@@ -157,7 +181,7 @@ function SeasonSection({
           </Container>
         </Box>
       )}
-    </MotionBox>
+    </>
   )
 }
 
@@ -170,7 +194,10 @@ export default function Eventos() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.principal,
+          backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/eventos-1.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
         }}
       >
@@ -180,6 +207,14 @@ export default function Eventos() {
             inset: 0,
             backgroundImage: 'url("/bg-texture.svg")',
             opacity: 0.08,
+            pointerEvents: 'none',
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
             pointerEvents: 'none',
           }}
         />

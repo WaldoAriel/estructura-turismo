@@ -214,7 +214,7 @@ Las excursiones se organizan durante el año los fines de semana largos y durant
 ]
 
 export const cicloturismoItems: HacerItem[] = [
-   {
+  {
     title: 'Alquiler de Bicicletas - Centro Bike',
     description: 'Recorrer los senderos de Santa Rosa en bicicleta es una excelente alternativa disponible todo el año. Centro Bike ofrece alquiler por hora o por día para explorar los circuitos serranos y la costanera.',
     category: 'cicloturismo',
@@ -233,7 +233,7 @@ export const cicloturismoItems: HacerItem[] = [
 ]
 
 export const cabalgatasItems: HacerItem[] = [
-   {
+  {
     title: 'Club Hípico El Chulengo',
     description:
       'Centro ecuestre integral en Santa Rosa de Calamuchita, Córdoba, que combina formación deportiva, escuela de monta y actividades recreativas al aire libre en un entorno natural con vista a las sierras.',
@@ -257,7 +257,7 @@ export const cabalgatasItems: HacerItem[] = [
       'Servicio de alquiler de caballos para recorridos independientes o guiados. Ideal para explorar los caminos de la sierra a tu propio ritmo. Incluye guía opcional y equipamiento básico.',
     category: 'cabalgatas',
     address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
-    phone: '03546 – 436395',
+    phone: '(03546) 15651262\n(03546) 15451809\n(03546) 15415183\n(03546) 15528388',
     gallery: ['https://municipiosantarosa.com.ar/assets/images/cabalgatas-3.jpg'],
   },
 ]
@@ -401,7 +401,7 @@ No acercarse demasiado a la barranca.`,
     category: 'cultura',
     subcategory: 'Atractivos Culturales',
     recommendations: 'No acercarse demasiado a la barranca.',
-    gallery: ['/images/placeholder/falla.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/falla-3.jpg'],
     mapUrl: 'https://goo.gl/maps/pqne1oxoJLDAoVGr9',
   },
   {
@@ -535,8 +535,8 @@ export const artesanosItems: HacerItem[] = [
     description:
       'Esta feria se destaca por reunir a creadores, productores y artesanos tradicionales (como expertos en cuchillería artesanal, tejidos y cerámica) con el objetivo de rescatar y celebrar las raíces culturales de la región.',
     category: 'artesanos',
-    address: '',
-    hours: '',
+    address: 'Ex Torino Hotel - Libertad 355',
+    hours: 'Jueves a Domingos a partir de las 19:00 h',
     gallery: ['https://municipiosantarosa.com.ar/assets/images/haceres-1.jpg'],
   },
 ]
@@ -773,7 +773,7 @@ export const balneariosItems: HacerItem[] = [
       'Se encuentra a 3 km del centro de la ciudad, en el barrio Santa Rosa del Río, y se llega por Av. Costanera Río Suquía. De aguas cristalinas, cuenta con bancos de arena, espacios de aguas profundas y también de menor profundidad, ideal para los niños. No cuenta con servicios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/piedras-rosadas-1.jpeg'],
     mapUrl: 'https://maps.app.goo.gl/NNwwDdB19L7PTaDg8',
   },
   {
@@ -782,7 +782,7 @@ export const balneariosItems: HacerItem[] = [
       'Si preferís esquivar las multitudes, es el lugar ideal, con una gran arboleda donde se pueden observar las casitas de los pájaros. Sus aguas poco profundas lo vuelven perfecto para apoyar la reposera en el río y disfrutar. Cuenta con mesas, bancos, asadores, proveeduría y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/refugio-pajaros-2.jpg'],
     mapUrl: 'https://maps.app.goo.gl/M9tAvEzpVwQBg8AB9',
   },
   {
@@ -800,7 +800,7 @@ export const balneariosItems: HacerItem[] = [
       'Tiene amplios espacios verdes donde podés disfrutar de los más ricos asados a orillas del río. Para los más chicos hay juegos, heladería y una calesita ideal para entretenerse. Cuenta con mesas, bancos, asadores, proveeduría y sanitarios. También un restaurante con balcón orientado para tener las mejores vistas del río y de las sierras.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/choza-1.jpeg'],
     mapUrl: 'https://maps.app.goo.gl/7A4mvVLhtFuXvZwY6',
   },
   {
@@ -827,7 +827,7 @@ export const balneariosItems: HacerItem[] = [
       'Cuenta con aguas poco profundas, por eso es elegido principalmente por las familias. Tiene además pista de skate, cancha de fútbol, básquet y un amplio espacio verde arbolado. Allí podrás encontrar una proveeduría y restaurante que funcionan todo el año. Cuenta con mesas, bancos, asadores y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/playa-soleada-1.jpeg'],
     mapUrl: 'https://maps.app.goo.gl/3oygckYJFMjPw4VB8',
   },
   {
@@ -836,7 +836,7 @@ export const balneariosItems: HacerItem[] = [
       'Es uno de los rincones más tranquilos, agrestes y familiares de Santa Rosa de Calamuchita. Se destaca por estar alejada del bullicio céntrico, ofreciendo un verdadero remanso de paz. No cuenta con mesas, bancos, asadores ni sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['/images/placeholder/costanera.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/rinconada-2.jpeg'],
     mapUrl: 'https://maps.app.goo.gl/2SSq6n6tDGLwtYE26',
   },
 ]
@@ -895,7 +895,7 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'Continuando con la misma línea de remodelación del centro de la ciudad, se inauguró el 10 de diciembre de 2018 este paseo peatonal que comunica las arterias principales del casco céntrico. En él se pueden apreciar obras del orfebre y escultor Marcelo Caminitti.',
     category: 'paseos',
-    gallery: ['/images/placeholder/paseo-las-higueras.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/higueras-2.jpeg'],
   },
   {
     title: 'Paseo Libertad',

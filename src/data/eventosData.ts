@@ -52,6 +52,7 @@ export const summerEvents: Event[] = [
     season: 'Verano',
     month: 'Diciembre',
     location: 'Paseo del Remanso',
+    image: 'https://municipiosantarosa.com.ar/assets/images/lanzamiento-1.jpg',
   },
   {
     title: 'FESTIVAL DEL RÍO Y LA LUNA',
@@ -81,6 +82,7 @@ export const autumnEvents: Event[] = [
     season: 'Otoño',
     month: 'Marzo',
     location: 'Valle de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/rally-1.JPG',
   },
   {
     title: 'SAN PATRICIO',
@@ -89,6 +91,7 @@ export const autumnEvents: Event[] = [
     season: 'Otoño',
     month: 'Marzo - Abril',
     location: 'Calle Libertad',
+    image: 'https://municipiosantarosa.com.ar/assets/images/sanpatricio-4.jpg',
   },
   {
     title: 'DELICIAS DE PASCUAS',
@@ -97,6 +100,7 @@ export const autumnEvents: Event[] = [
     season: 'Otoño',
     month: 'Abril',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/delicias-1.jpg',
   },
 ]
 
@@ -110,6 +114,7 @@ export const winterEvents: Event[] = [
     season: 'Invierno',
     month: 'Julio',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/sabores-serranos-1.jpg',
   },
   {
     title: 'FIESTAS PATRONALES',
@@ -126,6 +131,7 @@ export const winterEvents: Event[] = [
     season: 'Invierno',
     month: 'Agosto - Septiembre',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/rally-bike-1.jpg',
   },
 ]
 
@@ -139,6 +145,7 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Octubre',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/patin-2.jpg',
   },
   {
     title: 'OCTUBRE CORDOBÉS',
@@ -165,6 +172,7 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Noviembre',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/tradicion-1.jpg',
   },
   {
     title: 'SONIDOS Y SABORES DEL MUNDO',
@@ -173,6 +181,7 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Noviembre',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/sonidos-sabores-1.jpg',
   },
   {
     title: 'LANZAMIENTO DE TEMPORADA Y ANIVERSARIO DE LA CIUDAD',
@@ -181,5 +190,6 @@ export const springEvents: Event[] = [
     season: 'Primavera',
     month: 'Diciembre',
     location: 'Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/lanzamiento-1.jpg',
   },
 ]

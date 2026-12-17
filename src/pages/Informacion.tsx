@@ -10,11 +10,11 @@ import Footer from '../components/Footer'
 const pageImages: Record<string, string[]> = {
   'sobre-santa-rosa': ['/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg'],
   'como-llegar': ['/images/placeholder/como-llegar.svg'],
-  'mapas': ['/images/placeholder/mapa.svg'],
-  'agencias': ['/images/placeholder/agencias.svg'],
+  'mapas': ['https://municipiosantarosa.com.ar/assets/images/mapa-3.jpg'],
+  'agencias': ['https://municipiosantarosa.com.ar/assets/images/agencias-1.jpg'],
   'telefonos': ['/images/placeholder/telefonos.svg'],
   'galeria': ['/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg'],
-  'contacto': ['/images/placeholder/contacto.svg'],
+  'contacto': ['https://municipiosantarosa.com.ar/assets/images/contacto-3.jpg'],
 }
 
 export default function Informacion() {
@@ -42,14 +42,10 @@ export default function Informacion() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 12, md: 18 },
           mb: { xs: 4, md: 6 },
-          ...(currentKey === 'sobre-santa-rosa'
-            ? {
-                backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cartel-1.jpg")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-              }
-            : { background: municipalGradients.principal }),
+          backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cartel-1.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
         }}
       >
@@ -62,16 +58,14 @@ export default function Informacion() {
             pointerEvents: 'none',
           }}
         />
-        {(currentKey === 'sobre-santa-rosa') && (
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-        )}
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -281,6 +275,9 @@ export default function Informacion() {
               <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
                 {travelAgencies.map((agency) => (
                   <Card key={agency.name} sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
+                    <Box sx={{ height: 140, width: '100%', background: municipalGradients.sunset, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Box component="img" src={agency.image} alt={agency.name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </Box>
                     <CardContent sx={{ p: 3 }}>
                       <Typography variant="h6" sx={{ fontWeight: 600, mb: 1.5, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>{agency.name}</Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mb: 1 }}><strong>📞 Teléfono:</strong> {agency.phone}</Typography>

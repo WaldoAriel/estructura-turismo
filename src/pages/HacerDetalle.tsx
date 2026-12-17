@@ -265,7 +265,7 @@ export default function HacerDetalle() {
                             </Typography>
                           )}
                           {item.phone && (
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line' }}>
                               <strong>📞 Teléfono:</strong> {item.phone}
                             </Typography>
                           )}
