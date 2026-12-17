@@ -86,6 +86,11 @@ export default function UnifiedWeatherRecsWidget({ onOpenClimaModal }: Props) {
 
   const activityText = firstRec?.shortLabel || firstRec?.label || ''
 
+  const now = new Date()
+  const hour = now.getHours()
+  const isNight = hour >= 20 || hour < 5
+  const timePhrase = isNight ? 'una noche ideal' : 'un día ideal'
+
   const recLink = currentWeather
     ? `/recomendaciones?clima=${currentWeather.weathercode}&temp=${currentWeather.temperature}&wind=${currentWeather.windspeed ?? 0}&time=${encodeURIComponent(currentWeather.time ?? '')}`
     : '/recomendaciones'
@@ -143,7 +148,7 @@ export default function UnifiedWeatherRecsWidget({ onOpenClimaModal }: Props) {
             }}
           >
             <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: '0.75rem', sm: '0.85rem' }, color: recTextColor, lineHeight: 1.4 }}>
-              Es un día ideal para {activityText}
+              Es {timePhrase} para {activityText}
             </Typography>
           </Box>
         )}

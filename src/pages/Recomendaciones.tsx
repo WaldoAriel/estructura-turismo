@@ -316,6 +316,18 @@ export default function Recomendaciones() {
 
   const display = weather ? getWeatherDisplay(weather.weathercode) : null
 
+  const heroImageByWeather = (code: number): string => {
+    if (code <= 2) return 'https://municipiosantarosa.com.ar/assets/images/soleado-1.jpg'
+    if (code >= 51 && code <= 67) return 'https://municipiosantarosa.com.ar/assets/images/lluvia-3.jpg'
+    if (code >= 71 && code <= 77) return 'https://municipiosantarosa.com.ar/assets/images/nieve-1.jpg'
+    if (code >= 80 && code <= 82) return 'https://municipiosantarosa.com.ar/assets/images/tormenta-1.jpg'
+    if (code >= 95 && code <= 99) return 'https://municipiosantarosa.com.ar/assets/images/tormenta-1.jpg'
+    if (code === 45 || code === 48) return 'https://municipiosantarosa.com.ar/assets/images/niebla-1.jpg'
+    return 'https://municipiosantarosa.com.ar/assets/images/nublado-1.jpg'
+  }
+
+  const heroImage = weather ? heroImageByWeather(weather.weathercode) : 'https://municipiosantarosa.com.ar/assets/images/nublado-1.jpg'
+
   return (
     <>
       <Box
@@ -324,11 +336,22 @@ export default function Recomendaciones() {
           pt: { xs: 14, sm: 16, md: 18 },
           pb: { xs: 8, md: 12 },
           mb: { xs: 4, md: 6 },
-          background: municipalGradients.principal,
+          backgroundImage: `url("${heroImage}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
         }}
       >
         <Box sx={{ position: 'absolute', inset: 0, backgroundImage: 'url("/bg-texture.svg")', opacity: 0.08, pointerEvents: 'none' }} />
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
         <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
             <Typography variant="h2" component="h1" sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { xs: '2rem', sm: '2.75rem', md: '3.5rem' }, color: '#FFFFFF', mb: 3, letterSpacing: '-0.02em', lineHeight: 1.05 }}>

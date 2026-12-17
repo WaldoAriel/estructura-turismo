@@ -208,6 +208,8 @@ export default function Home() {
                   sx={{
                     width: '100%',
                     maxWidth: { xs: '100%', sm: '400px' },
+                    position: 'relative',
+                    zIndex: 1400,
                   }}
                 >
                   <SearchBar items={searchIndex} />
