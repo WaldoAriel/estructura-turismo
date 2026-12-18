@@ -1,6 +1,7 @@
-import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Icon } from '@mui/material'
+import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Icon, Modal, IconButton } from '@mui/material'
 import { motion } from 'framer-motion'
 import { Link as RouterLink, useParams } from 'react-router-dom'
+import { useState } from 'react'
 import { infoPages, sobreSantaRosaContent, contactInfo, usefulPhones, distancesFromSantaRosa, distancesToNearby, travelGuides, travelAgencies, busInfo, flightInfo, faqs } from '../data/infoData'
 import { SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
 import { municipalGradients } from '../config/theme'
@@ -33,6 +34,8 @@ export default function Informacion() {
   }
 
   const images = pageImages[currentKey] || ['/images/placeholder/default-gallery.svg']
+  const [agencyModalOpen, setAgencyModalOpen] = useState(false)
+  const [agencyModalImage, setAgencyModalImage] = useState('')
 
   return (
     <>
@@ -275,7 +278,20 @@ export default function Informacion() {
               <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
                 {travelAgencies.map((agency) => (
                   <Card key={agency.name} sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <Box sx={{ height: 140, width: '100%', background: municipalGradients.sunset, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Box
+                      sx={{
+                        height: 140,
+                        width: '100%',
+                        overflow: 'hidden',
+                        background: municipalGradients.sunset,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        '&:hover': { opacity: 0.85 },
+                      }}
+                      onClick={() => { setAgencyModalImage(agency.image); setAgencyModalOpen(true) }}
+                    >
                       <Box component="img" src={agency.image} alt={agency.name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </Box>
                     <CardContent sx={{ p: 3 }}>
@@ -359,6 +375,48 @@ export default function Informacion() {
           )}
         </Container>
       </section>
+
+      <Modal
+        open={agencyModalOpen}
+        onClose={() => setAgencyModalOpen(false)}
+        closeAfterTransition
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: 2,
+          backgroundColor: 'rgba(0, 0, 0, 0.9)',
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          style={{ maxWidth: '95vw', maxHeight: '95vh', outline: 'none', position: 'relative' }}
+        >
+          <Box
+            component="img"
+            src={agencyModalImage}
+            alt="Agencia"
+            sx={{
+              width: 'auto',
+              height: 'auto',
+              maxWidth: '90vw',
+              maxHeight: '90vh',
+              objectFit: 'contain',
+              borderRadius: 1,
+              display: 'block',
+            }}
+          />
+          <IconButton
+            onClick={() => setAgencyModalOpen(false)}
+            sx={{ position: 'absolute', top: -40, right: 0 }}
+            style={{ color: 'white' }}
+          >
+            <Box component="span" sx={{ fontSize: '1.5rem', fontWeight: 700, cursor: 'pointer' }}>×</Box>
+          </IconButton>
+        </motion.div>
+      </Modal>
 
       <Footer />
     </>

@@ -7,9 +7,10 @@ interface GalleryProps {
   images: string[]
   title?: string
   fullHeight?: boolean
+  height?: number | string
 }
 
-export default function Gallery({ images, title = 'Galería', fullHeight = false }: GalleryProps) {
+export default function Gallery({ images, title = 'Galería', fullHeight = false, height }: GalleryProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const validImages = images?.filter(Boolean) || []
   const displayImages = validImages.length > 0 ? validImages : ['/images/placeholder/default-gallery.svg']
@@ -40,7 +41,7 @@ export default function Gallery({ images, title = 'Galería', fullHeight = false
           borderRadius: 2,
           overflow: 'hidden',
           position: 'relative',
-          height: fullHeight ? { xs: 200, sm: 240, md: 280 } : { xs: 160, sm: 180, md: 200 },
+          height: height ?? (fullHeight ? { xs: 200, sm: 240, md: 280 } : { xs: 160, sm: 180, md: 200 }),
           '&:hover': {
             '& .gallery-overlay': {
               opacity: 1,

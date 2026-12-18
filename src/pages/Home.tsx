@@ -102,12 +102,37 @@ export default function Home() {
         }}
       >
         <Box
-          component="img"
-          src="/hero.jpg"
-          alt="Vista aérea de Santa Rosa de Calamuchita"
-          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-          sx={{ zIndex: 0, pointerEvents: 'none' }}
-        />
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            poster="https://municipiosantarosa.com.ar/assets/images/hero-poster.jpg"
+          >
+            <source
+              src="https://municipiosantarosa.com.ar/assets/images/hero-tur-sd.mp4"
+              type="video/mp4"
+              media="(max-width: 767px)"
+            />
+            <source
+              src="https://municipiosantarosa.com.ar/assets/images/hero-tur-hd.mp4"
+              type="video/mp4"
+            />
+            Tu navegador no soporta video.
+          </video>
+        </Box>
         <Container
           maxWidth="lg"
           sx={{

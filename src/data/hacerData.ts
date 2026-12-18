@@ -782,7 +782,7 @@ export const balneariosItems: HacerItem[] = [
       'Si preferís esquivar las multitudes, es el lugar ideal, con una gran arboleda donde se pueden observar las casitas de los pájaros. Sus aguas poco profundas lo vuelven perfecto para apoyar la reposera en el río y disfrutar. Cuenta con mesas, bancos, asadores, proveeduría y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['https://municipiosantarosa.com.ar/assets/images/refugio-pajaros-2.jpg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/refugio-pajaros-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/M9tAvEzpVwQBg8AB9',
   },
   {
@@ -800,7 +800,7 @@ export const balneariosItems: HacerItem[] = [
       'Tiene amplios espacios verdes donde podés disfrutar de los más ricos asados a orillas del río. Para los más chicos hay juegos, heladería y una calesita ideal para entretenerse. Cuenta con mesas, bancos, asadores, proveeduría y sanitarios. También un restaurante con balcón orientado para tener las mejores vistas del río y de las sierras.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['https://municipiosantarosa.com.ar/assets/images/choza-1.jpeg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/choza-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/7A4mvVLhtFuXvZwY6',
   },
   {
@@ -836,7 +836,7 @@ export const balneariosItems: HacerItem[] = [
       'Es uno de los rincones más tranquilos, agrestes y familiares de Santa Rosa de Calamuchita. Se destaca por estar alejada del bullicio céntrico, ofreciendo un verdadero remanso de paz. No cuenta con mesas, bancos, asadores ni sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['https://municipiosantarosa.com.ar/assets/images/rinconada-2.jpeg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/rinconada-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/2SSq6n6tDGLwtYE26',
   },
 ]
@@ -874,7 +874,7 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'El busto y monumento al General Martín Miguel de Güemes en Santa Rosa de Calamuchita se encuentra ubicado en la Avenida Pedro Roasenda, justo al frente del icónico Puente Colgante. <br>Este espacio de homenaje e identidad patria fue inaugurado por la municipalidad el 16 de noviembre de 2025. La pieza que corona el monumento, el busto del héroe nacional gaucho, fue una donación realizada por el director del Museo de Güemes de Salta. El lugar, conocido también como la Plazoleta Güemes, se ha convertido en el punto de encuentro local para conmemorar cada junio su paso a la inmortalidad con desfiles gauchos.',
     category: 'paseos',
-    gallery: ['/images/placeholder/monumento-guemes.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/guemes-1.jpg'],
   },
   {
     title: 'Mirador del Valle',
@@ -895,7 +895,7 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'Continuando con la misma línea de remodelación del centro de la ciudad, se inauguró el 10 de diciembre de 2018 este paseo peatonal que comunica las arterias principales del casco céntrico. En él se pueden apreciar obras del orfebre y escultor Marcelo Caminitti.',
     category: 'paseos',
-    gallery: ['https://municipiosantarosa.com.ar/assets/images/higueras-2.jpeg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/higueras-3.jpg'],
   },
   {
     title: 'Paseo Libertad',

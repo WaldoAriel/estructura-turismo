@@ -231,7 +231,7 @@ export const travelAgencies = [
   {
     name: 'FANTASIAS EVYT',
     phone: '3546-490748',
-    image: '/images/placeholder/default-gallery.svg',
+    image: 'https://municipiosantarosa.com.ar/assets/images/fantasias-5.jpg',
   },
   {
     name: 'QUINTEROS VIAJES',
@@ -243,7 +243,7 @@ export const travelAgencies = [
     name: 'ALTO RUMBO TURISMO ALTERNATIVO',
     phone: '351 2064061',
     web: 'altorumbo.tur.ar/',
-    image: 'https://municipiosantarosa.com.ar/assets/images/alto-rumbo-3.PNG',
+    image: 'https://municipiosantarosa.com.ar/assets/images/alto-rumbo-3.jpg',
   },
   {
     name: 'PLANISFERIO VIAJES',
