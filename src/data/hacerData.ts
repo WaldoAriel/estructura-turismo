@@ -460,7 +460,7 @@ export const esparcimientoItems: HacerItem[] = [
     subcategory: 'Esparcimiento',
     address: 'Güemes 74',
     phone: '(03546) 15-45-8083',
-    gallery: ['/images/placeholder/bowling-kamama.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/kamama-1.jpg'],
   },
   {
     title: 'Arca de Noé',
@@ -827,7 +827,7 @@ export const balneariosItems: HacerItem[] = [
       'Cuenta con aguas poco profundas, por eso es elegido principalmente por las familias. Tiene además pista de skate, cancha de fútbol, básquet y un amplio espacio verde arbolado. Allí podrás encontrar una proveeduría y restaurante que funcionan todo el año. Cuenta con mesas, bancos, asadores y sanitarios.',
     category: 'naturaleza',
     subcategory: 'Costanera y Balnearios',
-    gallery: ['https://municipiosantarosa.com.ar/assets/images/playa-soleada-1.jpeg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/playa-soleada-1.jpg'],
     mapUrl: 'https://maps.app.goo.gl/3oygckYJFMjPw4VB8',
   },
   {
@@ -916,7 +916,7 @@ El antiguo casco fue en un primer momento un restaurante y confitería, pero hoy
     description:
       'Espacio de reflexión y recuerdos que nos convoca a pensar la realidad desde la ausencia de nuestros afectos y a considerar que ellos nos siguen acompañando con un aura de nostalgias. Para aquellos que vivieron y amaron este lugar. <br> Emplazado a orillas del río y formando parte de nuestra hermosa costanera. <br> <strong> Autor: Oscar De La Mano </strong>',
     category: 'paseos',
-    gallery: ['/images/placeholder/chau-sostenido.svg'],
+    gallery: ['https://municipiosantarosa.com.ar/assets/images/chau-1.jpg'],
   },
 ]
 

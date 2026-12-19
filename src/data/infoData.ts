@@ -226,7 +226,7 @@ export const travelAgencies = [
     name: 'ATI-TOUR',
     phone: '3546-477120 / 03546-422398',
     web: 'asesoriaturistica.com.ar',
-    image: '/images/placeholder/default-gallery.svg',
+    image: 'https://municipiosantarosa.com.ar/assets/images/ati-1.jpg',
   },
   {
     name: 'FANTASIAS EVYT',
@@ -237,7 +237,7 @@ export const travelAgencies = [
     name: 'QUINTEROS VIAJES',
     phone: '351 4659000',
     web: 'quinterosviajes.com/',
-    image: '/images/placeholder/default-gallery.svg',
+    image: 'https://municipiosantarosa.com.ar/assets/images/quinteros-1.jpeg',
   },
   {
     name: 'ALTO RUMBO TURISMO ALTERNATIVO',

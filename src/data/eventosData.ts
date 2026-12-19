@@ -52,7 +52,7 @@ export const summerEvents: Event[] = [
     season: 'Verano',
     month: 'Diciembre',
     location: 'Paseo del Remanso',
-    image: 'https://municipiosantarosa.com.ar/assets/images/lanzamiento-1.jpg',
+    image: 'https://municipiosantarosa.com.ar/assets/images/apertura-1.jpg',
   },
   {
     title: 'FESTIVAL DEL RÍO Y LA LUNA',
@@ -123,6 +123,7 @@ export const winterEvents: Event[] = [
     season: 'Invierno',
     month: 'Agosto',
     location: 'Calles céntricas de Santa Rosa de Calamuchita',
+    image: 'https://municipiosantarosa.com.ar/assets/images/patronales-1.jpg',
   },
   {
     title: 'RALLY BIKE CALAMUCHITA',
