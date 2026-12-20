@@ -1,9 +1,9 @@
-import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Chip, Icon } from '@mui/material'
+import { Box, Typography, Container, Card, CardContent, Chip } from '@mui/material'
 import { motion } from 'framer-motion'
-import { Link as RouterLink } from 'react-router-dom'
 import { introText, autumnIntroText, winterIntroText, springIntroText, summerEvents, autumnEvents, winterEvents, springEvents, getEventPlaceholder } from '../data/eventosData'
 import { SPRING_STANDARD } from '../config/animations'
 import Gallery from '../components/Gallery'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const MotionBox = motion(Box)
@@ -262,28 +262,7 @@ export default function Eventos() {
       </Box>
 
       <section style={{ background: 'var(--color-background)' }}>
-        <Box
-          sx={{
-            position: 'sticky',
-            top: 120,
-            zIndex: 50,
-            backgroundColor: 'rgba(0, 0, 0, 0.3)',
-            py: 1,
-            width: '100%',
-            left: 0,
-            right: 0,
-            mb: 2,
-          }}
-        >
-          <Breadcrumbs
-            aria-label="breadcrumb"
-            separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-            sx={{ mb: 0, justifyContent: 'center' }}
-          >
-            <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>Inicio</Link>
-            <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>Eventos</Typography>
-          </Breadcrumbs>
-        </Box>
+        <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Eventos' }]} />
         {seasonOrder.map((season, index) => (
           <SeasonSection key={season} season={season} index={index} />
         ))}

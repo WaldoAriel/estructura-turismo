@@ -4,6 +4,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { introText, hacerCategories, hacerCategoryGradients } from '../data/hacerData'
 import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animations'
 import { municipalGradients, municipalPalette } from '../config/theme'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 export default function Hacer() {
@@ -82,6 +83,7 @@ export default function Hacer() {
       </Box>
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
+        <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Qué Hacer' }]} />
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
           <motion.div
             initial="hidden"

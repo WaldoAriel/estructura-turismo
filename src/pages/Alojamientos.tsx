@@ -1,12 +1,12 @@
-import { Box, Typography, Container, TextField, Pagination, Chip, Stack, Breadcrumbs, Link, Icon } from '@mui/material'
+import { Box, Typography, Container, TextField, Pagination, Chip, Stack } from '@mui/material'
 import { Search as SearchIcon } from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
 import { alojamientos, alojamientoCATEGORIES, getCountByCategory, searchAlojamientos, introText } from '../data/alojamientosData'
 import EstablecimientoCard from '../components/EstablecimientoCard'
 import { FADE_UP_CHILD, SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
 import { municipalPalette } from '../config/theme'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const PER_PAGE = 12
@@ -124,33 +124,8 @@ export default function Alojamientos() {
       </Box>
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
+        <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Dónde Dormir' }]} />
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <Box
-            sx={{
-              position: 'sticky',
-              top: 120,
-              zIndex: 50,
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              py: 1,
-              width: '100%',
-              left: 0,
-              right: 0,
-              mb: 2,
-            }}
-          >
-            <Breadcrumbs
-              aria-label="breadcrumb"
-              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-              sx={{ mb: 0, justifyContent: 'center' }}
-            >
-              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Inicio
-              </Link>
-              <Link component={RouterLink} to="/alojamientos" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Dónde Dormir
-              </Link>
-            </Breadcrumbs>
-          </Box>
           <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
             <motion.div variants={FADE_UP_CHILD} transition={SPRING_STANDARD}>
               <Box sx={{ mb: 5, maxWidth: 640, mx: 'auto', textAlign: 'center' }}>

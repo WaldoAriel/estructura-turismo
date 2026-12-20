@@ -254,10 +254,10 @@ export const travelAgencies = [
 ]
 
 export const contactInfo = {
-  address: 'Av. Pedro Roasenda, Santa Rosa de Calamuchita, Córdoba, Argentina',
-  phone: '03546 42-0262',
-  email: 'turismo@santarosadecal.com.ar',
-  schedule: 'Lunes a viernes de 09:00 a 18:00 hs.',
+  address: 'Córdoba 144 - Santa Rosa de Calamuchita, Córdoba, Argentina',
+  phone: '03546 429652 / 4296',
+  email: 'turismo@municipiosantarosa.gob.ar',
+  schedule: 'Temporada alta: Todos los días de 08:00 a 22:00hs \n   Temporada baja: Todos los días de 8:00 a 20:00hs',
 }
 
 export const usefulPhones = [

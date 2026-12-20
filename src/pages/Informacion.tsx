@@ -1,11 +1,12 @@
-import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Icon, Modal, IconButton } from '@mui/material'
+import { Box, Typography, Container, Card, CardContent, Link, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Modal, IconButton } from '@mui/material'
 import { motion } from 'framer-motion'
-import { Link as RouterLink, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { infoPages, sobreSantaRosaContent, contactInfo, usefulPhones, distancesFromSantaRosa, distancesToNearby, travelGuides, travelAgencies, busInfo, flightInfo, faqs } from '../data/infoData'
 import { SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
 import { municipalGradients } from '../config/theme'
 import Gallery from '../components/Gallery'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const pageImages: Record<string, string[]> = {
@@ -96,33 +97,7 @@ export default function Informacion() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <Box
-            sx={{
-              position: 'sticky',
-              top: 120,
-              zIndex: 50,
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              py: 1,
-              width: '100%',
-              left: 0,
-              right: 0,
-              mb: 2,
-            }}
-          >
-            <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 0, justifyContent: 'center' }}
-              >
-              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Inicio
-              </Link>
-              <Link component={RouterLink} to="/informacion" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Información
-              </Link>
-              <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>{currentPage.title}</Typography>
-            </Breadcrumbs>
-          </Box>
+          <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Información', href: '/informacion' }, { label: currentPage.title }]} />
           {currentKey === 'sobre-santa-rosa' && (
             <>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>

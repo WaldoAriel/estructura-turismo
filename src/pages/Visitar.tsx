@@ -4,6 +4,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { visitarCategories, visitarCategoryGradients } from '../data/hacerData'
 import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animations'
 import { municipalGradients } from '../config/theme'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const introText =
@@ -83,6 +84,7 @@ export default function Visitar() {
           background: 'var(--color-background)',
         }}
       >
+        <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Qué Visitar' }]} />
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -135,21 +137,22 @@ export default function Visitar() {
                   variants={FADE_UP_CHILD}
                   transition={SPRING_STANDARD}
                 >
-                   <Box
-                     sx={{
-                       mb: { xs: 4, md: 6 },
-                       position: 'relative',
-                       borderRadius: 'var(--border-radius-lg)',
-                       boxShadow: 'var(--shadow-md)',
-                       '&::before': {
-                         content: '""',
-                         position: 'absolute',
-                         inset: 0,
-                         background:
-                           'radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.12) 0%, transparent 70%)',
-                       },
-                     }}
-                   >
+                  <Box
+                    sx={{
+                      mb: { xs: 4, md: 6 },
+                      position: 'relative',
+                      borderRadius: 'var(--border-radius-lg)',
+                      boxShadow: 'var(--shadow-md)',
+                      '&::before': {
+                        content: '""',
+                        position: 'absolute',
+                        inset: 0,
+                        pointerEvents: 'none',
+                        background:
+                          'radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.12) 0%, transparent 70%)',
+                      },
+                    }}
+                  >
                      <Box
                        sx={{
                          display: 'grid',
@@ -276,9 +279,9 @@ export default function Visitar() {
                         </Box>
                       </Box>
                     </Box>
-                  </Box>
-                </motion.div>
-              )
+                    </Box>
+                  </motion.div>
+                )
             })}
           </motion.div>
         </Container>

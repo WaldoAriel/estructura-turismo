@@ -1,9 +1,10 @@
-import { Box, Typography, Container, Breadcrumbs, Link, Chip, Icon } from '@mui/material'
+import { Box, Typography, Container, Link, Chip } from '@mui/material'
 import { motion } from 'framer-motion'
-import { Link as RouterLink, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { hacerCategories, hacerCategoryGradients, type HacerItem } from '../data/hacerData'
 import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animations'
 import { municipalGradients, municipalPalette } from '../config/theme'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 export default function HacerDetalle() {
@@ -110,35 +111,7 @@ export default function HacerDetalle() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <Box
-            sx={{
-              position: 'sticky',
-              top: 120,
-              zIndex: 50,
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              py: 1,
-              width: '100%',
-              left: 0,
-              right: 0,
-              mb: 2,
-            }}
-          >
-            <Breadcrumbs
-                aria-label="breadcrumb"
-                separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-                sx={{ mb: 0, justifyContent: 'center' }}
-              >
-              <Link component={RouterLink} to="/" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Inicio
-              </Link>
-              <Link component={RouterLink} to="/hacer" underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                Qué Hacer
-              </Link>
-              <Typography sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>
-                {categoryData.label}
-              </Typography>
-            </Breadcrumbs>
-          </Box>
+          <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Qué Hacer', href: '/hacer' }, { label: categoryData.label }]} />
           <motion.div
             initial="hidden"
             animate="visible"

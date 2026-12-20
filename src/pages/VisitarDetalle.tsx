@@ -1,4 +1,4 @@
-import { Box, Typography, Container, Card, CardContent, Breadcrumbs, Link, Chip, Icon } from '@mui/material'
+import { Box, Typography, Container, Card, CardContent, Link, Chip } from '@mui/material'
 import { motion } from 'framer-motion'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import {
@@ -12,6 +12,7 @@ import {
 import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animations'
 import { municipalGradients, municipalPalette } from '../config/theme'
 import Gallery from '../components/Gallery'
+import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 export default function VisitarDetalle() {
@@ -297,37 +298,7 @@ export default function VisitarDetalle() {
 
       <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <Box
-            sx={{
-              position: 'sticky',
-              top: 120,
-              zIndex: 50,
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              py: 1,
-              width: '100%',
-              left: 0,
-              right: 0,
-              mb: 2,
-            }}
-          >
-            <Breadcrumbs
-              aria-label="breadcrumb"
-              separator={<Icon style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }} />}
-              sx={{ mb: 0, justifyContent: 'center' }}
-            >
-              {breadcrumbs.map((bc, idx) =>
-                bc.href ? (
-                  <Link key={idx} component={RouterLink} to={bc.href} underline="hover" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
-                    {bc.label}
-                  </Link>
-                ) : (
-                  <Typography key={idx} sx={{ color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600 }}>
-                    {bc.label}
-                  </Typography>
-                )
-              )}
-            </Breadcrumbs>
-          </Box>
+          <BreadcrumbsBar items={breadcrumbs} />
           <motion.div
             initial="hidden"
             animate="visible"
