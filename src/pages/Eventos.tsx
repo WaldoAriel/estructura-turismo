@@ -192,8 +192,8 @@ export default function Eventos() {
         sx={{
           position: 'relative',
           pt: { xs: 14, sm: 16, md: 18 },
-          pb: { xs: 12, md: 18 },
-          mb: { xs: 4, md: 6 },
+          pb: { xs: 2, md: 3 },
+          mb: 0,
           backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/eventos-1.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',

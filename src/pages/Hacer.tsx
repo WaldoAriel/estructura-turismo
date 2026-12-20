@@ -21,8 +21,8 @@ export default function Hacer() {
         sx={{
           position: 'relative',
           pt: { xs: 14, sm: 16, md: 18 },
-          pb: { xs: 12, md: 18 },
-          mb: { xs: 4, md: 6 },
+          pb: { xs: 2, md: 3 },
+          mb: 0,
           background: municipalGradients.secundario,
           overflow: 'hidden',
         }}
@@ -82,9 +82,9 @@ export default function Hacer() {
         </Container>
       </Box>
 
-      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
+      <section style={{ padding: '0 0', background: 'var(--color-background)' }}>
         <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Qué Hacer' }]} />
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pt: { xs: 3, sm: 4, md: 6 } }}>
           <motion.div
             initial="hidden"
             animate="visible"

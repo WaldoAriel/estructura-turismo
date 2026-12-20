@@ -185,9 +185,9 @@ export default function VisitarDetalle() {
       <Box
         sx={{
           position: 'relative',
-          pt: { xs: 14, sm: 16, md: 18 },
-          pb: { xs: 12, md: 18 },
-          mb: { xs: 4, md: 6 },
+          pt: { xs: 22, sm: 26, md: 30 },
+          pb: { xs: 2, md: 3 },
+          mb: 0,
           ...(isMiradorDelValle
             ? {
               backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/mirador-1.jpg")',
@@ -296,9 +296,9 @@ export default function VisitarDetalle() {
         </Container>
       </Box>
 
-      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <BreadcrumbsBar items={breadcrumbs} />
+      <section style={{ padding: '0 0', background: 'var(--color-background)' }}>
+        <BreadcrumbsBar items={breadcrumbs} />
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pt: { xs: 3, sm: 4, md: 6 } }}>
           <motion.div
             initial="hidden"
             animate="visible"

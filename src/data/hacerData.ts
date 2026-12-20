@@ -256,8 +256,8 @@ export const cabalgatasItems: HacerItem[] = [
     description:
       'Servicio de alquiler de caballos para recorridos independientes o guiados. Ideal para explorar los caminos de la sierra a tu propio ritmo. Incluye guía opcional y equipamiento básico.',
     category: 'cabalgatas',
-    address: 'Ruta Prov. Y Vado Gde. - Sta. Rosa de Calamuchita',
-    phone: '(03546) 15651262\n(03546) 15451809\n(03546) 15415183\n(03546) 15528388',
+    address: 'Ruta Prov. y Vado Gde. - Sta. Rosa de Calamuchita',
+    phone: '\n(03546) 15651262\n(03546) 15451809\n(03546) 15415183\n(03546) 15528388',
     gallery: ['https://municipiosantarosa.com.ar/assets/images/cabalgatas-3.jpg'],
   },
 ]

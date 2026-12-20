@@ -43,9 +43,9 @@ export default function Informacion() {
       <Box
         sx={{
           position: 'relative',
-          pt: { xs: 14, sm: 16, md: 18 },
-          pb: { xs: 12, md: 18 },
-          mb: { xs: 4, md: 6 },
+          pt: { xs: 22, sm: 26, md: 30 },
+          pb: { xs: 2, md: 3 },
+          mb: 0,
           backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cartel-1.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -95,9 +95,9 @@ export default function Informacion() {
         </Container>
       </Box>
 
-      <section style={{ padding: 'var(--spacing-xl) 0', background: 'var(--color-background)' }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-          <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Información', href: '/informacion' }, { label: currentPage.title }]} />
+      <section style={{ padding: '0 0', background: 'var(--color-background)' }}>
+        <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Información', href: '/informacion' }, { label: currentPage.title }]} />
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pt: { xs: 3, sm: 4, md: 6 } }}>
           {currentKey === 'sobre-santa-rosa' && (
             <>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>

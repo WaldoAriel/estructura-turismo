@@ -257,7 +257,7 @@ export const contactInfo = {
   address: 'Córdoba 144 - Santa Rosa de Calamuchita, Córdoba, Argentina',
   phone: '03546 429652 / 4296',
   email: 'turismo@municipiosantarosa.gob.ar',
-  schedule: 'Temporada alta: Todos los días de 08:00 a 22:00hs \n   Temporada baja: Todos los días de 8:00 a 20:00hs',
+  schedule: '\nTemporada alta: Todos los días de 08:00 a 22:00hs \nTemporada baja: Todos los días de 8:00 a 20:00hs',
 }
 
 export const usefulPhones = [
