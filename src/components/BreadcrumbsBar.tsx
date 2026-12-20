@@ -12,7 +12,7 @@ export default function BreadcrumbsBar({ items }: BreadcrumbsBarProps) {
         position: 'sticky',
         top: 120,
         zIndex: 50,
-        backgroundColor: 'rgba(0, 151, 173, 0.3)',
+        backgroundColor: 'rgba(0, 151, 172, 0.6)',
         py: 1,
         width: '100vw',
         marginLeft: 'calc(50% - 50vw)',
