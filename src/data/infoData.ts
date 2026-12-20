@@ -254,10 +254,25 @@ export const travelAgencies = [
 ]
 
 export const contactInfo = {
+  officeName: 'Secretaría de Turismo, Cultura y Deportes',
   address: 'Córdoba 144 - Santa Rosa de Calamuchita, Córdoba, Argentina',
-  phone: '03546 429652 / 4296',
+  phone: '03546 429652 / 429654',
+  phones: [
+    { label: '03546 429652', href: 'tel:+543546429652' },
+    { label: '03546 429654', href: 'tel:+543546429654' },
+  ],
+  whatsapp: '3546 528914',
+  whatsappNumber: '5493546528914',
   email: 'turismo@municipiosantarosa.gob.ar',
   schedule: '\nTemporada alta: Todos los días de 08:00 a 22:00hs \nTemporada baja: Todos los días de 8:00 a 20:00hs',
+  schedules: [
+    { season: 'Temporada alta', detail: 'Todos los días de 08:00 a 22:00 hs', openHour: 8, closeHour: 22 },
+    { season: 'Temporada baja', detail: 'Todos los días de 08:00 a 20:00 hs', openHour: 8, closeHour: 20 },
+  ],
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=C%C3%B3rdoba+144,+Santa+Rosa+de+Calamuchita,+C%C3%B3rdoba,+Argentina',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=C%C3%B3rdoba%20144,%20Santa%20Rosa%20de%20Calamuchita,%20C%C3%B3rdoba,%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed',
 }
 
 export const usefulPhones = [

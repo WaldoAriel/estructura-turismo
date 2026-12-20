@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import { SPRING_STANDARD, SPRING_BOUNCY } from '../config/animations'
 import { municipalPalette, municipalGradients } from '../config/theme'
+import { contactInfo } from '../data/infoData'
 import EmailIcon from '@mui/icons-material/Email'
 import PhoneIcon from '@mui/icons-material/Phone'
 import LocationIcon from '@mui/icons-material/LocationOn'
@@ -271,23 +272,37 @@ export default function Footer() {
 
           <Grid item xs={12} md={4}>
             <FooterSection title="Contacto" delay={0.3}>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5, gap: 1, justifyContent: 'center' }}>
-                <LocationIcon style={{ color: municipalPalette.clay, fontSize: '1.2rem' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(248, 245, 243, 0.8)' }}>
-                  Santa Rosa de Calamuchita, Córdoba
-                </Typography>
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', mb: 1.5, gap: 1 }}>
+                <LocationIcon style={{ color: municipalPalette.clay, fontSize: '1.2rem', marginTop: 2 }} />
+                <Link
+                  href={contactInfo.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  underline="hover"
+                  sx={{ color: 'rgba(248, 245, 243, 0.85)', fontSize: '0.9rem' }}
+                >
+                  {contactInfo.address}
+                </Link>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5, gap: 1, justifyContent: 'center' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5, gap: 1 }}>
                 <PhoneIcon style={{ color: municipalPalette.clay, fontSize: '1.2rem' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(248, 245, 243, 0.8)' }}>
-                  +54 3541 123456
-                </Typography>
+                <Link
+                  href={contactInfo.phones[0].href}
+                  underline="hover"
+                  sx={{ color: 'rgba(248, 245, 243, 0.85)', fontSize: '0.9rem' }}
+                >
+                  {contactInfo.phone}
+                </Link>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5, gap: 1, justifyContent: 'center' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5, gap: 1 }}>
                 <EmailIcon style={{ color: municipalPalette.clay, fontSize: '1.2rem' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(248, 245, 243, 0.8)' }}>
-                  info@santarosa.gob.ar
-                </Typography>
+                <Link
+                  href={`mailto:${contactInfo.email}`}
+                  underline="hover"
+                  sx={{ color: 'rgba(248, 245, 243, 0.85)', fontSize: '0.9rem', wordBreak: 'break-word' }}
+                >
+                  {contactInfo.email}
+                </Link>
               </Box>
             </FooterSection>
           </Grid>

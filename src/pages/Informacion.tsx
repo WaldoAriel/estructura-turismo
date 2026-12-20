@@ -2,19 +2,21 @@ import { Box, Typography, Container, Card, CardContent, Link, Table, TableBody, 
 import { motion } from 'framer-motion'
 import { useParams } from 'react-router-dom'
 import { useState } from 'react'
-import { infoPages, sobreSantaRosaContent, contactInfo, usefulPhones, distancesFromSantaRosa, distancesToNearby, travelGuides, travelAgencies, busInfo, flightInfo, faqs } from '../data/infoData'
+import { infoPages, sobreSantaRosaContent, usefulPhones, distancesFromSantaRosa, distancesToNearby, travelGuides, travelAgencies, busInfo, flightInfo, faqs } from '../data/infoData'
 import { SPRING_STANDARD, STAGGER_FAST } from '../config/animations'
 import { municipalGradients } from '../config/theme'
 import Gallery from '../components/Gallery'
+import ContactoSection from '../components/ContactoSection'
 import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const pageImages: Record<string, string[]> = {
-  'sobre-santa-rosa': ['/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg'],
-  'como-llegar': ['/images/placeholder/como-llegar.svg'],
+  'sobre-santa-rosa': ['https://municipiosantarosa.com.ar/assets/images/verano-1.jpg', 'https://municipiosantarosa.com.ar/assets/images/puente-colgante-3.jpg', 'https://municipiosantarosa.com.ar/assets/images/rio-2.jpg'],
+  'como-llegar': ['https://municipiosantarosa.com.ar/assets/images/como-llegar-2.jpg'],
   'mapas': ['https://municipiosantarosa.com.ar/assets/images/mapa-3.jpg'],
   'agencias': ['https://municipiosantarosa.com.ar/assets/images/agencias-1.jpg'],
-  'telefonos': ['/images/placeholder/telefonos.svg'],
+  'telefonos': ['https://municipiosantarosa.com.ar/assets/images/telefonos-utiles-1.jpg'],
+  'faq': ['https://municipiosantarosa.com.ar/assets/images/faq-3.jpg'],
   'galeria': ['/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg'],
   'contacto': ['https://municipiosantarosa.com.ar/assets/images/contacto-3.jpg'],
 }
@@ -105,7 +107,7 @@ export default function Informacion() {
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING_STANDARD, delay: 0.05 }}>
                 <Box sx={{ mt: 4, mb: 4 }}>
-                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, fontSize: '1.05rem', maxWidth: 900, mx: 'auto', textAlign: 'justify'}}>
+                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, fontSize: '1.05rem', maxWidth: 900, mx: 'auto', textAlign: 'justify' }}>
                     {sobreSantaRosaContent.intro}
                   </Typography>
                 </Box>
@@ -113,7 +115,7 @@ export default function Informacion() {
               <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
                 <Box sx={{ display: 'grid', gap: 4, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
                   <Card sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <Box sx={{ height: 200, width: '100%', background: municipalGradients.naturaleza, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Box sx={{ height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/centro-1.JPG")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Typography variant="h5" sx={{ color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.citySection.title}</Typography>
                     </Box>
                     <CardContent sx={{ p: 3 }}>
@@ -123,7 +125,7 @@ export default function Informacion() {
                     </CardContent>
                   </Card>
                   <Card sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <Box sx={{ height: 200, width: '100%', background: municipalGradients.sunset, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Box sx={{ height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-4.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Typography variant="h5" sx={{ color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.historySection.title}</Typography>
                     </Box>
                     <CardContent sx={{ p: 3 }}>
@@ -142,6 +144,9 @@ export default function Informacion() {
 
           {currentKey === 'como-llegar' && (
             <>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
+                <Gallery images={images} title={currentPage.title} fullHeight />
+              </motion.div>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
                 <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7, mb: 4, maxWidth: 900, mx: 'auto' }}>
                   Santa Rosa de Calamuchita se encuentra a 96 km de la ciudad de Córdoba, en el corazón del Valle de Calamuchita. La localidad es accesible por la ruta nacional 15, que conecta con la ruta nacional 9 en la localidad de Córdoba.
@@ -295,6 +300,7 @@ export default function Informacion() {
 
           {currentKey === 'telefonos' && (
             <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
+              <Gallery images={images} title={currentPage.title} fullHeight />
               <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' } }}>
                 {usefulPhones.map((phone) => (
                   <Card key={phone.label} sx={{ boxShadow: 'var(--shadow-sm)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
@@ -310,6 +316,7 @@ export default function Informacion() {
 
           {currentKey === 'faq' && (
             <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
+              <Gallery images={images} title={currentPage.title} fullHeight />
               <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
                 {faqs.map((faq) => (
                   <Card key={faq.question} sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
@@ -324,23 +331,11 @@ export default function Informacion() {
           )}
 
           {currentKey === 'contacto' && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
-              <Box sx={{ display: 'grid', gap: 4, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-                <Box>
-                  <Gallery images={images} title={currentPage.title} fullHeight />
-                </Box>
-                <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <Card sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <CardContent sx={{ p: 4 }}>
-                      <Typography variant="body1" sx={{ lineHeight: 1.8, mb: 2 }}><strong>📍 Dirección:</strong> {contactInfo.address}</Typography>
-                      <Typography variant="body1" sx={{ lineHeight: 1.8, mb: 2 }}><strong>📞 Teléfono:</strong> {contactInfo.phone}</Typography>
-                      <Typography variant="body1" sx={{ lineHeight: 1.8, mb: 2 }}><strong>🌐 Email:</strong> {contactInfo.email}</Typography>
-                      <Typography variant="body1" sx={{ lineHeight: 1.8 }}><strong>⏰ Horarios:</strong> {contactInfo.schedule}</Typography>
-                    </CardContent>
-                  </Card>
-                </Box>
-              </Box>
-            </motion.div>
+            <ContactoSection
+              intro={currentPage.intro}
+              image={images[0]}
+              title={currentPage.title}
+            />
           )}
 
           {(currentKey === 'mapas' || currentKey === 'galeria') && (
