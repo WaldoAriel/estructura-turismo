@@ -1,14 +1,19 @@
 import { Box, Typography, Container, Link, Chip } from '@mui/material'
 import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
-import { visitarCategories, visitarCategoryGradients } from '../data/hacerData'
+import { visitarCategories } from '../data/hacerData'
 import { SPRING_STANDARD, STAGGER_FAST, FADE_UP_CHILD } from '../config/animations'
-import { municipalGradients } from '../config/theme'
 import BreadcrumbsBar from '../components/BreadcrumbsBar'
 import Footer from '../components/Footer'
 
 const introText =
   'Santa Rosa de Calamuchita combina la imponente belleza natural de las sierras y el río Santa Rosa con un rico legado histórico, arquitectura única y una vibrante oferta cultural. Desde aventuras en la montaña hasta experiencias artísticas y gastronómicas, descubrí por qué nuestra ciudad es uno de los destinos más atractivos de la provincia de Córdoba.'
+
+const categoryImageMap: Record<string, string> = {
+  naturaleza: 'https://municipiosantarosa.com.ar/assets/images/naturaleza-h.jpg',
+  cultura: 'https://municipiosantarosa.com.ar/assets/images/calicanto-4.jpg',
+  paseos: 'https://municipiosantarosa.com.ar/assets/images/centro-1.jpg',
+}
 
 export default function Visitar() {
   return (
@@ -19,7 +24,6 @@ export default function Visitar() {
           pt: { xs: 22, sm: 26, md: 30 },
           pb: { xs: 2, md: 3 },
           mb: 0,
-          background: municipalGradients.principal,
           overflow: 'hidden',
         }}
       >
@@ -27,12 +31,22 @@ export default function Visitar() {
           sx={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: 'url("/bg-texture.svg")',
-            opacity: 0.08,
-            pointerEvents: 'none',
+            backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            zIndex: 0,
           }}
         />
-        <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.62))',
+            zIndex: 0,
+          }}
+        />
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -127,7 +141,7 @@ export default function Visitar() {
             variants={STAGGER_FAST}
           >
             {visitarCategories.map((category, index) => {
-              const categoryGradient = visitarCategoryGradients[category.label] || municipalGradients.ocean
+              const categoryImage = categoryImageMap[category.name]
               const itemCount = category.subcategories?.length || category.items?.length || 0
               const isEven = index % 2 === 0
 
@@ -170,48 +184,27 @@ export default function Visitar() {
                         sx={{
                           position: 'relative',
                           minWidth: 0,
-                          background: categoryGradient,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          p: { xs: 3, md: 4 },
+                          minHeight: { xs: 220, md: 320 },
+                          overflow: 'hidden',
                           ...(!isEven
                             ? { order: { xs: 1, md: 2 } }
                             : {}),
                         }}
                       >
                         <Box
+                          component="img"
+                          src={categoryImage}
+                          alt={category.label}
+                          loading="lazy"
                           sx={{
                             position: 'absolute',
                             inset: 0,
-                            background:
-                              'radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)',
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            display: 'block',
                           }}
                         />
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            width: 80,
-                            height: 80,
-                            borderRadius: '50%',
-                            background: 'rgba(255,255,255,0.85)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                          }}
-                        >
-                          <Typography
-                            variant="h3"
-                            sx={{
-                              color: 'var(--color-text-primary)',
-                              fontWeight: 800,
-                              fontFamily: 'var(--font-display)',
-                            }}
-                          >
-                            {category.label[0]}
-                          </Typography>
-                        </Box>
                       </Box>
 
                       <Box

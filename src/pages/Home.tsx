@@ -13,13 +13,13 @@ import Footer from '../components/Footer'
 const HighlightCard = ({
   title,
   description,
-  gradient,
+  image,
   to,
   delay,
 }: {
   title: string
   description: string
-  gradient: string
+  image: string
   to: string
   delay: number
 }) => {
@@ -46,15 +46,13 @@ const HighlightCard = ({
           },
         }}
       >
-        <Box sx={{ height: 180, width: '100%', background: gradient, position: 'relative' }}>
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, transparent 70%)',
-            }}
-          />
-        </Box>
+        <Box
+          component="img"
+          src={image}
+          alt={title}
+          loading="lazy"
+          sx={{ height: 180, width: '100%', objectFit: 'cover', display: 'block' }}
+        />
         <Box sx={{ p: 3, flex: 1, flexShrink: 0 }}>
           <Typography
             variant="h6"
@@ -303,42 +301,42 @@ export default function Home() {
               <HighlightCard
                 title="Sobre Santa Rosa"
                 description="Descubrí la historia, tradiciones y el carácter que definen a nuestra ciudad."
-                gradient={municipalGradients.naturaleza}
+                image="https://municipiosantarosa.com.ar/assets/images/calicanto-1.jpeg"
                 to="/informacion/sobre-santa-rosa"
                 delay={0.05}
               />
               <HighlightCard
                 title="Qué Visitar"
                 description="Explorá los mejores atractivos naturales, culturales y de interés de la región."
-                gradient={municipalGradients.principal}
+                image="https://municipiosantarosa.com.ar/assets/images/naturaleza-h.jpg"
                 to="/visitar"
                 delay={0.1}
               />
               <HighlightCard
                 title="Qué Hacer"
                 description="Actividades al aire libre, deportes, cultura y entretenimiento para toda la familia."
-                gradient={municipalGradients.turquesa}
+                image="https://municipiosantarosa.com.ar/assets/images/senderismo.jpeg"
                 to="/hacer"
                 delay={0.15}
               />
               <HighlightCard
                 title="Eventos"
                 description="Agenda de festivales, ferias y celebraciones durante todo el año."
-                gradient={municipalGradients.sunset}
+                image="https://municipiosantarosa.com.ar/assets/images/carnaval-1.jpg"
                 to="/eventos"
                 delay={0.2}
               />
               <HighlightCard
                 title="Dónde Dormir"
                 description="Encontrá tu alojamiento ideal: hoteles, cabañas, hostels y más."
-                gradient={municipalGradients.citrus}
+                image="https://municipiosantarosa.com.ar/assets/images/alojamiento-1.webp"
                 to="/alojamientos"
                 delay={0.25}
               />
               <HighlightCard
                 title="Dónde Comer"
                 description="Descubrí la gastronomía local: restaurantes, pizzerías, heladerías y más."
-                gradient={municipalGradients.tropical}
+                image="https://municipiosantarosa.com.ar/assets/images/gastronomia-1.jpg"
                 to="/gastronomia"
                 delay={0.3}
               />

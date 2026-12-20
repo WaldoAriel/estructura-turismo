@@ -20,10 +20,9 @@ export default function Hacer() {
       <Box
         sx={{
           position: 'relative',
-          pt: { xs: 14, sm: 16, md: 18 },
+          pt: { xs: 22, sm: 26, md: 30 },
           pb: { xs: 2, md: 3 },
           mb: 0,
-          background: municipalGradients.secundario,
           overflow: 'hidden',
         }}
       >
@@ -31,12 +30,22 @@ export default function Hacer() {
           sx={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: 'url("/bg-texture.svg")',
-            opacity: 0.08,
-            pointerEvents: 'none',
+            backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/cabalgatas-1.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            zIndex: 0,
           }}
         />
-        <Container maxWidth="lg" sx={{ position: 'relative', px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.62))',
+            zIndex: 0,
+          }}
+        />
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, px: { xs: 2, sm: 3, md: 4 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

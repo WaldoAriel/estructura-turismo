@@ -17,7 +17,16 @@ const pageImages: Record<string, string[]> = {
   'agencias': ['https://municipiosantarosa.com.ar/assets/images/agencias-1.jpg'],
   'telefonos': ['https://municipiosantarosa.com.ar/assets/images/telefonos-utiles-1.jpg'],
   'faq': ['https://municipiosantarosa.com.ar/assets/images/faq-3.jpg'],
-  'galeria': ['/images/placeholder/santarosa.svg', '/images/placeholder/santarosa.svg'],
+  'galeria': [
+    'https://municipiosantarosa.com.ar/assets/images/rio-01.jpeg',
+    'https://municipiosantarosa.com.ar/assets/images/calicanto-4.jpg',
+    'https://municipiosantarosa.com.ar/assets/images/puente-colgante-3.jpg',
+    'https://municipiosantarosa.com.ar/assets/images/cascada-1.jpg',
+    'https://municipiosantarosa.com.ar/assets/images/centro-1.jpg',
+    'https://municipiosantarosa.com.ar/assets/images/senderismo.jpeg',
+    'https://municipiosantarosa.com.ar/assets/images/carnaval-1.jpg',
+    'https://municipiosantarosa.com.ar/assets/images/verano-1.jpg',
+  ],
   'contacto': ['https://municipiosantarosa.com.ar/assets/images/contacto-3.jpg'],
 }
 
@@ -99,7 +108,7 @@ export default function Informacion() {
 
       <section style={{ padding: '0 0', background: 'var(--color-background)' }}>
         <BreadcrumbsBar items={[{ label: 'Inicio', href: '/' }, { label: 'Información', href: '/informacion' }, { label: currentPage.title }]} />
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pt: { xs: 3, sm: 4, md: 6 } }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pt: { xs: 3, sm: 4, md: 6 }, pb: { xs: 4, sm: 5, md: 6 } }}>
           {currentKey === 'sobre-santa-rosa' && (
             <>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
