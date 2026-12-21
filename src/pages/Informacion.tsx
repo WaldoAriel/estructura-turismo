@@ -124,8 +124,9 @@ export default function Informacion() {
               <motion.div initial="hidden" animate="visible" variants={STAGGER_FAST}>
                 <Box sx={{ display: 'grid', gap: 4, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
                   <Card sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <Box sx={{ height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/centro-1.JPG")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Typography variant="h5" sx={{ color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.citySection.title}</Typography>
+                    <Box sx={{ position: 'relative', height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/centro-1.JPG")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55))' }} />
+                      <Typography variant="h5" sx={{ position: 'relative', zIndex: 1, color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.citySection.title}</Typography>
                     </Box>
                     <CardContent sx={{ p: 3 }}>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -134,8 +135,9 @@ export default function Informacion() {
                     </CardContent>
                   </Card>
                   <Card sx={{ boxShadow: 'var(--shadow-md)', border: '1px solid var(--color-border)', borderRadius: 'var(--border-radius-lg)', overflow: 'hidden' }}>
-                    <Box sx={{ height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-4.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Typography variant="h5" sx={{ color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.historySection.title}</Typography>
+                    <Box sx={{ position: 'relative', height: 200, width: '100%', backgroundImage: 'url("https://municipiosantarosa.com.ar/assets/images/calicanto-4.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55))' }} />
+                      <Typography variant="h5" sx={{ position: 'relative', zIndex: 1, color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700 }}>{sobreSantaRosaContent.historySection.title}</Typography>
                     </Box>
                     <CardContent sx={{ p: 3 }}>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, fontStyle: 'italic', mb: 2 }}>
@@ -347,7 +349,75 @@ export default function Informacion() {
             />
           )}
 
-          {(currentKey === 'mapas' || currentKey === 'galeria') && (
+          {currentKey === 'mapas' && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
+              <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7, mb: 3, maxWidth: 900, mx: 'auto', textAlign: 'center' }}>
+                {currentPage.intro}
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center', flexWrap: 'wrap', mb: 3 }}>
+                <Link
+                  href="https://mapa-src.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  underline="none"
+                  sx={{
+                    px: 2.5,
+                    py: 1.1,
+                    borderRadius: 'var(--border-radius-sm)',
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    color: '#FFFFFF',
+                    background: 'var(--color-primary)',
+                    '&:hover': { background: 'var(--color-primary-dark)' },
+                  }}
+                >
+                  Abrir en pantalla completa
+                </Link>
+                <Link
+                  href="https://municipiosantarosa.com.ar/assets/images/mapa_src.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  underline="none"
+                  sx={{
+                    px: 2.5,
+                    py: 1.1,
+                    borderRadius: 'var(--border-radius-sm)',
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    color: 'var(--color-primary-dark)',
+                    border: '1px solid rgba(58, 171, 181, 0.4)',
+                    backgroundColor: 'rgba(58, 171, 181, 0.06)',
+                    '&:hover': { backgroundColor: 'rgba(58, 171, 181, 0.12)' },
+                  }}
+                >
+                  Descargar mapa (PDF)
+                </Link>
+              </Box>
+              <Box
+                sx={{
+                  width: '100%',
+                  height: { xs: '68vh', sm: '72vh', md: '78vh' },
+                  minHeight: { xs: 420, md: 560 },
+                  borderRadius: 'var(--border-radius-lg)',
+                  overflow: 'hidden',
+                  border: '1px solid var(--color-border)',
+                  boxShadow: 'var(--shadow-lg)',
+                  backgroundColor: 'var(--color-surface)',
+                }}
+              >
+                <Box
+                  component="iframe"
+                  src="https://mapa-src.netlify.app/"
+                  title="Mapa turístico interactivo de Santa Rosa de Calamuchita"
+                  loading="lazy"
+                  allowFullScreen
+                  sx={{ width: '100%', height: '100%', border: 0, display: 'block' }}
+                />
+              </Box>
+            </motion.div>
+          )}
+
+          {currentKey === 'galeria' && (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={SPRING_STANDARD}>
               <Gallery images={images} title={currentPage.title} fullHeight />
             </motion.div>

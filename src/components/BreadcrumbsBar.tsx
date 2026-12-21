@@ -10,9 +10,11 @@ export default function BreadcrumbsBar({ items }: BreadcrumbsBarProps) {
     <Box
       sx={{
         position: 'sticky',
-        top: 120,
+        top: { xs: 64, sm: 72, md: 96 },
         zIndex: 50,
-        backgroundColor: 'rgba(0, 151, 172, 0.6)',
+        backgroundColor: 'rgba(0, 151, 172, 0.72)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         py: 1,
         width: '100vw',
         marginLeft: 'calc(50% - 50vw)',

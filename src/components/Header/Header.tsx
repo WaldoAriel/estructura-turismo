@@ -1,14 +1,13 @@
-import { useState, useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect, useRef, type ElementType } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
 import {
   AppBar,
-  Toolbar,
-  IconButton,
-  Typography,
   Box,
   Button,
-  Menu,
+  Container,
   Drawer,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
@@ -18,524 +17,640 @@ import {
   AccordionDetails,
   Divider,
   Modal,
+  Typography,
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
-import ExpandMore from '@mui/icons-material/ExpandMore'
-import Close from '@mui/icons-material/Close'
-import { topMenuItems, drawerMenuSections, type MenuItem as NavItem, type TopMenuItem } from './menuData'
-import { SPRING_STANDARD, SPRING_GENTLE } from '../../config/animations'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import CloseIcon from '@mui/icons-material/Close'
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
+import DirectionsOutlinedIcon from '@mui/icons-material/DirectionsOutlined'
+import MapOutlinedIcon from '@mui/icons-material/MapOutlined'
+import FlightTakeoffOutlinedIcon from '@mui/icons-material/FlightTakeoffOutlined'
+import LocalPhoneOutlinedIcon from '@mui/icons-material/LocalPhoneOutlined'
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined'
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined'
+import MailOutlineOutlinedIcon from '@mui/icons-material/MailOutlineOutlined'
+import PedalBikeOutlinedIcon from '@mui/icons-material/PedalBikeOutlined'
+import NaturePeopleOutlinedIcon from '@mui/icons-material/NaturePeopleOutlined'
+import HikingOutlinedIcon from '@mui/icons-material/HikingOutlined'
+import HistoryEduOutlinedIcon from '@mui/icons-material/HistoryEduOutlined'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
+import {
+  topMenuItems,
+  dropdownMenuSections,
+  type MenuItem as NavItem,
+  type DropdownMenuSection,
+} from './menuData'
+import { SPRING_STANDARD } from '../../config/animations'
+import { municipalPalette } from '../../config/theme'
 
 const BANNER_STORAGE_KEY = 'bannerDismissed'
+const HOVER_CLOSE_DELAY_MS = 160
 
-const isExternalLink = (href: string): boolean => {
-  return href.startsWith('http://') || href.startsWith('https://')
+const ICON_MAP: Record<string, ElementType> = {
+  sobre: InfoOutlinedIcon,
+  llegar: DirectionsOutlinedIcon,
+  mapas: MapOutlinedIcon,
+  agencias: FlightTakeoffOutlinedIcon,
+  telefonos: LocalPhoneOutlinedIcon,
+  galeria: PhotoLibraryOutlinedIcon,
+  faq: HelpOutlineOutlinedIcon,
+  contacto: MailOutlineOutlinedIcon,
+  cicloturismo: PedalBikeOutlinedIcon,
+  cabalgatas: NaturePeopleOutlinedIcon,
+  senderismo: HikingOutlinedIcon,
+  historia: HistoryEduOutlinedIcon,
 }
 
-const getLinkProps = (href: string) => {
-  return isExternalLink(href)
-    ? { target: '_blank', rel: 'noopener noreferrer' as const }
-    : {}
+function isPathActive(pathname: string, target?: string): boolean {
+  if (!target) return false
+  if (target === '/') return pathname === '/'
+  return pathname === target || pathname.startsWith(`${target}/`)
 }
 
-const appBarVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: { opacity: 1, y: 0 },
-}
-
-const logoVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0 },
-}
-
-const hamburgerVariants = {
-  hidden: { opacity: 0, x: -10 },
-  visible: { opacity: 1, x: 0 },
-}
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.03,
-      delayChildren: 0.05,
-    },
-  },
-}
-
-function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const renderMenuItem = (item: NavItem, depth = 0) => {
-    if (!item.children || item.children.length === 0) {
-      return (
-        <ListItem key={item.label} disablePadding>
-          <ListItemButton component="a" href={item.href || '#'} {...getLinkProps(item.href || '#')} sx={{ pl: 2 + depth * 2 }}>
-            <ListItemText primary={item.label} />
-          </ListItemButton>
-        </ListItem>
-      )
-    }
-
+function MobileDrawer({
+  open,
+  onClose,
+  pathname,
+}: {
+  open: boolean
+  onClose: () => void
+  pathname: string
+}) {
+  const renderLeafLink = (item: NavItem, depth = 0) => {
+    const active = isPathActive(pathname, item.href)
+    const Icon = item.iconKey ? ICON_MAP[item.iconKey] : undefined
     return (
-      <ListItem key={item.label} disablePadding sx={{ display: 'block' }}>
-        <Accordion disableGutters elevation={0} sx={{ '&:before': { display: 'none' } }}>
-          <AccordionSummary expandIcon={<ExpandMore />} sx={{ minHeight: 48, pl: 2 + depth * 2 }}>
-            <Typography variant={depth === 0 ? 'subtitle1' : 'body1'} sx={{ fontWeight: depth === 0 ? 600 : 400 }}>
-              {item.label}
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails sx={{ p: 0 }}>
-            <List disablePadding>
-              {item.children.map((child) => renderMenuItem(child, depth + 1))}
-            </List>
-          </AccordionDetails>
-        </Accordion>
+      <ListItem key={`${item.label}-${item.href ?? ''}`} disablePadding>
+        <ListItemButton
+          component={RouterLink}
+          to={item.href || '/'}
+          onClick={onClose}
+          selected={active}
+          sx={{
+            pl: 2.5 + depth * 2,
+            py: 1,
+            borderRadius: '8px',
+            mx: 1,
+            mb: 0.25,
+            '&.Mui-selected': {
+              backgroundColor: 'rgba(58, 171, 181, 0.14)',
+              color: 'var(--color-primary-dark)',
+              '&:hover': { backgroundColor: 'rgba(58, 171, 181, 0.2)' },
+            },
+          }}
+        >
+          {Icon && (
+            <Icon
+              sx={{
+                fontSize: 19,
+                mr: 1.5,
+                color: active ? 'var(--color-primary-dark)' : 'text.secondary',
+              }}
+            />
+          )}
+          <ListItemText
+            primary={item.label}
+            primaryTypographyProps={{
+              fontSize: depth === 0 ? '0.95rem' : '0.88rem',
+              fontWeight: active ? 600 : depth === 0 ? 600 : 400,
+            }}
+          />
+        </ListItemButton>
       </ListItem>
     )
   }
 
+  const renderSection = (section: DropdownMenuSection) => {
+    const sectionActive = isPathActive(pathname, section.basePath)
+    return (
+      <Accordion
+        key={section.label}
+        disableGutters
+        elevation={0}
+        defaultExpanded={sectionActive}
+        sx={{
+          backgroundColor: 'transparent',
+          '&:before': { display: 'none' },
+        }}
+      >
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon sx={{ color: sectionActive ? 'var(--color-primary-dark)' : 'text.secondary' }} />}
+          sx={{
+            minHeight: 48,
+            px: 2.5,
+            '&:hover': { backgroundColor: 'rgba(6, 40, 39, 0.04)' },
+          }}
+        >
+          <Typography
+            sx={{
+              fontSize: '0.96rem',
+              fontWeight: 600,
+              color: sectionActive ? 'var(--color-primary-dark)' : 'var(--color-text-primary)',
+            }}
+          >
+            {section.label}
+          </Typography>
+        </AccordionSummary>
+        <AccordionDetails sx={{ p: 0, pb: 1 }}>
+          <List disablePadding>
+            {section.href && section.viewAllLabel && (
+              <ListItem disablePadding>
+                <ListItemButton
+                  component={RouterLink}
+                  to={section.href}
+                  onClick={onClose}
+                  sx={{
+                    pl: 4,
+                    py: 0.9,
+                    mx: 1,
+                    mb: 0.25,
+                    borderRadius: '8px',
+                    color: 'var(--color-primary-dark)',
+                  }}
+                >
+                  <ListItemText
+                    primary={section.viewAllLabel}
+                    primaryTypographyProps={{ fontSize: '0.88rem', fontWeight: 600 }}
+                  />
+                  <ChevronRightIcon fontSize="small" />
+                </ListItemButton>
+              </ListItem>
+            )}
+            {section.children.map((child) => {
+              if (!child.children || child.children.length === 0) {
+                return renderLeafLink(child, 1)
+              }
+              const groupActive = isPathActive(pathname, child.href)
+              return (
+                <Accordion
+                  key={child.label}
+                  disableGutters
+                  elevation={0}
+                  defaultExpanded={groupActive}
+                  sx={{ backgroundColor: 'transparent', '&:before': { display: 'none' } }}
+                >
+                  <AccordionSummary expandIcon={<ExpandMoreIcon fontSize="small" />} sx={{ minHeight: 40, pl: 4, pr: 2.5 }}>
+                    <Typography
+                      sx={{
+                        fontSize: '0.88rem',
+                        fontWeight: 600,
+                        color: groupActive ? 'var(--color-primary-dark)' : 'var(--color-text-secondary)',
+                      }}
+                    >
+                      {child.label}
+                    </Typography>
+                  </AccordionSummary>
+                  <AccordionDetails sx={{ p: 0 }}>
+                    <List disablePadding>
+                      {child.href && (
+                        <ListItem disablePadding>
+                          <ListItemButton
+                            component={RouterLink}
+                            to={child.href}
+                            onClick={onClose}
+                            sx={{ pl: 5.5, py: 0.6, mx: 1, borderRadius: '8px', color: 'var(--color-primary-dark)' }}
+                          >
+                            <ListItemText
+                              primary={`Ver ${child.label}`}
+                              primaryTypographyProps={{ fontSize: '0.84rem', fontWeight: 600 }}
+                            />
+                          </ListItemButton>
+                        </ListItem>
+                      )}
+                      {child.children.map((grandChild) => renderLeafLink(grandChild, 2))}
+                    </List>
+                  </AccordionDetails>
+                </Accordion>
+              )
+            })}
+          </List>
+        </AccordionDetails>
+      </Accordion>
+    )
+  }
+
   return (
-    <Drawer anchor="left" open={open} onClose={onClose}>
-      <Box sx={{ width: { xs: 280, sm: 300 }, pt: 2 }} role="presentation">
-        {topMenuItems.map((item) => renderMenuItem(item))}
-        <Divider sx={{ my: 1 }} />
-        {drawerMenuSections.map((section, idx) => (
-          <Box key={idx}>
-            {section.map((menuItem) => renderMenuItem(menuItem))}
-            {idx < drawerMenuSections.length - 1 && <Divider sx={{ my: 1 }} />}
-          </Box>
-        ))}
+    <Drawer
+      anchor="left"
+      open={open}
+      onClose={onClose}
+      PaperProps={{
+        sx: {
+          width: { xs: 296, sm: 320 },
+          backgroundColor: 'var(--color-background)',
+          display: 'flex',
+          flexDirection: 'column',
+        },
+      }}
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          px: 2.5,
+          py: 2,
+          background: 'linear-gradient(135deg, #091C21 0%, #0E4D59 100%)',
+        }}
+      >
+        <Box
+          component={RouterLink}
+          to="/"
+          onClick={onClose}
+          aria-label="Volver al inicio"
+          sx={{ display: 'inline-flex', alignItems: 'center' }}
+        >
+          <Box component="img" src="/logo-muni.svg" alt="Municipalidad de Santa Rosa de Calamuchita" sx={{ height: 32 }} />
+        </Box>
+        <IconButton aria-label="Cerrar menú" onClick={onClose} sx={{ color: '#FFFFFF' }}>
+          <CloseIcon />
+        </IconButton>
+      </Box>
+
+      <Box sx={{ flex: 1, overflowY: 'auto', py: 1.5 }} role="navigation" aria-label="Menú móvil">
+        <List disablePadding>
+          {topMenuItems.map((item) => renderLeafLink(item, 0))}
+        </List>
+        <Divider sx={{ my: 1.5, mx: 2.5, borderColor: 'var(--color-border)' }} />
+        {dropdownMenuSections.map((section) => renderSection(section))}
       </Box>
     </Drawer>
   )
 }
 
-function MegaMenuCard({ item, handleClose, index }: { item: NavItem; handleClose: () => void; index: number }) {
-  if (!item.children || item.children.length === 0) {
+function MegaMenuPanel({
+  section,
+  pathname,
+  onNavigate,
+}: {
+  section: DropdownMenuSection
+  pathname: string
+  onNavigate: () => void
+}) {
+  if (section.layout === 'info') {
     return (
-      <Box
-        key={item.label}
-        component="a"
-        href={item.href || '#'}
-        {...getLinkProps(item.href || '#')}
-        onClick={handleClose}
-        sx={{
-          pl: 1.5,
-          py: 0.75,
-          display: 'block',
-          color: 'var(--color-text-primary)',
-          fontWeight: 500,
-          textDecoration: 'none',
-          '&:hover': {
-            backgroundColor: 'var(--color-primary)1A',
-            color: 'var(--color-primary)',
-          },
-          borderRadius: '8px',
-          margin: '0 4px',
-        }}
-      >
-        {item.label}
+      <Box sx={{ p: 2.5 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, minmax(220px, 1fr))',
+            gap: 0.75,
+          }}
+        >
+          {section.children.map((item) => {
+            const Icon = item.iconKey ? ICON_MAP[item.iconKey] : undefined
+            const active = isPathActive(pathname, item.href)
+            return (
+              <Box
+                key={item.label}
+                component={RouterLink}
+                to={item.href || '/'}
+                onClick={onNavigate}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1.5,
+                  px: 1.75,
+                  py: 1.2,
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  color: active ? 'var(--color-primary-dark)' : 'var(--color-text-primary)',
+                  backgroundColor: active ? 'rgba(58, 171, 181, 0.12)' : 'transparent',
+                  transition: 'background-color 140ms ease, color 140ms ease',
+                  '&:hover': {
+                    backgroundColor: active ? 'rgba(58, 171, 181, 0.18)' : 'rgba(14, 152, 174, 0.08)',
+                    color: 'var(--color-primary-dark)',
+                  },
+                }}
+              >
+                {Icon && (
+                  <Icon
+                    sx={{
+                      fontSize: 20,
+                      color: active ? municipalPalette.teal : 'var(--color-text-secondary)',
+                      flexShrink: 0,
+                    }}
+                  />
+                )}
+                <Typography sx={{ fontSize: '0.92rem', fontWeight: active ? 600 : 500 }}>
+                  {item.label}
+                </Typography>
+              </Box>
+            )
+          })}
+        </Box>
       </Box>
     )
   }
 
-  return (
-    <motion.div
-      key={item.label}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, delay: index * 0.03 }}
-    >
-      {item.href && item.children && item.children.length > 0 ? (
+  if (section.layout === 'hacer') {
+    return (
+      <Box sx={{ p: 2.5 }}>
         <Box
-          component="a"
-          href={item.href}
-          {...getLinkProps(item.href)}
-          onClick={handleClose}
           sx={{
-            pl: 1.5,
-            py: 1,
-            display: 'block',
-            color: 'var(--color-text-secondary)',
-            fontWeight: 700,
-            fontSize: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            textDecoration: 'none',
-            '&:hover': {
-              color: 'var(--color-primary)',
-            },
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 1,
+            pb: 1.5,
+            mb: 1.5,
+            borderBottom: '1px solid var(--color-border)',
           }}
         >
-          {item.label}
+          <Typography sx={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-text-secondary)' }}>
+            Experiencias y actividades
+          </Typography>
+          {section.href && section.viewAllLabel && (
+            <Box
+              component={RouterLink}
+              to={section.href}
+              onClick={onNavigate}
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 0.25,
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                color: 'var(--color-primary-dark)',
+                textDecoration: 'none',
+                '&:hover': { textDecoration: 'underline' },
+              }}
+            >
+              {section.viewAllLabel}
+              <ChevronRightIcon sx={{ fontSize: 18 }} />
+            </Box>
+          )}
         </Box>
-      ) : (
-        <Typography
-          variant="subtitle1"
+        <Box
           sx={{
-            fontWeight: 700,
-            color: 'var(--color-text-secondary)',
-            pl: 1.5,
-            py: 1,
-            mb: 0.5,
-            fontSize: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, minmax(240px, 1fr))',
+            gap: 1,
           }}
         >
-          {item.label}
-        </Typography>
-      )}
-      {item.children.some(c => c.children && c.children.length > 0) ? (
-        <Box sx={{ width: '100%', pl: 1.5, pr: 1.5, pb: 0.5 }}>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: 1,
-              width: '100%',
-            }}
-          >
-            {item.children
-              .filter(c => c.children && c.children.length > 0)
-              .map((child) => (
-                <Box key={child.label} sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                  {child.href ? (
-                    <Box
-                      component="a"
-                      href={child.href}
-                      {...getLinkProps(child.href)}
-                      onClick={handleClose}
-                      sx={{
-                        py: 0.5,
-                        fontWeight: 700,
-                        color: 'var(--color-text-secondary)',
-                        fontSize: '0.7rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.08em',
-                        textDecoration: 'none',
-                        '&:hover': { color: 'var(--color-primary)' },
-                      }}
-                    >
-                      {child.label}
-                    </Box>
-                  ) : (
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        fontWeight: 700,
-                        color: 'var(--color-text-secondary)',
-                        py: 0.5,
-                        fontSize: '0.7rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.08em',
-                      }}
-                    >
-                      {child.label}
-                    </Typography>
-                  )}
+          {section.children.map((item) => {
+            const Icon = item.iconKey ? ICON_MAP[item.iconKey] : undefined
+            const active = isPathActive(pathname, item.href)
+            return (
+              <Box
+                key={item.label}
+                component={RouterLink}
+                to={item.href || '/'}
+                onClick={onNavigate}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 1.5,
+                  p: 1.5,
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  backgroundColor: active ? 'rgba(58, 171, 181, 0.12)' : 'transparent',
+                  transition: 'background-color 140ms ease',
+                  '&:hover': {
+                    backgroundColor: active ? 'rgba(58, 171, 181, 0.18)' : 'rgba(14, 152, 174, 0.08)',
+                  },
+                }}
+              >
+                {Icon && (
                   <Box
                     sx={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(2, 1fr)',
-                      gap: 0.5,
-                      pb: 0.5,
-                      width: '100%',
+                      width: 36,
+                      height: 36,
+                      borderRadius: '10px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: 'rgba(58, 171, 181, 0.14)',
+                      color: municipalPalette.teal,
+                      flexShrink: 0,
                     }}
                   >
-                    {child.children!.map((grandChild, grandChildIndex) => (
-                      <motion.div
-                        key={grandChild.label}
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.15, delay: grandChildIndex * 0.015 }}
-                      >
-                        <Box
-                          component="a"
-                          href={grandChild.href || '#'}
-                          {...getLinkProps(grandChild.href || '#')}
-                          onClick={handleClose}
-                          sx={{
-                            p: 0.75,
-                            display: 'block',
-                            backgroundColor: 'transparent',
-                            border: 'none',
-                            borderRadius: '8px',
-                            cursor: 'pointer',
-                            textDecoration: 'none',
-                            color: 'var(--color-text-primary)',
-                            transition: 'all 0.15s cubic-bezier(0.23, 1, 0.32, 1)',
-                            '&:hover': {
-                              backgroundColor: 'var(--color-primary)12',
-                              color: 'var(--color-primary)',
-                            },
-                          }}
-                        >
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontWeight: 500,
-                              fontSize: '0.875rem',
-                              color: 'var(--color-text-primary)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {grandChild.label}
-                          </Typography>
-                        </Box>
-                      </motion.div>
-                    ))}
+                    <Icon sx={{ fontSize: 20 }} />
                   </Box>
-                </Box>
-              ))}
-          </Box>
-        </Box>
-      ) : (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25, pl: 1.5, pr: 1.5, pb: 0.5, width: '100%' }}>
-          {item.children.map((child, childIndex) => (
-            <Box key={child.label} sx={{ mb: 0.25, width: '100%' }}>
-              {child.children && child.children.length > 0 ? (
+                )}
                 <Box>
                   <Typography
-                    variant="caption"
                     sx={{
-                      fontWeight: 700,
-                      color: 'var(--color-text-secondary)',
-                      pl: 0,
-                      py: 0.5,
-                      fontSize: '0.7rem',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
+                      fontSize: '0.94rem',
+                      fontWeight: 600,
+                      color: active ? 'var(--color-primary-dark)' : 'var(--color-text-primary)',
+                      lineHeight: 1.3,
                     }}
                   >
-                    {child.label}
+                    {item.label}
                   </Typography>
-                  <Box
-                    sx={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(2, 1fr)',
-                      gap: 0.5,
-                      pb: 0.5,
-                      width: '100%',
-                    }}
-                  >
-                    {child.children!.map((grandChild, grandChildIndex) => (
-                      <motion.div
-                        key={grandChild.label}
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.15, delay: grandChildIndex * 0.015 }}
-                      >
-                        <Box
-                          component="a"
-                          href={grandChild.href || '#'}
-                          {...getLinkProps(grandChild.href || '#')}
-                          onClick={handleClose}
-                          sx={{
-                            p: 0.75,
-                            display: 'block',
-                            backgroundColor: 'transparent',
-                            border: 'none',
-                            borderRadius: '8px',
-                            cursor: 'pointer',
-                            textDecoration: 'none',
-                            color: 'var(--color-text-primary)',
-                            transition: 'all 0.15s cubic-bezier(0.23, 1, 0.32, 1)',
-                            '&:hover': {
-                              backgroundColor: 'var(--color-primary)12',
-                              color: 'var(--color-primary)',
-                            },
-                          }}
-                        >
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontWeight: 500,
-                              fontSize: '0.875rem',
-                              color: 'var(--color-text-primary)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {grandChild.label}
-                          </Typography>
-                        </Box>
-                      </motion.div>
-                    ))}
-                  </Box>
+                  {item.description && (
+                    <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.82rem', mt: 0.25, lineHeight: 1.4 }}>
+                      {item.description}
+                    </Typography>
+                  )}
                 </Box>
-              ) : (
-                <motion.div
-                  key={child.label}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.15, delay: childIndex * 0.015 }}
-                >
-                  <Box
-                    component="a"
-                    href={child.href || '#'}
-                    {...getLinkProps(child.href || '#')}
-                    onClick={handleClose}
-                    sx={{
-                      p: 0.75,
-                      display: 'block',
-                      backgroundColor: 'transparent',
-                      border: 'none',
-                      borderRadius: '8px',
-                      cursor: 'pointer',
-                      textDecoration: 'none',
-                      color: 'var(--color-text-primary)',
-                      transition: 'all 0.15s cubic-bezier(0.23, 1, 0.32, 1)',
-                      '&:hover': {
-                        backgroundColor: 'var(--color-primary)12',
-                        color: 'var(--color-primary)',
-                      },
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
+              </Box>
+            )
+          })}
+        </Box>
+      </Box>
+    )
+  }
+
+  // layout === 'visitar'
+  return (
+    <Box sx={{ p: 3 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          pb: 1.5,
+          mb: 2,
+          borderBottom: '1px solid var(--color-border)',
+        }}
+      >
+        <Typography sx={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-text-secondary)' }}>
+          Recorridos, naturaleza y patrimonio
+        </Typography>
+        {section.href && section.viewAllLabel && (
+          <Box
+            component={RouterLink}
+            to={section.href}
+            onClick={onNavigate}
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 0.25,
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              color: 'var(--color-primary-dark)',
+              textDecoration: 'none',
+              '&:hover': { textDecoration: 'underline' },
+            }}
+          >
+            {section.viewAllLabel}
+            <ChevronRightIcon sx={{ fontSize: 18 }} />
+          </Box>
+        )}
+      </Box>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(200px, 1fr) minmax(190px, 1fr) minmax(280px, 1.45fr)',
+          gap: 3,
+        }}
+      >
+        {section.children.map((category) => {
+          const children = category.children || []
+          const useTwoCols = children.length > 6
+          const catActive = isPathActive(pathname, category.href)
+          return (
+            <Box key={category.label}>
+              <Box
+                component={RouterLink}
+                to={category.href || '/visitar'}
+                onClick={onNavigate}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 0.25,
+                  mb: 1,
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  color: catActive ? municipalPalette.teal : 'var(--color-text-primary)',
+                  textDecoration: 'none',
+                  '&:hover': { color: municipalPalette.teal },
+                }}
+              >
+                {category.label}
+                <ChevronRightIcon sx={{ fontSize: 16, opacity: 0.7 }} />
+              </Box>
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: useTwoCols ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+                  columnGap: 1.5,
+                  rowGap: 0.25,
+                }}
+              >
+                {children.map((sub) => {
+                  const subActive = isPathActive(pathname, sub.href)
+                  return (
+                    <Box
+                      key={sub.label}
+                      component={RouterLink}
+                      to={sub.href || '/visitar'}
+                      onClick={onNavigate}
                       sx={{
-                        fontWeight: 500,
-                        fontSize: '0.875rem',
-                        color: 'var(--color-text-primary)',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
+                        px: 1,
+                        py: 0.65,
+                        mx: -1,
+                        borderRadius: '8px',
+                        fontSize: '0.86rem',
+                        fontWeight: subActive ? 600 : 400,
+                        lineHeight: 1.35,
+                        color: subActive ? 'var(--color-primary-dark)' : 'var(--color-text-secondary)',
+                        backgroundColor: subActive ? 'rgba(58, 171, 181, 0.12)' : 'transparent',
+                        textDecoration: 'none',
+                        transition: 'background-color 140ms ease, color 140ms ease',
+                        '&:hover': {
+                          backgroundColor: 'rgba(14, 152, 174, 0.08)',
+                          color: 'var(--color-primary-dark)',
+                        },
                       }}
                     >
-                      {child.label}
-                    </Typography>
-                  </Box>
-                </motion.div>
-              )}
+                      {sub.label}
+                    </Box>
+                  )
+                })}
+              </Box>
             </Box>
-          ))}
-        </Box>
-      )}
-    </motion.div>
-  )
-}
-
-function renderMegaMenuChildren(items: NavItem[], handleClose: () => void) {
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, px: 2, py: 2, minWidth: 280 }}>
-      {items.map((item, index) => (
-        <MegaMenuCard key={item.label} item={item} handleClose={handleClose} index={index} />
-      ))}
+          )
+        })}
+      </Box>
     </Box>
   )
 }
 
-function DesktopMenuButton({
-  item,
-  activeDropdown,
-  setActiveDropdown,
-}: {
-  item: TopMenuItem & { openBannerModal?: boolean }
-  activeDropdown: string | null
-  setActiveDropdown: (label: string | null) => void
-}) {
-  const isOpen = activeDropdown === item.label
-  const handleClose = () => setActiveDropdown(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-
-  const handleClick = () => {
-    if (item.children && item.children.length > 0) {
-      setActiveDropdown(isOpen ? null : item.label)
-    }
-  }
-
-  if (!item.children || item.children.length === 0) {
-    return (
-      <Button
-        color="inherit"
-        href={item.href || '#'}
-        {...getLinkProps(item.href || '#')}
-        sx={{ textTransform: 'none', fontWeight: 500, fontSize: { xs: '0.85rem', sm: '0.9rem', md: '1.1rem' } }}
-      >
-        {item.label}
-      </Button>
-    )
-  }
-
-  return (
-    <>
-      <Button
-        ref={buttonRef}
-        color="inherit"
-        onClick={handleClick}
-        sx={{
-          textTransform: 'none',
-          fontWeight: 500,
-          fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
-          backgroundColor: isOpen ? 'rgba(255,255,255,0.1)' : 'transparent',
-          borderRadius: '8px',
-          py: 1,
-          px: 1.5,
-          transition: 'background-color 0.2s',
-        }}
-      >
-        {item.label}
-      </Button>
-      <Menu
-        anchorEl={buttonRef.current}
-        open={isOpen}
-        onClose={handleClose}
-        MenuListProps={{
-          sx: {
-            bgcolor: 'transparent',
-            color: 'var(--color-text-primary)',
-            py: 2,
-            pt: 0,
-          },
-        }}
-        PaperProps={{
-          sx: {
-            bgcolor: 'var(--color-background)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
-            borderBottom: '1px solid var(--color-border)',
-            zIndex: 10000,
-            backdropFilter: 'blur(20px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-            borderRadius: '0 0 16px 16px',
-            maxWidth: 'calc(100vw - 48px)',
-          },
-        }}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'center' }}
-        BackdropProps={{
-          sx: {
-            backgroundColor: 'rgba(0,0,0,0.3)',
-          },
-        }}
-      >
-        {renderMegaMenuChildren(item.children, handleClose)}
-      </Menu>
-    </>
-  )
-}
-
 export default function Header() {
+  const location = useLocation()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [bannerOpen, setBannerOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  const headerRef = useRef<HTMLDivElement>(null)
+  const closeTimerRef = useRef<number | null>(null)
+
+  const activeSection = dropdownMenuSections.find((s) => s.label === activeDropdown) || null
+  const activeRouteSection = dropdownMenuSections.find((s) => isPathActive(location.pathname, s.basePath))?.label || null
+  const highlightedSection = activeDropdown ?? activeRouteSection
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }
+
+  const scheduleClose = () => {
+    clearCloseTimer()
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveDropdown(null)
+    }, HOVER_CLOSE_DELAY_MS)
+  }
+
+  const openDropdown = (label: string) => {
+    clearCloseTimer()
+    setActiveDropdown(label)
+  }
+
+  const toggleDropdown = (label: string) => {
+    clearCloseTimer()
+    setActiveDropdown((current) => (current === label ? null : label))
+  }
+
+  const closeAll = () => {
+    clearCloseTimer()
+    setActiveDropdown(null)
+  }
 
   useEffect(() => {
-    if (!localStorage.getItem(BANNER_STORAGE_KEY) && window.location.pathname === '/') {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 36)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!localStorage.getItem(BANNER_STORAGE_KEY) && location.pathname === '/') {
       setBannerOpen(true)
     }
-  }, [])
+  }, [location.pathname])
+
+  useEffect(() => {
+    setActiveDropdown(null)
+    setDrawerOpen(false)
+  }, [location.pathname])
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveDropdown(null)
+        closeAll()
+      }
+    }
+    const handleClickOutside = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        closeAll()
       }
     }
     window.addEventListener('keydown', handleEsc)
-    return () => window.removeEventListener('keydown', handleEsc)
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      window.removeEventListener('keydown', handleEsc)
+      document.removeEventListener('mousedown', handleClickOutside)
+      clearCloseTimer()
+    }
   }, [])
 
   const handleBannerClose = () => {
@@ -543,123 +658,275 @@ export default function Header() {
     setBannerOpen(false)
   }
 
+  const solidGlass = isScrolled || Boolean(activeDropdown)
+
   return (
     <>
-      <motion.div
-        variants={appBarVariants}
-        initial="hidden"
-        animate="visible"
-        transition={SPRING_GENTLE}
-      >
+      <Box ref={headerRef}>
         <AppBar
           position="fixed"
           elevation={0}
           className="glass"
           sx={{
             zIndex: (theme) => theme.zIndex.drawer + 1,
-            background: 'linear-gradient(to bottom, rgba(26, 32, 44, 0.7), rgba(26, 32, 44, 0.0))',
-            backdropFilter: 'blur(4px) saturate(100%)',
-            WebkitBackdropFilter: 'blur(6px) saturate(180%)',
-            boxShadow: 'none',
+            height: { xs: 64, sm: 72, md: 96 },
+            justifyContent: 'center',
+            backgroundColor: solidGlass ? 'rgba(9, 28, 33, 0.78)' : 'rgba(14, 28, 34, 0.42)',
+            backdropFilter: solidGlass ? 'blur(16px) saturate(180%)' : 'blur(10px) saturate(150%)',
+            WebkitBackdropFilter: solidGlass ? 'blur(16px) saturate(180%)' : 'blur(10px) saturate(150%)',
+            borderBottom: solidGlass
+              ? '1px solid rgba(255, 255, 255, 0.14)'
+              : '1px solid rgba(255, 255, 255, 0.08)',
+            boxShadow: solidGlass ? '0 8px 28px rgba(0, 0, 0, 0.18)' : 'none',
+            transition:
+              'background-color 220ms cubic-bezier(0.23, 1, 0.32, 1), backdrop-filter 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms ease, box-shadow 220ms ease',
           }}
         >
-          <Toolbar sx={{ height: { xs: 64, sm: 80, md: 120 }, px: 2 }}>
-            <motion.div
-              variants={logoVariants}
-              initial="hidden"
-              animate="visible"
-              transition={SPRING_GENTLE}
-            >
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                <motion.div
-                  variants={hamburgerVariants}
-                  initial="hidden"
-                  animate="visible"
-                  transition={SPRING_GENTLE}
-                >
-                  <IconButton
-                    color="inherit"
-                    edge="start"
-                    onClick={() => setDrawerOpen(true)}
-                    sx={{ mr: 1, display: { md: 'none' } }}
-                  >
-                    <MenuIcon />
-                  </IconButton>
-                </motion.div>
-                <motion.div
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: 'spring', damping: 25, stiffness: 400 }}
-                  style={{ cursor: 'pointer' }}
-                  onClick={() => {
-                    window.location.href = '/'
+          <Container
+            maxWidth="lg"
+            sx={{
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              px: { xs: 2, sm: 3, md: 4 },
+            }}
+          >
+            {/* Logo + botón móvil */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <IconButton
+                color="inherit"
+                edge="start"
+                aria-label="Abrir menú de navegación"
+                onClick={() => setDrawerOpen(true)}
+                sx={{ display: { md: 'none' }, color: '#FFFFFF' }}
+              >
+                <MenuIcon />
+              </IconButton>
+              <Box
+                component={RouterLink}
+                to="/"
+                aria-label="Volver al inicio"
+                onClick={closeAll}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  textDecoration: 'none',
+                  '&:focus-visible': { outline: `2px solid ${municipalPalette.turquoise}`, borderRadius: 1 },
+                }}
+              >
+                <Box
+                  component="img"
+                  src="/logo-muni.svg"
+                  alt="Municipalidad de Santa Rosa de Calamuchita"
+                  sx={{
+                    height: { xs: 32, sm: 38, md: 44 },
+                    display: 'block',
+                    filter: 'drop-shadow(0 1px 4px rgba(0,0,0,0.25))',
                   }}
-                  role="link"
-                  aria-label="Volver al inicio"
-                >
-                  <Box
-                    component="img"
-                    src="/logo-muni.svg"
-                    alt="Logo Municipal - Volver al inicio"
-                    sx={{ height: { xs: 32, sm: 36, md: 40 } }}
-                    onError={(e) => {
-                      ;(e.target as HTMLImageElement).style.display = 'none'
-                    }}
-                  />
-                </motion.div>
+                  onError={(e) => {
+                    ;(e.target as HTMLImageElement).style.display = 'none'
+                  }}
+                />
               </Box>
-            </motion.div>
+            </Box>
 
+            {/* Navegación desktop de 2 niveles */}
             <Box
+              component="nav"
+              aria-label="Navegación principal"
               sx={{
                 display: { xs: 'none', md: 'flex' },
                 flexDirection: 'column',
+                alignItems: 'flex-end',
                 justifyContent: 'center',
-                gap: 1,
-                ml: 'auto',
+                height: '100%',
+                minWidth: 0,
               }}
             >
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                transition={SPRING_STANDARD}
-                style={{ display: 'flex', gap: '1rem' }}
+              {/* Fila superior: accesos directos */}
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 0.75,
+                  pb: 0.75,
+                }}
               >
-                {topMenuItems.map((item) => (
-                  <DesktopMenuButton
-                    key={item.label}
-                    item={item}
-                    activeDropdown={activeDropdown}
-                    setActiveDropdown={setActiveDropdown}
-                  />
-                ))}
-              </motion.div>
-
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                transition={SPRING_STANDARD}
-                style={{ display: 'flex', gap: '1rem' }}
-              >
-                {drawerMenuSections.map((section) => {
-                  const item = section[0]
+                {topMenuItems.map((item) => {
+                  const active = isPathActive(location.pathname, item.basePath || item.href)
                   return (
-                    <DesktopMenuButton
+                    <Button
                       key={item.label}
-                      item={item as TopMenuItem & { openBannerModal?: boolean }}
-                      activeDropdown={activeDropdown}
-                      setActiveDropdown={setActiveDropdown}
-                    />
+                      component={RouterLink}
+                      to={item.href || '/'}
+                      onClick={closeAll}
+                      sx={{
+                        textTransform: 'none',
+                        fontSize: '0.84rem',
+                        fontWeight: active ? 600 : 500,
+                        lineHeight: 1.2,
+                        px: 1.5,
+                        py: 0.55,
+                        minWidth: 'auto',
+                        borderRadius: '999px',
+                        color: active ? '#FFFFFF' : 'rgba(255, 255, 255, 0.86)',
+                        backgroundColor: active ? 'rgba(58, 171, 181, 0.28)' : 'transparent',
+                        border: active ? '1px solid rgba(58, 171, 181, 0.5)' : '1px solid transparent',
+                        transition: 'background-color 160ms ease, color 160ms ease, border-color 160ms ease',
+                        '&:hover': {
+                          color: '#FFFFFF',
+                          backgroundColor: active ? 'rgba(58, 171, 181, 0.36)' : 'rgba(255, 255, 255, 0.12)',
+                        },
+                      }}
+                    >
+                      {item.label}
+                    </Button>
                   )
                 })}
-              </motion.div>
-            </Box>
-          </Toolbar>
-        </AppBar>
-      </motion.div>
+              </Box>
 
-      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+              <Box
+                sx={{
+                  width: '100%',
+                  height: '1px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                }}
+              />
+
+              {/* Fila inferior: secciones con desplegable */}
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1.25,
+                  pt: 0.5,
+                }}
+                onMouseLeave={scheduleClose}
+              >
+                {dropdownMenuSections.map((section) => {
+                  const isOpen = activeDropdown === section.label
+                  const isSectionActive = isPathActive(location.pathname, section.basePath)
+                  return (
+                    <Box
+                      key={section.label}
+                      onMouseEnter={() => openDropdown(section.label)}
+                      sx={{ position: 'relative' }}
+                    >
+                      <Button
+                        type="button"
+                        onClick={() => toggleDropdown(section.label)}
+                        aria-expanded={isOpen}
+                        aria-haspopup="true"
+                        endIcon={
+                          <ExpandMoreIcon
+                            sx={{
+                              fontSize: 19,
+                              ml: -0.25,
+                              transition: 'transform 200ms cubic-bezier(0.23, 1, 0.32, 1)',
+                              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                              opacity: isOpen || isSectionActive ? 1 : 0.8,
+                            }}
+                          />
+                        }
+                        sx={{
+                          textTransform: 'none',
+                          fontSize: '0.98rem',
+                          fontWeight: 600,
+                          lineHeight: 1.2,
+                          px: 1.5,
+                          py: 0.9,
+                          minWidth: 'auto',
+                          borderRadius: '8px',
+                          color: '#FFFFFF',
+                          backgroundColor: isOpen ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
+                          transition: 'background-color 160ms ease',
+                          '&:hover': {
+                            backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                          },
+                          '& .MuiButton-endIcon': { ml: 0.5 },
+                        }}
+                      >
+                        {section.label}
+                      </Button>
+
+                      {highlightedSection === section.label && (
+                        <motion.div
+                          layoutId="header-active-underline"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                          style={{
+                            position: 'absolute',
+                            left: 12,
+                            right: 12,
+                            bottom: 0,
+                            height: 2,
+                            borderRadius: 999,
+                            backgroundColor: municipalPalette.turquoise,
+                          }}
+                        />
+                      )}
+                    </Box>
+                  )
+                })}
+              </Box>
+            </Box>
+          </Container>
+
+          {/* Mega-menú desplegable (desktop) */}
+          <AnimatePresence>
+            {activeSection && (
+              <Box
+                onMouseEnter={clearCloseTimer}
+                onMouseLeave={scheduleClose}
+                sx={{
+                  display: { xs: 'none', md: 'block' },
+                  position: 'absolute',
+                  top: '100%',
+                  left: 0,
+                  right: 0,
+                  pt: 1,
+                  pointerEvents: 'none',
+                }}
+              >
+                <Container maxWidth="lg" sx={{ px: { md: 4 }, display: 'flex', justifyContent: 'flex-end' }}>
+                  <motion.div
+                    key={activeSection.label}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={SPRING_STANDARD}
+                    style={{
+                      pointerEvents: 'auto',
+                      width: activeSection.layout === 'visitar' ? '100%' : 'auto',
+                      maxWidth: '100%',
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                        backdropFilter: 'blur(20px) saturate(160%)',
+                        WebkitBackdropFilter: 'blur(20px) saturate(160%)',
+                        border: '1px solid rgba(6, 40, 39, 0.08)',
+                        borderRadius: '14px',
+                        boxShadow: '0 20px 44px rgba(6, 40, 39, 0.16)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <MegaMenuPanel
+                        section={activeSection}
+                        pathname={location.pathname}
+                        onNavigate={closeAll}
+                      />
+                    </Box>
+                  </motion.div>
+                </Container>
+              </Box>
+            )}
+          </AnimatePresence>
+        </AppBar>
+      </Box>
+
+      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} pathname={location.pathname} />
 
       <Modal
         open={bannerOpen}
@@ -686,12 +953,11 @@ export default function Header() {
             }}
           >
             <IconButton
-              aria-label="close"
+              aria-label="Cerrar promoción"
               onClick={handleBannerClose}
-              sx={{ position: 'absolute', top: 8, right: 8 }}
-              style={{ color: 'var(--color-text-secondary)' }}
+              sx={{ position: 'absolute', top: 8, right: 8, color: 'rgba(255,255,255,0.85)' }}
             >
-              <Close />
+              <CloseIcon />
             </IconButton>
             <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 1 }}>
               IMAGEN DEL EVENTO PRÓXIMO / ACTUAL PROMOCIÓN
